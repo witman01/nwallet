@@ -1,0 +1,38 @@
+
+Making fresh test accounts
+owner GBL4IMVZFAXCTIBTEW4QV6X3NFHLZ6JFUKTLSX2GVCEEIJC4WT5H7XLH
+friend GCVBEUL33EQKWALVDFKDCOMCIMF5BUHZPYTYJD54WVV3B2PWYNRTBB7G
+
+1. The owner creates a wallet
+wallet https://stellar.expert/explorer/testnet/contract/CBXXKHUEJ6SO4WFHBBXIM65JQZ2RRNVLDNXU2KDU3AFRIYJY5VZ4TWZ5
+
+2. Adds 500 test dollars
+https://stellar.expert/explorer/testnet/tx/e4a6bac87bd83cf10827cec58371f550507e850eae4884c548ef6cb34455a462
+
+3. Puts the landlord on the always-allowed list
+https://stellar.expert/explorer/testnet/tx/0263dfd70b4db62877ca5d02476c738bad35bb64d0df0a5a2ac4acbe520bb3ba
+
+4. Locks the wallet for 30 days
+https://stellar.expert/explorer/testnet/tx/5d353a0cf9faea7f129e5e02f804f112cc785c17361e839e543efa2ae51e6469
+
+5. Pays the landlord 100 dollars: allowed
+https://stellar.expert/explorer/testnet/tx/6038307edf83f3ceeeb2881ec73a013692d57d75e5c8565eb2a83eb9c5f58963
+
+6. Tries to pay a betting account 50 dollars: refused, nothing sent
+Error(Contract, #2 NotOnList)
+
+7. Tries to change the friend during the lock: refused
+Error(Contract, #1 Locked)
+
+8. Asks the friend to approve one payment of 20 dollars to a plumber
+https://stellar.expert/explorer/testnet/tx/209831aefa279169b4a819c74901a160951f2d2f83370e17d4bdaa846334e86b
+
+9. The friend approves it, and the money goes to the plumber
+https://stellar.expert/explorer/testnet/tx/3462f52f62c953aff4f034a887d9d45bbb3fd353784ebac93aba7c109246db44
+
+Balances
+WALLET    380.00 dollars
+LANDLORD  100.00 dollars
+BOOKIE    0 dollars
+PLUMBER   20.00 dollars
+FRIEND    0 dollars

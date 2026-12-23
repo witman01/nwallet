@@ -1,0 +1,8 @@
+{
+  "network": "testnet",
+  "rpcUrl": "https://soroban-testnet.stellar.org",
+  "passphrase": "Test SDF Network ; September 2015",
+  "friendbot": "https://friendbot.stellar.org",
+  "testDollar": "CDW5DOMILE2CTGCY3M5UPAOPWAPVC6UWWGW6K4E6MMEUDHOMPZM7P7PB",
+  "walletWasmHash": "6e39f086067cf7edff2cce86f77fce7a44113e6ce1a4a9ca4bb10ad15670f66a"
+}
