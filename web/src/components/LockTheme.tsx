@@ -10,11 +10,13 @@ function apply(locked: boolean) {
 
 const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
-export function LockTheme({ locked }: { locked: boolean }) {
+/** `locked` is null while the wallet is still loading: the colours stay as they are. */
+export function LockTheme({ locked }: { locked: boolean | null }) {
   const shown = useRef<boolean | null>(null)
   const [fill, setFill] = useState<'rise' | 'drain' | null>(null)
 
   useEffect(() => {
+    if (locked === null) return
     const current = document.documentElement.dataset.theme
     const before = shown.current ?? (current === undefined ? null : current === 'locked')
     shown.current = locked

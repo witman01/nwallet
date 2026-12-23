@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 
 export function Wordmark() {
   return (
-    <Link to="/" className="wordmark" aria-label="no.wallet, home">
+    <Link to="/app" className="wordmark" aria-label="no.wallet, home">
       no.wallet
     </Link>
   )

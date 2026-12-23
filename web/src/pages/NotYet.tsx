@@ -3,7 +3,7 @@ import { Icon } from '../components/Icon'
 import { LockTheme } from '../components/LockTheme'
 import { TopBar } from '../components/TopBar'
 
-// Placeholder for screens that come after Home and Refused are approved.
+// Shown for any address that isn't a screen.
 export default function NotYet() {
   return (
     <>
@@ -13,10 +13,10 @@ export default function NotYet() {
         <section className="notice" role="status">
           <Icon name="alert" size={24} />
           <div>
-            <p className="notice-title">This screen isn't built yet</p>
-            <p className="sub">It comes after the home and refusal screens are approved.</p>
+            <p className="notice-title">There's nothing here</p>
+            <p className="sub">This page doesn't exist.</p>
           </div>
-          <Link to="/" className="button secondary">
+          <Link to="/app" className="button secondary">
             Back home
           </Link>
         </section>

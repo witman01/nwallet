@@ -1,0 +1,69 @@
+import { useState } from 'react'
+import { Link } from 'react-router-dom'
+import { Back } from '../components/Back'
+import { LockTheme } from '../components/LockTheme'
+import { Notice, Working } from '../components/Notice'
+import { TopBar } from '../components/TopBar'
+import { addSafe, randomAddress, setName } from '../lib/chain'
+import { isLocked, lockOf, useWallet, type Payee } from '../lib/wallet'
+import { PersonForm } from './Setup'
+
+export default function AddPerson() {
+  const { load } = useWallet()
+  const wallet = load.kind === 'ready' ? load.wallet : null
+  const locked = wallet ? isLocked(wallet) : false
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState<string | null>(null)
+  const [added, setAdded] = useState<{ p: Payee; hash: string } | null>(null)
+
+  const add = async (p: Payee) => {
+    if (!wallet?.id) return
+    setBusy(true)
+    setError(null)
+    try {
+      const r = await addSafe(wallet.id, p.address)
+      setName(p.address, p.name)
+      setAdded({ p, hash: r.hash })
+    } catch (e) {
+      setError(e instanceof Error ? e.message : 'That didn’t work.')
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  return (
+    <>
+      <LockTheme locked={lockOf(load)} />
+      <main className="screen">
+        <TopBar left={<Back />} />
+        <h1 className="question">Add someone you always pay</h1>
+        {locked ? (
+          <Notice kind="info" title="Your wallet is locked">
+            While locked, adding someone needs your friend too, so the list can't become a way out. It opens up again
+            when the lock ends.
+          </Notice>
+        ) : added ? (
+          <>
+            <Notice kind="success" title={`${added.p.name} is on your list`} hash={added.hash} />
+            <div className="bottom">
+              <Link to="/app" className="button primary">
+                Done
+              </Link>
+            </div>
+          </>
+        ) : busy ? (
+          <Working label="Saving…" />
+        ) : (
+          <>
+            {error && <Notice kind="error" title="Not added">{error}</Notice>}
+            <PersonForm
+              submitLabel="Add to list"
+              onAdd={add}
+              example={() => ({ name: 'Landlord', address: randomAddress() })}
+            />
+          </>
+        )}
+      </main>
+    </>
+  )
+}

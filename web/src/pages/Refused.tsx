@@ -3,14 +3,15 @@ import { Link, useSearchParams } from 'react-router-dom'
 import { Icon } from '../components/Icon'
 import { LockTheme } from '../components/LockTheme'
 import { TopBar } from '../components/TopBar'
-import { daysLeft, exampleWallet, money, shortAddress } from '../lib/wallet'
+import { daysLeft, exampleWallet, money, shortAddress, useWallet } from '../lib/wallet'
 
 // Shown when a payment is refused because the wallet is locked and the person isn't on the list.
 // Always black. Calm words, no blame.
 
 export default function Refused() {
   const [params] = useSearchParams()
-  const load = exampleWallet('locked')
+  const { load: real } = useWallet()
+  const load = real.kind === 'none' ? exampleWallet('locked') : real
   const wallet = load.kind === 'ready' ? load.wallet : null
   const to = params.get('to') ?? 'GBETQ7XWKM3PNV2RZ8HJ4AEC6YDO9SUF1IGB0LQWXN3KMP8RVTE5Z9XK'
   const amount = Number(params.get('amount') ?? 50)
@@ -25,7 +26,7 @@ export default function Refused() {
       <main className="screen refused">
         <TopBar
           left={
-            <Link to="/?state=locked" className="icon-button" aria-label="Close and go back">
+            <Link to={real.kind === 'none' ? '/app?state=locked' : '/app'} className="icon-button" aria-label="Close and go back">
               <Icon name="close" size={22} />
             </Link>
           }

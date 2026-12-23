@@ -1,13 +1,15 @@
-import { Link, useSearchParams } from 'react-router-dom'
+import { Link } from 'react-router-dom'
 import { Icon } from '../components/Icon'
 import { LockTheme } from '../components/LockTheme'
 import { TopBar } from '../components/TopBar'
-import { daysLeft, exampleWallet, isLocked, longDate, money, shortAddress, type Wallet } from '../lib/wallet'
+import { CONTRACT_URL } from '../lib/chain'
+import { daysLeft, isLocked, lockOf, longDate, money, shortAddress, useWallet, type Wallet } from '../lib/wallet'
+import Landing from './Landing'
 
 export default function Home() {
-  const [params] = useSearchParams()
-  const load = exampleWallet(params.get('state'))
-  const locked = load.kind === 'ready' && isLocked(load.wallet)
+  const { load, refresh, example } = useWallet()
+  if (load.kind === 'none') return <Landing />
+  const locked = lockOf(load)
 
   return (
     <>
@@ -15,14 +17,14 @@ export default function Home() {
       <main className="screen">
         <TopBar />
         {load.kind === 'loading' && <Loading />}
-        {load.kind === 'error' && <LoadError message={load.message} />}
-        {load.kind === 'ready' && <Ready wallet={load.wallet} />}
+        {load.kind === 'error' && <LoadError message={load.message} onRetry={refresh} />}
+        {load.kind === 'ready' && <Ready wallet={load.wallet} example={example} />}
       </main>
     </>
   )
 }
 
-function Ready({ wallet }: { wallet: Wallet }) {
+function Ready({ wallet, example }: { wallet: Wallet; example: boolean }) {
   const locked = isLocked(wallet)
   const days = locked ? daysLeft(wallet.lockedUntil!) : 0
 
@@ -48,7 +50,7 @@ function Ready({ wallet }: { wallet: Wallet }) {
       </section>
 
       {wallet.balance > 0 ? (
-        <Link to={locked ? '/refused' : '/pay'} className="button primary">
+        <Link to={example && locked ? '/refused' : '/pay'} className="button primary">
           <Icon name="send" />
           Pay
         </Link>
@@ -70,7 +72,7 @@ function Ready({ wallet }: { wallet: Wallet }) {
         <div className="list-head">
           <h2 id="safe-title">Always allowed</h2>
           {!locked && wallet.safe.length > 0 && (
-            <Link to="/setup" className="text-link">
+            <Link to="/people/add" className="text-link">
               <Icon name="plus" size={16} />
               Add
             </Link>
@@ -84,7 +86,7 @@ function Ready({ wallet }: { wallet: Wallet }) {
           <div className="empty">
             <p>No one yet.</p>
             <p className="sub">Add the people you always pay, like rent, school fees or family.</p>
-            <Link to="/setup" className="button secondary">
+            <Link to="/people/add" className="button secondary">
               <Icon name="plus" />
               Add someone
             </Link>
@@ -119,6 +121,16 @@ function Ready({ wallet }: { wallet: Wallet }) {
             : `While locked, ${wallet.friend.name} can approve a payment to someone off your list.`}
         </p>
       </section>
+
+      <nav className="footer-links" aria-label="More">
+        <Link to="/add">Add money</Link>
+        <Link to="/support">Get support</Link>
+        {wallet.id && (
+          <a href={CONTRACT_URL + wallet.id} target="_blank" rel="noreferrer">
+            Your wallet on the network
+          </a>
+        )}
+      </nav>
     </>
   )
 }
@@ -136,7 +148,7 @@ function Loading() {
   )
 }
 
-function LoadError({ message }: { message: string }) {
+function LoadError({ message, onRetry }: { message: string; onRetry: () => void }) {
   return (
     <section className="notice" role="alert">
       <Icon name="alert" size={24} />
@@ -144,10 +156,10 @@ function LoadError({ message }: { message: string }) {
         <p className="notice-title">Something went wrong</p>
         <p className="sub">{message}</p>
       </div>
-      <a href="/" className="button secondary">
+      <button type="button" className="button secondary" onClick={onRetry}>
         <Icon name="refresh" />
         Try again
-      </a>
+      </button>
     </section>
   )
 }

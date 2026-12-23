@@ -1,9 +1,14 @@
-// Wallet data for the screens. For now this is example data chosen by `?state=`;
-// the next step reads the same shape from the wallet on Stellar testnet.
+// Wallet data for the screens: read from Stellar testnet, or example data when `?state=` is set
+// (open, locked, empty, loading, error), so every state can be checked without a wallet.
+
+import { useCallback, useEffect, useState } from 'react'
+import { useSearchParams } from 'react-router-dom'
+import { loadWallet, names, NetworkError, toDollars, walletId } from './chain'
 
 export type Payee = { name: string; address: string }
 
 export type Wallet = {
+  id?: string
   balance: number // in dollars
   lockedUntil: number | null // ms since epoch, null when open
   safe: Payee[]
@@ -14,6 +19,7 @@ export type Load =
   | { kind: 'loading' }
   | { kind: 'error'; message: string }
   | { kind: 'ready'; wallet: Wallet }
+  | { kind: 'none' }
 
 const DAY = 86_400_000
 
@@ -60,3 +66,60 @@ export const longDate = (t: number) =>
   new Date(t).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })
 
 export const isLocked = (w: Wallet, now = Date.now()) => w.lockedUntil !== null && w.lockedUntil > now
+
+/** Lock state for the colours: null while loading, so the screen doesn't flash. */
+export const lockOf = (load: Load): boolean | null =>
+  load.kind === 'ready' ? isLocked(load.wallet) : load.kind === 'loading' ? null : false
+
+const label = (address: string, fallback: string) => names()[address] ?? fallback
+
+/** The wallet on this device, read from the chain, or example data when `?state=` is set. */
+export function useWallet(): { load: Load; refresh: () => void; example: boolean } {
+  const [params] = useSearchParams()
+  const example = params.get('state')
+  const [load, setLoad] = useState<Load>(() =>
+    example ? exampleWallet(example) : walletId() ? { kind: 'loading' } : { kind: 'none' },
+  )
+  const [tick, setTick] = useState(0)
+  const refresh = useCallback(() => setTick((t) => t + 1), [])
+
+  useEffect(() => {
+    if (example) {
+      setLoad(exampleWallet(example))
+      return
+    }
+    const id = walletId()
+    if (!id) {
+      setLoad({ kind: 'none' })
+      return
+    }
+    let live = true
+    loadWallet(id)
+      .then((w) => {
+        if (!live) return
+        setLoad({
+          kind: 'ready',
+          wallet: {
+            id,
+            balance: toDollars(w.balance),
+            lockedUntil: w.lockedUntil,
+            safe: w.safe.map((a) => ({ address: a, name: label(a, 'Saved person') })),
+            friend: { address: w.friend, name: label(w.friend, 'Your friend') },
+          },
+        })
+      })
+      .catch((e) => {
+        if (live) {
+          setLoad({
+            kind: 'error',
+            message: e instanceof NetworkError ? e.message : "We couldn't read your wallet. Your money is safe.",
+          })
+        }
+      })
+    return () => {
+      live = false
+    }
+  }, [example, tick])
+
+  return { load, refresh, example: Boolean(example) }
+}
