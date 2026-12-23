@@ -42,6 +42,12 @@ const paths = {
     </>
   ),
   plus: <path d="M12 5v14M5 12h14" />,
+  home: (
+    <>
+      <path d="M4 11 12 4l8 7" />
+      <path d="M6 9.5V20h12V9.5" />
+    </>
+  ),
   back: <path d="M15 5 8 12l7 7" />,
   check: <path d="m5 12.5 4.5 4.5L19 7.5" />,
   copy: (

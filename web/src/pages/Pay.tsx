@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { Back } from '../components/Back'
+import { BottomNav } from '../components/BottomNav'
 import { Icon } from '../components/Icon'
 import { LockTheme } from '../components/LockTheme'
 import { Notice, Working } from '../components/Notice'
@@ -47,7 +48,7 @@ export default function Pay() {
   return (
     <>
       <LockTheme locked={lockOf(load)} />
-      <main className="screen">
+      <main className="screen has-tabbar">
         <TopBar left={<Back />} />
 
         {done ? (
@@ -128,6 +129,7 @@ export default function Pay() {
           </form>
         )}
       </main>
+      <BottomNav />
     </>
   )
 }

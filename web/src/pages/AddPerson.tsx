@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Back } from '../components/Back'
+import { BottomNav } from '../components/BottomNav'
 import { LockTheme } from '../components/LockTheme'
 import { Notice, Working } from '../components/Notice'
 import { TopBar } from '../components/TopBar'
@@ -34,7 +35,7 @@ export default function AddPerson() {
   return (
     <>
       <LockTheme locked={lockOf(load)} />
-      <main className="screen">
+      <main className="screen has-tabbar">
         <TopBar left={<Back />} />
         <h1 className="question">Add someone you always pay</h1>
         {locked ? (
@@ -64,6 +65,7 @@ export default function AddPerson() {
           </>
         )}
       </main>
+      <BottomNav />
     </>
   )
 }

@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Back } from '../components/Back'
+import { BottomNav } from '../components/BottomNav'
 import { Icon } from '../components/Icon'
 import { LockTheme } from '../components/LockTheme'
 import { Notice, Working } from '../components/Notice'
@@ -31,7 +32,7 @@ export default function AddMoney() {
   return (
     <>
       <LockTheme locked={lockOf(load)} />
-      <main className="screen">
+      <main className="screen has-tabbar">
         <TopBar left={<Back />} />
         <h1 className="question">Add money</h1>
         <p className="sub">
@@ -60,6 +61,7 @@ export default function AddMoney() {
           )}
         </div>
       </main>
+      <BottomNav />
     </>
   )
 }

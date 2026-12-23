@@ -1660,3 +1660,72 @@ button.text-link {
     animation: none;
   }
 }
+
+/* ---------- balance font ---------- */
+.amount,
+.p-amount {
+  font-family: 'Space Grotesk Variable', 'Inter Variable', system-ui, sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  font-feature-settings: 'tnum' 1;
+}
+
+/* ---------- bottom navigation ---------- */
+.has-tabbar {
+  padding-bottom: calc(96px + env(safe-area-inset-bottom));
+}
+
+.tabbar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 20;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  max-width: 440px;
+  margin: 0 auto;
+  padding: 0 12px env(safe-area-inset-bottom);
+  background: var(--bg);
+  border-top: 1px solid var(--line);
+}
+
+.tab {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 2px;
+  min-height: 64px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.tab.on {
+  color: var(--fg);
+  font-weight: 650;
+}
+
+.tab.on::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: 28%;
+  right: 28%;
+  height: 2px;
+  border-radius: 0 0 2px 2px;
+  background: var(--fg);
+}
+
+.tab:focus-visible {
+  outline-offset: -4px;
+}
+
+@media (min-width: 441px) {
+  .tabbar {
+    border-left: 1px solid var(--line);
+    border-right: 1px solid var(--line);
+  }
+}

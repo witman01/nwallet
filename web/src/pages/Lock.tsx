@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { Back } from '../components/Back'
+import { BottomNav } from '../components/BottomNav'
 import { HoldButton } from '../components/HoldButton'
 import { LockTheme } from '../components/LockTheme'
 import { Notice, Working } from '../components/Notice'
@@ -38,7 +39,7 @@ export default function Lock() {
   return (
     <>
       <LockTheme locked={load.kind === 'loading' ? null : Boolean(already)} />
-      <main className="screen">
+      <main className="screen has-tabbar">
         <TopBar left={<Back />} />
         <h1 className="question">How long?</h1>
         <p className="sub">
@@ -85,6 +86,7 @@ export default function Lock() {
           )}
         </div>
       </main>
+      <BottomNav />
     </>
   )
 }

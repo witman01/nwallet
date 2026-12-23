@@ -1,6 +1,8 @@
 import { Back } from '../components/Back'
+import { BottomNav } from '../components/BottomNav'
 import { LockTheme } from '../components/LockTheme'
 import { TopBar } from '../components/TopBar'
+import { walletId } from '../lib/chain'
 import { lockOf, useWallet } from '../lib/wallet'
 
 const HELP = [
@@ -27,7 +29,7 @@ export default function Support() {
   return (
     <>
       <LockTheme locked={locked} />
-      <main className="screen">
+      <main className={walletId() ? 'screen has-tabbar' : 'screen'}>
         <TopBar left={<Back />} />
         <h1 className="question">You're not alone in this.</h1>
         <p className="sub">
@@ -48,6 +50,7 @@ export default function Support() {
           If you're in danger or thinking about hurting yourself, call your local emergency number now.
         </p>
       </main>
+      {walletId() && <BottomNav />}
     </>
   )
 }

@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { BottomNav } from '../components/BottomNav'
 import { Icon } from '../components/Icon'
 import { LockTheme } from '../components/LockTheme'
 import { TopBar } from '../components/TopBar'
@@ -14,12 +15,13 @@ export default function Home() {
   return (
     <>
       <LockTheme locked={locked} />
-      <main className="screen">
+      <main className="screen has-tabbar">
         <TopBar />
         {load.kind === 'loading' && <Loading />}
         {load.kind === 'error' && <LoadError message={load.message} onRetry={refresh} />}
         {load.kind === 'ready' && <Ready wallet={load.wallet} example={example} />}
       </main>
+      <BottomNav />
     </>
   )
 }
