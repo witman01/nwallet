@@ -1,5 +1,5 @@
 #![no_std]
-//! no.wallet: a wallet that says no when you can't.
+//! nWallet: a wallet that says no when you can't.
 //!
 //! The owner keeps money in this contract and can lock it for 7, 30 or 90 days.
 //! While it is locked, money can only go to addresses on the owner's safe list.

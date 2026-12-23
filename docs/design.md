@@ -1,6 +1,6 @@
-# no.wallet design
+# nWallet design
 
-The product is called **no.wallet**, always lowercase, with the dot.
+The product is called **nWallet**: a lowercase n, a capital W.
 Tagline: "The wallet that says no when you can't."
 The refusal screen says "Not tonight."
 
@@ -31,7 +31,7 @@ A simple black and white wallet. Calm, serious, lots of empty space.
 - Simple line icons only. No emojis, stock photos, coins or crypto art.
 
 ## Logo
-The word "no.wallet" in bold. The app icon is "no." in white on black.
+The word "nWallet" in bold. The app icon is "n" in white on black.
 
 ## Screens
 1. Landing: name, tagline, one button "Create your wallet", then three short steps: Choose who you always pay. Pick a friend. Lock it.

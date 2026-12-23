@@ -46,7 +46,7 @@ export function Story() {
   const balance = paid ? '$200.00' : '$500.00'
 
   return (
-    <figure className="story" aria-roledescription="animation" aria-label="How no.wallet works">
+    <figure className="story" aria-roledescription="animation" aria-label="How nWallet works">
       <div className="story-stage" data-scene={scene} aria-hidden="true">
         {/* the payment that comes in from the side */}
         <div className={`incoming ${scene === 3 ? 'show bet' : scene === 4 ? 'show rent' : ''}`}>
@@ -64,7 +64,7 @@ export function Story() {
           <div className="phone-notch" />
 
           <div className={`phone-home ${scene === 3 ? 'away' : ''}`}>
-            <p className="p-brand">no.wallet</p>
+            <p className="p-brand">nWallet</p>
             <p className="p-status">
               <Icon name={landed ? 'lock' : 'open'} size={14} />
               {landed ? 'Locked. Opens in 30 days.' : 'Open.'}

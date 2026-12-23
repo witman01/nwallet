@@ -1,5 +1,5 @@
 #![no_std]
-//! Test dollars for the no.wallet demo on testnet. A plain SEP-41 token,
+//! Test dollars for the nWallet demo on testnet. A plain SEP-41 token,
 //! plus `claim`: anyone can take up to 500 test dollars per call. Worthless by design.
 
 use soroban_sdk::{
@@ -213,6 +213,7 @@ impl TestDollar {
     }
 
     pub fn name(env: Env) -> String {
+        // The old name is kept: it matches the token already deployed on testnet.
         String::from_str(&env, "no.wallet test dollar")
     }
 

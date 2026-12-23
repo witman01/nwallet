@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Runs the whole no.wallet story on Stellar testnet with fresh keys and prints a link per step.
+# Runs the whole nWallet story on Stellar testnet with fresh keys and prints a link per step.
 # Needs Stellar CLI 30. Usage: scripts/demo.sh
 set -euo pipefail
 cd "$(dirname "$0")/.."

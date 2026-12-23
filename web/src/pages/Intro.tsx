@@ -30,8 +30,8 @@ export default function Intro() {
       <LockTheme locked={false} />
       <div className="site">
         <header className="site-header">
-          <Link to="/" className="wordmark" aria-label="no.wallet, start">
-            no.wallet
+          <Link to="/" className="wordmark" aria-label="nWallet, start">
+            nWallet
           </Link>
           <nav aria-label="Main">
             <a href="#how" className="hide-xs">
@@ -104,10 +104,10 @@ export default function Intro() {
         </main>
 
         <footer className="site-footer">
-          <span>no.wallet runs on Stellar testnet. Test dollars have no value.</span>
+          <span>nWallet runs on Stellar testnet. Test dollars have no value.</span>
           <span>
             <Link to="/support">Get support</Link>
-            <a href="https://github.com/witman01/no-wallet" target="_blank" rel="noreferrer">
+            <a href="https://github.com/witman01/nwallet" target="_blank" rel="noreferrer">
               Code
             </a>
           </span>

@@ -1,4 +1,4 @@
-// Talks to the no.wallet contract on Stellar testnet.
+// Talks to the nWallet contract on Stellar testnet.
 // Keys live in this browser's storage. Testnet only: these keys never hold real money.
 
 import {

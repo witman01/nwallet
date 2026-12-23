@@ -1,4 +1,4 @@
-# no.wallet
+# nWallet
 
 **The wallet that says no when you can't.**
 
@@ -8,7 +8,7 @@ even you. Stellar keeps the date.
 
 Built for Stellar Hacks: Full Orbit, December 2026. Runs on **Stellar testnet** with test dollars.
 
-<img src="docs/screens/website-refused.png" alt="The no.wallet website: an animated phone refusing a late-night bet with the words Not tonight." width="720" />
+<img src="docs/screens/website-refused.png" alt="The nWallet website: an animated phone refusing a late-night bet with the words Not tonight." width="720" />
 
 ## For judges: see it work in 2 minutes
 
