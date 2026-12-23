@@ -1,10 +1,11 @@
 import type { ReactNode } from 'react'
 import { Link } from 'react-router-dom'
+import { LogoLockup } from './Logo'
 
 export function Wordmark() {
   return (
     <Link to="/app" className="wordmark" aria-label="nWallet, home">
-      nWallet
+      <LogoLockup />
     </Link>
   )
 }

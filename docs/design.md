@@ -31,7 +31,7 @@ A simple black and white wallet. Calm, serious, lots of empty space.
 - Simple line icons only. No emojis, stock photos, coins or crypto art.
 
 ## Logo
-The word "nWallet" in bold. The app icon is "n" in white on black.
+The Split mark: a rounded square, white on top and black below, with an n that changes colour where they meet, like the app when it locks. Next to it, "nWallet" in bold. From 1 December to 6 January the mark wears a red and white Christmas cap, as a seasonal greeting. Files: brand/logo.svg and brand/logo-christmas.svg.
 
 ## Screens
 1. Landing: name, tagline, one button "Create your wallet", then three short steps: Choose who you always pay. Pick a friend. Lock it.

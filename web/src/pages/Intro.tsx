@@ -1,6 +1,8 @@
 import { Link } from 'react-router-dom'
 import { Icon } from '../components/Icon'
 import { LockTheme } from '../components/LockTheme'
+import { LogoLockup } from '../components/Logo'
+import { Headline } from '../components/Headline'
 import { Story } from '../components/Story'
 
 const steps = [
@@ -31,7 +33,7 @@ export default function Intro() {
       <div className="site">
         <header className="site-header">
           <Link to="/" className="wordmark" aria-label="nWallet, start">
-            nWallet
+            <LogoLockup />
           </Link>
           <nav aria-label="Main">
             <a href="#how" className="hide-xs">
@@ -46,9 +48,7 @@ export default function Intro() {
         <main>
           <section className="site-hero">
             <div className="site-hero-text">
-              <h1>
-                The wallet that says no when you can't.
-              </h1>
+              <Headline />
               <p className="lead">
                 For the nights when one more bet feels like a good idea. Lock your money so it can only go to the people
                 you planned to pay.
