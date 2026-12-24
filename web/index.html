@@ -7,6 +7,19 @@
     <meta name="description" content="nWallet: the wallet that says no when you can't." />
     <meta name="theme-color" content="#FFFFFF" />
     <title>nWallet</title>
+    <style>
+      /* Black from the very first frame on the website, before the code loads. The splash takes over. */
+      html.booting,
+      html.booting body {
+        background: #000;
+      }
+    </style>
+    <script>
+      if (location.pathname === '/') {
+        document.documentElement.classList.add('booting')
+        document.querySelector('meta[name="theme-color"]').content = '#000000'
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>

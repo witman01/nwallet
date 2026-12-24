@@ -10,7 +10,7 @@
   color-scheme: light;
 }
 
-:root[data-theme="locked"] {
+:root[data-theme='locked'] {
   --bg: #000000;
   --fg: #ffffff;
   --muted: #e5e5e5; /* #6b6b6b is only 3.9:1 on black, so secondary text goes light */
@@ -33,13 +33,13 @@ body {
 }
 
 body {
-  font-family: "Inter Variable", Inter, system-ui, sans-serif;
+  font-family: 'Inter Variable', Inter, system-ui, sans-serif;
   font-size: 16px;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
   font-feature-settings:
-    "tnum" 1,
-    "cv11" 1;
+    'tnum' 1,
+    'cv11' 1;
   font-variant-numeric: tabular-nums;
 }
 
@@ -485,7 +485,7 @@ input:focus-visible {
   border-color: var(--fg);
 }
 
-input[aria-invalid="true"] {
+input[aria-invalid='true'] {
   border-color: var(--fg);
 }
 
@@ -1242,7 +1242,7 @@ button.text-link {
   animation: up 0.4s calc(var(--i) * 0.25s + 0.2s) ease both;
 }
 
-.story-stage:not([data-scene="0"]) .p-list li {
+.story-stage:not([data-scene='0']) .p-list li {
   animation: none;
 }
 
@@ -1490,7 +1490,7 @@ button.text-link {
 }
 
 .dot-bar::after {
-  content: "";
+  content: '';
   position: absolute;
   inset: 0;
   background: var(--fg);
@@ -1672,11 +1672,10 @@ button.text-link {
 /* ---------- balance font ---------- */
 .amount,
 .p-amount {
-  font-family:
-    "Space Grotesk Variable", "Inter Variable", system-ui, sans-serif;
+  font-family: 'Space Grotesk Variable', 'Inter Variable', system-ui, sans-serif;
   font-weight: 700;
   letter-spacing: -0.035em;
-  font-feature-settings: "tnum" 1;
+  font-feature-settings: 'tnum' 1;
 }
 
 /* ---------- bottom navigation: a floating rounded bar ---------- */
@@ -1743,8 +1742,7 @@ button.text-link {
 }
 
 .lock-big {
-  font-family:
-    "Space Grotesk Variable", "Inter Variable", system-ui, sans-serif;
+  font-family: 'Space Grotesk Variable', 'Inter Variable', system-ui, sans-serif;
   font-size: 36px;
   font-weight: 700;
   letter-spacing: -0.03em;
@@ -1753,7 +1751,7 @@ button.text-link {
 }
 
 .lock-big span {
-  font-family: "Inter Variable", system-ui, sans-serif;
+  font-family: 'Inter Variable', system-ui, sans-serif;
   font-size: 16px;
   font-weight: 500;
   letter-spacing: 0;
