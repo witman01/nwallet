@@ -41,7 +41,7 @@ export function Splash() {
         <span className="splash-mark">
           <LogoMark size={56} />
         </span>
-        <span className="splash-name">nWallet</span>
+        <span className="splash-name">n.wallet</span>
       </div>
       <p className="splash-tag">The wallet that says no when you can't.</p>
     </div>

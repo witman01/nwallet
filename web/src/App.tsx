@@ -6,6 +6,7 @@ import Friend from './pages/Friend'
 import Home from './pages/Home'
 import Intro from './pages/Intro'
 import Landing from './pages/Landing'
+import Limit from './pages/Limit'
 import Lock from './pages/Lock'
 import NotYet from './pages/NotYet'
 import Pay from './pages/Pay'
@@ -27,6 +28,7 @@ export default function App() {
       <Route path="/friend" element={<Friend />} />
       <Route path="/add" element={<AddMoney />} />
       <Route path="/people/add" element={<AddPerson />} />
+      <Route path="/limit" element={<Limit />} />
       <Route path="/support" element={<Support />} />
       <Route path="*" element={<NotYet />} />
     </Routes>

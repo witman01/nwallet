@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { loadActivity, names, toDollars, TX_URL, type Activity as Item } from '../lib/chain'
-import { longDate, money, shortAddress } from '../lib/wallet'
+import { dateAndTime, money, shortAddress } from '../lib/wallet'
 import { Icon, type IconName } from './Icon'
 
 const DAY = 86_400_000
@@ -13,15 +13,21 @@ function describe(e: Item): { icon: IconName; title: string; sub?: string } {
     case 'locked':
       return {
         icon: 'lock',
-        title: `Locked for ${e.days} days`,
-        sub: e.until ? `Opens on ${longDate(e.until)}` : undefined,
+        title: e.days ? `Locked for ${e.days} ${e.days === 1 ? 'day' : 'days'}` : 'Locked for a few minutes',
+        sub: e.until ? `Opens ${dateAndTime(e.until)}` : undefined,
       }
     case 'paid':
       return { icon: 'send', title: `Paid ${usd(e.amount)}`, sub: `to ${who(e.to)}` }
     case 'added':
       return { icon: 'plus', title: `Added ${usd(e.amount)}`, sub: 'Test dollars' }
     case 'safe_added':
-      return { icon: 'person', title: `${who(e.to)} added to your list` }
+      return {
+        icon: 'person',
+        title: `${who(e.to)} added to your list`,
+        sub: e.limit !== undefined ? `Up to ${usd(e.limit)} a week while locked` : undefined,
+      }
+    case 'limit_set':
+      return { icon: 'person', title: `${who(e.to)}'s weekly limit is now ${usd(e.limit)}` }
     case 'safe_removed':
       return { icon: 'person', title: `${who(e.to)} removed from your list` }
     case 'requested':

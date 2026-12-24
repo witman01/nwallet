@@ -1,17 +1,46 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Activity } from '../components/Activity'
 import { BottomNav } from '../components/BottomNav'
 import { Icon } from '../components/Icon'
 import { LockTheme } from '../components/LockTheme'
 import { TopBar } from '../components/TopBar'
-import { CONTRACT_URL, type Activity as Item } from '../lib/chain'
-import { daysLeft, isLocked, lockOf, longDate, money, shortAddress, useWallet, type Wallet } from '../lib/wallet'
+import { CONTRACT_URL, keptSeen } from '../lib/chain'
+import {
+  dateAndTime,
+  isLocked,
+  lockOf,
+  money,
+  shortAddress,
+  timeLeft,
+  useWallet,
+  type SafePayee,
+  type Wallet,
+} from '../lib/wallet'
+import Kept from './Kept'
 import Landing from './Landing'
 
 export default function Home() {
   const { load, refresh, example } = useWallet()
+  const now = useNow(load)
+  const wallet = load.kind === 'ready' ? load.wallet : null
+
+  // Read the wallet again just after the lock ends, so the screen changes on its own.
+  const until = wallet?.lockedUntil
+  useEffect(() => {
+    if (!until || example) return
+    const wait = until - Date.now() + 6_000
+    if (wait > 2 ** 31 - 1) return
+    const t = window.setTimeout(refresh, Math.max(wait, 1_000))
+    return () => window.clearTimeout(t)
+  }, [until, example, refresh])
+
   if (load.kind === 'none') return <Landing />
+  // The lock has ended since this person last looked: "You kept it."
+  const last = wallet?.lastLock
+  if (wallet && last && !isLocked(wallet, now) && last.until <= now && keptSeen() !== last.until) {
+    return <Kept wallet={wallet} onDone={refresh} />
+  }
   const locked = lockOf(load)
 
   return (
@@ -21,17 +50,29 @@ export default function Home() {
         <TopBar />
         {load.kind === 'loading' && <Loading />}
         {load.kind === 'error' && <LoadError message={load.message} onRetry={refresh} />}
-        {load.kind === 'ready' && <Ready wallet={load.wallet} example={example} />}
+        {load.kind === 'ready' && <Ready wallet={load.wallet} example={example} now={now} />}
       </main>
       <BottomNav />
     </>
   )
 }
 
-function Ready({ wallet, example }: { wallet: Wallet; example: boolean }) {
-  const locked = isLocked(wallet)
-  const days = locked ? daysLeft(wallet.lockedUntil!) : 0
-  const [lockEvent, setLockEvent] = useState<Item | null>(null)
+/** The time now, ticking faster near the end of a short lock so the countdown stays right. */
+function useNow(load: ReturnType<typeof useWallet>['load']) {
+  const [now, setNow] = useState(() => Date.now())
+  const until = load.kind === 'ready' ? load.wallet.lockedUntil : null
+  useEffect(() => {
+    if (!until) return
+    const step = until - Date.now() < 3_600_000 ? 1_000 : 60_000
+    const t = window.setInterval(() => setNow(Date.now()), step)
+    return () => window.clearInterval(t)
+  }, [until])
+  return now
+}
+
+function Ready({ wallet, example, now }: { wallet: Wallet; example: boolean; now: number }) {
+  const locked = isLocked(wallet, now)
+  const left = locked ? timeLeft(wallet.lockedUntil!, now) : null
 
   return (
     <div className="dash">
@@ -40,7 +81,7 @@ function Ready({ wallet, example }: { wallet: Wallet; example: boolean }) {
           <Icon name={locked ? 'lock' : 'open'} />
           {locked ? (
             <p>
-              <strong>Locked.</strong> Opens in {days} {days === 1 ? 'day' : 'days'}.
+              <strong>Locked.</strong> Opens in {left!.n} {left!.unit}.
             </p>
           ) : (
             <p>
@@ -52,7 +93,7 @@ function Ready({ wallet, example }: { wallet: Wallet; example: boolean }) {
         <section className="balance" aria-label="Balance">
           <p className="label">Balance</p>
           <p className="amount">{money(wallet.balance)}</p>
-          {locked && <p className="sub">Opens on {longDate(wallet.lockedUntil!)}</p>}
+          {locked && <p className="sub">Opens {dateAndTime(wallet.lockedUntil!)}</p>}
         </section>
 
         {wallet.balance > 0 ? (
@@ -74,7 +115,7 @@ function Ready({ wallet, example }: { wallet: Wallet; example: boolean }) {
           </Link>
         )}
 
-        <LockCard wallet={wallet} lockEvent={lockEvent} />
+        <LockCard wallet={wallet} now={now} />
       </div>
 
       <div className="dash-side">
@@ -90,8 +131,12 @@ function Ready({ wallet, example }: { wallet: Wallet; example: boolean }) {
           </div>
           <p className="hint">
             {locked
-              ? 'The only people you can pay until the lock ends.'
-              : 'People you can always pay, even when locked.'}
+              ? `The only people you can pay until the lock ends, each up to their weekly limit.${
+                  wallet.weekEnds && wallet.weekEnds !== wallet.lockedUntil
+                    ? ` Limits start again ${dateAndTime(wallet.weekEnds)}.`
+                    : ''
+                }`
+              : 'People you can always pay. While locked, each has a weekly limit.'}
           </p>
 
           {wallet.safe.length === 0 ? (
@@ -104,15 +149,9 @@ function Ready({ wallet, example }: { wallet: Wallet; example: boolean }) {
               </Link>
             </div>
           ) : (
-            <ul>
+            <ul className="limits">
               {wallet.safe.map((p) => (
-                <li key={p.address}>
-                  <Icon name="person" />
-                  <span className="name">{p.name}</span>
-                  <span className="addr" aria-label={`Address ${p.address}`}>
-                    {shortAddress(p.address)}
-                  </span>
-                </li>
+                <LimitRow key={p.address} person={p} locked={locked} />
               ))}
             </ul>
           )}
@@ -146,38 +185,72 @@ function Ready({ wallet, example }: { wallet: Wallet; example: boolean }) {
       </div>
 
       <div className="dash-wide">
-        <Activity wallet={example ? undefined : wallet.id} onLock={setLockEvent} />
+        <Activity wallet={example ? undefined : wallet.id} />
       </div>
     </div>
   )
 }
 
-const DAY = 86_400_000
+/** One person on the list: their weekly limit, and while locked, how much of it is used. */
+function LimitRow({ person: p, locked }: { person: SafePayee; locked: boolean }) {
+  const used = p.limit > 0 ? Math.min(1, p.spent / p.limit) : 0
+  return (
+    <li className="limit-row">
+      <Icon name="person" />
+      <span className="name">
+        {p.name}
+        <small>
+          {locked
+            ? `${money(Math.max(0, p.limit - p.spent))} left of ${money(p.limit)} this week`
+            : `Up to ${money(p.limit)} a week when locked`}
+        </small>
+      </span>
+      <span className="addr" aria-label={`Address ${p.address}`}>
+        {shortAddress(p.address)}
+      </span>
+      <Link
+        to={`/limit?to=${encodeURIComponent(p.address)}`}
+        className="text-link small"
+        aria-label={`${locked ? 'Lower' : 'Change'} the weekly limit for ${p.name}`}
+      >
+        {locked ? 'Lower' : 'Change'}
+      </Link>
+      {locked && (
+        <span
+          className="meter"
+          role="meter"
+          aria-label={`${p.name}: ${money(p.spent)} of ${money(p.limit)} used this week`}
+          aria-valuemin={0}
+          aria-valuemax={p.limit}
+          aria-valuenow={p.spent}
+        >
+          <span style={{ transform: `scaleX(${used})` }} />
+        </span>
+      )}
+    </li>
+  )
+}
 
 /** How far through the lock you are, or an invitation to lock. */
-function LockCard({ wallet, lockEvent }: { wallet: Wallet; lockEvent: Item | null }) {
-  if (!isLocked(wallet)) {
+function LockCard({ wallet, now }: { wallet: Wallet; now: number }) {
+  if (!isLocked(wallet, now)) {
     return (
       <section className="lock-card" aria-label="Lock">
         <p className="label">Lock</p>
         <p className="lock-big">Not locked</p>
-        <p className="sub">Choose 7, 30 or 90 days. While locked, only your list can be paid.</p>
+        <p className="sub">Choose 7, 30 or 90 days. It opens at 9 in the morning on the last day.</p>
       </section>
     )
   }
   const until = wallet.lockedUntil!
-  const left = daysLeft(until)
-  // The latest lock event matches this lock if it ends at (about) the same time.
-  const start =
-    lockEvent?.until && lockEvent.days && Math.abs(lockEvent.until - until) < 6 * 3_600_000
-      ? lockEvent.until - lockEvent.days * DAY
-      : null
-  const done = start ? Math.min(1, Math.max(0, (Date.now() - start) / (until - start))) : null
+  const left = timeLeft(until, now)
+  const start = wallet.lastLock?.from ?? null
+  const done = start ? Math.min(1, Math.max(0, (now - start) / (until - start))) : null
   return (
     <section className="lock-card" aria-label="Lock">
       <p className="label">Lock</p>
       <p className="lock-big">
-        {left} <span>{left === 1 ? 'day left' : 'days left'}</span>
+        {left.n} <span>{left.unit} left</span>
       </p>
       {done !== null && (
         <div
@@ -192,7 +265,7 @@ function LockCard({ wallet, lockEvent }: { wallet: Wallet; lockEvent: Item | nul
         </div>
       )}
       <p className="sub">
-        {done !== null ? `${Math.round(done * 100)}% of the way. ` : ''}Opens on {longDate(until)}.
+        {done !== null ? `${Math.round(done * 100)}% of the way. ` : ''}Opens {dateAndTime(until)}.
       </p>
     </section>
   )

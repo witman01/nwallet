@@ -14,10 +14,13 @@ export function Headline() {
 
   useEffect(() => {
     if (reduced()) return
-    const t = window.setTimeout(() => {
-      setPrev(i)
-      setI((i + 1) % MOMENTS.length)
-    }, i === 0 ? HOLD_MS + 1400 : HOLD_MS)
+    const t = window.setTimeout(
+      () => {
+        setPrev(i)
+        setI((i + 1) % MOMENTS.length)
+      },
+      i === 0 ? HOLD_MS + 1400 : HOLD_MS,
+    )
     return () => window.clearTimeout(t)
   }, [i])
 

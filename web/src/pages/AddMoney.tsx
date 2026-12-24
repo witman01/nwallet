@@ -39,8 +39,16 @@ export default function AddMoney() {
           This is a test. Each tap adds 500 test dollars, which have no value. Anyone can add money, even while the
           wallet is locked. Taking it out is what the lock controls.
         </p>
-        {load.kind === 'error' && <Notice kind="error" title="We couldn't read your wallet">{load.message}</Notice>}
-        {error && <Notice kind="error" title="Nothing added">{error}</Notice>}
+        {load.kind === 'error' && (
+          <Notice kind="error" title="We couldn't read your wallet">
+            {load.message}
+          </Notice>
+        )}
+        {error && (
+          <Notice kind="error" title="Nothing added">
+            {error}
+          </Notice>
+        )}
         {hash && (
           <Notice kind="success" title="500 test dollars added" hash={hash}>
             Your balance updates on the home screen.

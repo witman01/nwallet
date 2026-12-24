@@ -56,8 +56,16 @@ export default function Ask() {
           </div>
         </dl>
 
-        {load.kind === 'error' && <Notice kind="error" title="We couldn't read your wallet">{load.message}</Notice>}
-        {error && <Notice kind="error" title="Not sent">{error}</Notice>}
+        {load.kind === 'error' && (
+          <Notice kind="error" title="We couldn't read your wallet">
+            {load.message}
+          </Notice>
+        )}
+        {error && (
+          <Notice kind="error" title="Not sent">
+            {error}
+          </Notice>
+        )}
 
         {sent ? (
           <>
@@ -91,7 +99,12 @@ export default function Ask() {
               {busy ? (
                 <Working label="Sending your request…" />
               ) : (
-                <button type="button" className="button primary" onClick={send} disabled={!wallet?.id || !to || !(amount > 0)}>
+                <button
+                  type="button"
+                  className="button primary"
+                  onClick={send}
+                  disabled={!wallet?.id || !to || !(amount > 0)}
+                >
                   <Icon name="friend" />
                   Send request
                 </button>

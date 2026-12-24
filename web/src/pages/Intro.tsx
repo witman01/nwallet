@@ -34,7 +34,7 @@ export default function Intro() {
       <Splash />
       <div className="site">
         <header className="site-header">
-          <Link to="/" className="wordmark" aria-label="nWallet, start">
+          <Link to="/" className="wordmark" aria-label="n.wallet, start">
             <LogoLockup />
           </Link>
           <nav aria-label="Main">
@@ -106,7 +106,7 @@ export default function Intro() {
         </main>
 
         <footer className="site-footer">
-          <span>nWallet runs on Stellar testnet. Test dollars have no value.</span>
+          <span>n.wallet runs on Stellar testnet. Test dollars have no value.</span>
           <span>
             <Link to="/support">Get support</Link>
             <a href="https://github.com/witman01/nwallet" target="_blank" rel="noreferrer">

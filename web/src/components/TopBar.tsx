@@ -4,7 +4,7 @@ import { LogoLockup } from './Logo'
 
 export function Wordmark() {
   return (
-    <Link to="/app" className="wordmark" aria-label="nWallet, home">
+    <Link to="/app" className="wordmark" aria-label="n.wallet, home">
       <LogoLockup />
     </Link>
   )

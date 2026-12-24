@@ -46,7 +46,7 @@ export function Story() {
   const balance = paid ? '$200.00' : '$500.00'
 
   return (
-    <figure className="story" aria-roledescription="animation" aria-label="How nWallet works">
+    <figure className="story" aria-roledescription="animation" aria-label="How n.wallet works">
       <div className="story-stage" data-scene={scene} aria-hidden="true">
         {/* the payment that comes in from the side */}
         <div className={`incoming ${scene === 3 ? 'show bet' : scene === 4 ? 'show rent' : ''}`}>
@@ -64,7 +64,7 @@ export function Story() {
           <div className="phone-notch" />
 
           <div className={`phone-home ${scene === 3 ? 'away' : ''}`}>
-            <p className="p-brand">nWallet</p>
+            <p className="p-brand">n.wallet</p>
             <p className="p-status">
               <Icon name={landed ? 'lock' : 'open'} size={14} />
               {landed ? 'Locked. Opens in 30 days.' : 'Open.'}
@@ -76,7 +76,9 @@ export function Story() {
 
             <div className={`p-button ${scene === 2 ? 'holding' : ''}`}>
               <span className="p-bar" />
-              <span className="p-button-label">{scene === 2 ? (landed ? 'Locked' : 'Hold to lock') : locked ? 'Pay' : 'Lock your wallet'}</span>
+              <span className="p-button-label">
+                {scene === 2 ? (landed ? 'Locked' : 'Hold to lock') : locked ? 'Pay' : 'Lock your wallet'}
+              </span>
             </div>
 
             <p className="p-head">Always allowed</p>
@@ -139,11 +141,7 @@ export function Story() {
             >
               <span
                 className="dot-bar"
-                style={
-                  i === scene && playing
-                    ? ({ animationDuration: `${s.ms}ms` } as React.CSSProperties)
-                    : undefined
-                }
+                style={i === scene && playing ? ({ animationDuration: `${s.ms}ms` } as React.CSSProperties) : undefined}
                 data-playing={i === scene && playing ? 'true' : undefined}
               />
             </button>

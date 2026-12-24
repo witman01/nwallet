@@ -4,5 +4,7 @@
   "passphrase": "Test SDF Network ; September 2015",
   "friendbot": "https://friendbot.stellar.org",
   "testDollar": "CDW5DOMILE2CTGCY3M5UPAOPWAPVC6UWWGW6K4E6MMEUDHOMPZM7P7PB",
-  "walletWasmHash": "6e39f086067cf7edff2cce86f77fce7a44113e6ce1a4a9ca4bb10ad15670f66a"
+  "walletWasmHash": "3dde77e19b746b81a39065232598047b15265b5cc92656d04a43bec1504143b0",
+  "batcherWasmHash": "db3350ca2133bfbb43d4e65740332bc7b871500f88c325732d73bbf446bbee51",
+  "tokenWasmHash": "f2821cb5232aebd16c3e4a7b54af6512398fa1f5668568c0f85e8849f7b11054"
 }

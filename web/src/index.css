@@ -1,4 +1,4 @@
-/* nWallet. Only black, white and three greys. The colours show the lock. */
+/* n.wallet. Only black, white and three greys. The colours show the lock. */
 
 :root {
   --bg: #ffffff;
@@ -33,8 +33,12 @@ body {
 }
 
 body {
-  font-family: 'Inter Variable', Inter, system-ui, sans-serif;
-  font-size: 16px;
+  font-family:
+    'Geist Variable',
+    system-ui,
+    -apple-system,
+    sans-serif;
+  font-size: 17px;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
   font-feature-settings:
@@ -81,13 +85,13 @@ a {
 
 .wordmark {
   font-weight: 800;
-  font-size: 20px;
+  font-size: 22px;
   letter-spacing: -0.03em;
   text-decoration: none;
 }
 
 .tag {
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 500;
   color: var(--muted);
   border: 1px solid var(--line);
@@ -125,7 +129,7 @@ a {
 
 .label {
   color: var(--muted);
-  font-size: 14px;
+  font-size: 15px;
 }
 
 .amount {
@@ -138,7 +142,7 @@ a {
 
 .sub {
   color: var(--muted);
-  font-size: 14px;
+  font-size: 15px;
 }
 
 .balance .sub {
@@ -187,7 +191,7 @@ a {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 600;
   text-decoration: none;
   min-height: 44px;
@@ -206,14 +210,14 @@ a {
 }
 
 .list h2 {
-  font-size: 16px;
+  font-size: 17px;
   font-weight: 650;
   line-height: 44px;
 }
 
 .hint {
   color: var(--muted);
-  font-size: 14px;
+  font-size: 15px;
 }
 
 .list .hint {
@@ -249,7 +253,7 @@ a {
 
 .addr {
   color: var(--muted);
-  font-size: 14px;
+  font-size: 15px;
 }
 
 .empty {
@@ -343,7 +347,7 @@ a {
 }
 
 .lead {
-  font-size: 20px;
+  font-size: 22px;
   margin-top: 16px;
 }
 
@@ -369,7 +373,7 @@ a {
 }
 
 .refused .sub {
-  font-size: 15px;
+  font-size: 16px;
   line-height: 1.6;
 }
 
@@ -427,11 +431,11 @@ a {
 .eyebrow {
   margin-top: 16px;
   color: var(--muted);
-  font-size: 14px;
+  font-size: 15px;
 }
 
 .question {
-  font-size: 32px;
+  font-size: 36px;
   font-weight: 750;
   letter-spacing: -0.035em;
   line-height: 1.15;
@@ -459,13 +463,13 @@ a {
 .form label {
   display: grid;
   gap: 6px;
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 500;
 }
 
 input {
   font: inherit;
-  font-size: 16px;
+  font-size: 17px;
   color: var(--fg);
   background: transparent;
   border: 1px solid var(--line);
@@ -490,7 +494,7 @@ input[aria-invalid='true'] {
 }
 
 .amount-input {
-  font-size: 28px;
+  font-size: 30px;
   font-weight: 700;
   min-height: 64px;
 }
@@ -499,7 +503,7 @@ input[aria-invalid='true'] {
   display: flex;
   gap: 8px;
   align-items: flex-start;
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 500;
 }
 
@@ -513,7 +517,7 @@ button.text-link {
   border: 0;
   color: var(--fg);
   font: inherit;
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 600;
   cursor: pointer;
   text-decoration: underline;
@@ -610,7 +614,7 @@ button.text-link {
 }
 
 .choice-n {
-  font-size: 40px;
+  font-size: 44px;
   font-weight: 750;
   letter-spacing: -0.04em;
   line-height: 1;
@@ -618,7 +622,7 @@ button.text-link {
 
 .choice-unit {
   color: var(--muted);
-  font-size: 14px;
+  font-size: 15px;
   margin-top: 6px;
 }
 
@@ -750,7 +754,7 @@ button.text-link {
 .proof {
   display: inline-block;
   margin-top: 8px;
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 600;
   color: var(--fg);
   text-underline-offset: 3px;
@@ -764,14 +768,14 @@ button.text-link {
 }
 
 .hero h1 {
-  font-size: clamp(36px, 10.5vw, 44px);
+  font-size: clamp(40px, 10.5vw, 48px);
   font-weight: 800;
   letter-spacing: -0.045em;
   line-height: 1.08;
 }
 
 .hero .lead {
-  font-size: 18px;
+  font-size: 19px;
   line-height: 1.5;
   color: var(--muted);
   margin: 10px 0 28px;
@@ -779,7 +783,7 @@ button.text-link {
 
 .section-label {
   margin: 72px 0 0;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 650;
   letter-spacing: 0.02em;
   color: var(--muted);
@@ -812,7 +816,7 @@ button.text-link {
   place-items: center;
   border: 1px solid var(--fg);
   border-radius: 50%;
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 650;
 }
 
@@ -824,7 +828,7 @@ button.text-link {
 
 .footnote {
   margin-top: 40px;
-  font-size: 13px;
+  font-size: 14px;
   line-height: 1.5;
   color: var(--muted);
 }
@@ -834,7 +838,7 @@ button.text-link {
   display: flex;
   flex-wrap: wrap;
   gap: 4px 20px;
-  font-size: 14px;
+  font-size: 15px;
 }
 
 .footer-links a {
@@ -882,7 +886,7 @@ button.text-link {
   display: flex;
   align-items: center;
   gap: 20px;
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 500;
 }
 
@@ -894,7 +898,7 @@ button.text-link {
   min-height: 40px;
   width: auto;
   padding: 0 16px;
-  font-size: 15px;
+  font-size: 16px;
 }
 
 .button.inverse {
@@ -929,7 +933,7 @@ button.text-link {
 }
 
 .site-hero .lead {
-  font-size: 19px;
+  font-size: 20px;
   color: var(--muted);
   max-width: 34ch;
   margin-top: 24px;
@@ -955,7 +959,7 @@ button.text-link {
   display: flex;
   align-items: center;
   gap: 10px;
-  font-size: 14px;
+  font-size: 15px;
   color: var(--muted);
 }
 
@@ -965,7 +969,7 @@ button.text-link {
 
 .site-section h2,
 .site-band h2 {
-  font-size: clamp(28px, 4vw, 40px);
+  font-size: clamp(31px, 4vw, 44px);
   font-weight: 750;
   letter-spacing: -0.04em;
   line-height: 1.1;
@@ -993,7 +997,7 @@ button.text-link {
 }
 
 .site-step-n {
-  font-size: 56px;
+  font-size: 60px;
   font-weight: 800;
   letter-spacing: -0.05em;
   line-height: 1;
@@ -1046,7 +1050,7 @@ button.text-link {
   justify-content: space-between;
   gap: 12px 24px;
   padding: 32px 0 40px;
-  font-size: 14px;
+  font-size: 15px;
   color: var(--muted);
 }
 
@@ -1116,7 +1120,7 @@ button.text-link {
   background: #fff;
   color: var(--pf);
   overflow: hidden;
-  font-size: 13px;
+  font-size: 14px;
   transition: color 0.3s;
 }
 
@@ -1178,7 +1182,7 @@ button.text-link {
 
 .p-brand {
   font-weight: 800;
-  font-size: 15px;
+  font-size: 16px;
   letter-spacing: -0.03em;
 }
 
@@ -1195,11 +1199,11 @@ button.text-link {
 .p-label {
   margin-top: 18px;
   color: var(--pm);
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .p-amount {
-  font-size: 36px;
+  font-size: 40px;
   font-weight: 750;
   letter-spacing: -0.045em;
   line-height: 1.1;
@@ -1302,7 +1306,7 @@ button.text-link {
   display: grid;
   place-items: center;
   font-weight: 700;
-  font-size: 12px;
+  font-size: 13px;
 }
 
 .phone-refused {
@@ -1320,7 +1324,7 @@ button.text-link {
 }
 
 .p-no {
-  font-size: 44px;
+  font-size: 48px;
   font-weight: 800;
   letter-spacing: -0.05em;
   line-height: 0.95;
@@ -1356,7 +1360,7 @@ button.text-link {
   color: #000;
   border: 1px solid #000;
   border-radius: 12px;
-  font-size: 13px;
+  font-size: 14px;
   opacity: 0;
   line-height: 1.25;
 }
@@ -1457,12 +1461,12 @@ button.text-link {
 }
 
 .story-step {
-  font-size: 13px;
+  font-size: 14px;
   color: var(--muted);
 }
 
 .story-title {
-  font-size: 22px;
+  font-size: 24px;
   font-weight: 750;
   letter-spacing: -0.03em;
   margin-top: 2px;
@@ -1693,9 +1697,10 @@ button.text-link {
 /* ---------- balance font ---------- */
 .amount,
 .p-amount {
-  font-family: 'Space Grotesk Variable', 'Inter Variable', system-ui, sans-serif;
-  font-weight: 700;
-  letter-spacing: -0.035em;
+  font-family: 'Geist Variable', system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  font-weight: 750;
+  letter-spacing: -0.05em;
   font-feature-settings: 'tnum' 1;
 }
 
@@ -1754,7 +1759,7 @@ button.text-link {
   min-height: 58px;
   border-radius: 18px;
   color: var(--muted);
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 500;
   text-decoration: none;
   -webkit-tap-highlight-color: transparent;
@@ -1822,8 +1827,9 @@ button.text-link {
 }
 
 .lock-big {
-  font-family: 'Space Grotesk Variable', 'Inter Variable', system-ui, sans-serif;
-  font-size: 36px;
+  font-family: 'Geist Variable', system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  font-size: 40px;
   font-weight: 700;
   letter-spacing: -0.03em;
   line-height: 1.15;
@@ -1831,8 +1837,8 @@ button.text-link {
 }
 
 .lock-big span {
-  font-family: 'Inter Variable', system-ui, sans-serif;
-  font-size: 16px;
+  font-family: 'Geist Variable', system-ui, sans-serif;
+  font-size: 17px;
   font-weight: 500;
   letter-spacing: 0;
   color: var(--muted);
@@ -1880,7 +1886,7 @@ button.text-link {
 }
 
 .act-when {
-  font-size: 13px;
+  font-size: 14px;
   color: var(--muted);
   white-space: nowrap;
 }
@@ -1940,7 +1946,7 @@ button.text-link {
     padding: 0 12px;
     margin-bottom: 20px;
     font-weight: 800;
-    font-size: 20px;
+    font-size: 22px;
     letter-spacing: -0.03em;
     text-decoration: none;
     color: var(--fg);
@@ -1955,7 +1961,7 @@ button.text-link {
     min-height: 48px;
     padding: 0 14px;
     border-radius: 14px;
-    font-size: 15px;
+    font-size: 16px;
   }
 
   .tab:not(.on):hover {
@@ -1969,7 +1975,7 @@ button.text-link {
     justify-items: start;
     margin-top: auto;
     padding: 0 12px;
-    font-size: 13px;
+    font-size: 14px;
     color: var(--muted);
   }
 
@@ -2061,7 +2067,7 @@ button.text-link {
     display: grid;
     gap: 10px;
     color: var(--muted);
-    font-size: 14px;
+    font-size: 15px;
   }
 }
 
@@ -2091,7 +2097,7 @@ button.text-link {
 }
 
 .splash-name {
-  font-size: 44px;
+  font-size: 48px;
   font-weight: 800;
   letter-spacing: -0.04em;
   animation: splash-name 0.6s 0.2s cubic-bezier(0.2, 0.8, 0.2, 1) both;
@@ -2099,7 +2105,7 @@ button.text-link {
 
 .splash-tag {
   color: #e5e5e5;
-  font-size: 15px;
+  font-size: 16px;
   animation: splash-fade 0.5s 0.55s ease both;
 }
 
@@ -2146,7 +2152,7 @@ button.text-link {
 
 @media (max-width: 420px) {
   .splash-name {
-    font-size: 36px;
+    font-size: 40px;
   }
 }
 
@@ -2155,6 +2161,247 @@ button.text-link {
     zoom: 1.6;
   }
   .splash-tag {
-    font-size: 18px;
+    font-size: 19px;
+  }
+}
+
+/* ---------- weekly limits ---------- */
+.name small {
+  display: block;
+  margin-top: 2px;
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.list li.limit-row {
+  grid-template-columns: 20px minmax(0, 1fr) auto auto;
+  row-gap: 10px;
+  padding: 14px 0;
+}
+
+.limit-row .meter {
+  grid-column: 2 / -1;
+}
+
+.meter {
+  display: block;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--line);
+  overflow: hidden;
+}
+
+.meter span {
+  display: block;
+  height: 100%;
+  background: var(--fg);
+  transform-origin: left;
+  transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.text-link.small {
+  font-size: 15px;
+}
+
+.money-input {
+  position: relative;
+  display: block;
+}
+
+.money-input > span {
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-weight: 600;
+  pointer-events: none;
+}
+
+.money-input input {
+  padding-left: 32px;
+}
+
+.form label .hint {
+  font-weight: 400;
+}
+
+/* four lock choices when the 3-minute demo is offered */
+.choices.four {
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.choices.four .choice-n {
+  font-size: 36px;
+}
+
+.choices.four .choice-unit {
+  font-size: 13px;
+  text-align: center;
+}
+
+/* ---------- a note to yourself ---------- */
+.note-field {
+  display: grid;
+  gap: 8px;
+  margin-top: 24px;
+}
+
+.note-label {
+  font-size: 15px;
+  font-weight: 500;
+}
+
+textarea {
+  font: inherit;
+  font-size: 17px;
+  line-height: 1.45;
+  color: var(--fg);
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  width: 100%;
+  resize: none;
+}
+
+textarea::placeholder {
+  color: var(--muted);
+}
+
+textarea:focus-visible {
+  outline: 2px solid var(--fg);
+  outline-offset: 0;
+  border-color: var(--fg);
+}
+
+.note-hint {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.note-hint span:first-child {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.note-hint span:last-child {
+  font-feature-settings: 'tnum' 1;
+}
+
+/* the note, on the refusal screen */
+.self-note {
+  margin: 32px 0 0;
+  padding: 18px 20px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.self-note figcaption {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.self-note blockquote {
+  margin: 8px 0 0;
+  font-size: 19px;
+  line-height: 1.45;
+  font-weight: 500;
+}
+
+.self-note + .attempt {
+  margin-top: 24px;
+}
+
+/* ---------- you kept it ---------- */
+.kept-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 48px 0;
+}
+
+.kept-mark {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  margin-bottom: 28px;
+  border: 1px solid var(--fg);
+  border-radius: 50%;
+  animation: kept-in 0.6s 0.9s cubic-bezier(0.3, 1.4, 0.5, 1) both;
+}
+
+.kept h1 {
+  font-size: clamp(48px, 15vw, 68px);
+  font-weight: 800;
+  letter-spacing: -0.05em;
+  line-height: 1;
+  animation: kept-up 0.6s 1s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.kept-length {
+  margin-top: 10px;
+  font-family: 'Geist Variable', system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  font-size: clamp(40px, 12vw, 56px);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+  animation: kept-up 0.6s 1.15s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.kept .sub {
+  margin-top: 24px;
+  font-size: 17px;
+  line-height: 1.6;
+  animation: kept-up 0.6s 1.3s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.kept .actions {
+  animation: kept-up 0.6s 1.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes kept-in {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+}
+
+@keyframes kept-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kept-mark,
+  .kept h1,
+  .kept-length,
+  .kept .sub,
+  .kept .actions,
+  .meter span {
+    animation: none;
+    transition: none;
+  }
+}
+
+@media (max-width: 599px) {
+  .limit-row .addr {
+    display: none;
+  }
+  .list li.limit-row {
+    grid-template-columns: 20px minmax(0, 1fr) auto;
   }
 }

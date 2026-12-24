@@ -3,32 +3,38 @@ import { useNavigate } from 'react-router-dom'
 import { Back } from '../components/Back'
 import { BottomNav } from '../components/BottomNav'
 import { HoldButton } from '../components/HoldButton'
+import { Icon } from '../components/Icon'
 import { LockTheme } from '../components/LockTheme'
 import { Notice, Working } from '../components/Notice'
 import { TopBar } from '../components/TopBar'
-import { lock } from '../lib/chain'
-import { isLocked, longDate, useWallet } from '../lib/wallet'
+import { lock, note as savedNote, setNote } from '../lib/chain'
+import { dateAndTime, isLocked, lockEnd, useWallet } from '../lib/wallet'
 
-const CHOICES = [7, 30, 90] as const
-const DAY = 86_400_000
+type Choice = 7 | 30 | 90 | 'demo'
+const NOTE_MAX = 120
 
 export default function Lock() {
   const navigate = useNavigate()
   const { load } = useWallet()
-  const [days, setDays] = useState<(typeof CHOICES)[number]>(30)
+  const [choice, setChoice] = useState<Choice>(30)
+  const [note, setNoteText] = useState(() => savedNote()?.text ?? '')
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
   const wallet = load.kind === 'ready' ? load.wallet : null
   const already = wallet && isLocked(wallet) ? wallet.lockedUntil! : null
-  const opens = Math.max(Date.now() + days * DAY, already ?? 0)
+  const opens = lockEnd(choice)
+  const tooShort = already !== null && opens < already
+  const choices: Choice[] = wallet?.demo ? [7, 30, 90, 'demo'] : [7, 30, 90]
 
   const confirm = async () => {
-    if (!wallet?.id) return
+    if (!wallet?.id || tooShort) return
     setBusy(true)
     setError(null)
     try {
-      await lock(wallet.id, days)
+      await lock(wallet.id, lockEnd(choice))
+      // The note stays on this device. It is never put on-chain or sent anywhere.
+      setNote(note)
       navigate('/app')
     } catch (e) {
       setError(e instanceof Error ? e.message : 'That didn’t work. Your wallet is unchanged.')
@@ -43,9 +49,10 @@ export default function Lock() {
         <aside className="page-aside" aria-label="About locking">
           <p className="notice-title">What happens when you lock</p>
           <ul>
-            <li>Only the people on your list can be paid.</li>
-            <li>Anyone else needs your friend to approve that one payment.</li>
+            <li>Only the people on your list can be paid, each up to their weekly limit.</li>
+            <li>Anyone else, or anything over a limit, needs your friend to approve that one payment.</li>
             <li>You can still add money. Taking it out is what the lock controls.</li>
+            <li>It opens at 9 in the morning on the last day, never in the middle of the night.</li>
             <li>Nobody can end it early, not even you. Stellar keeps the date.</li>
           </ul>
         </aside>
@@ -54,26 +61,56 @@ export default function Lock() {
         <h1 className="question">How long?</h1>
         <p className="sub">
           {already
-            ? `You're locked until ${longDate(already)}. You can make it longer, never shorter.`
-            : 'While locked, you can only pay the people on your list.'}
+            ? `You're locked until ${dateAndTime(already)}. You can make it longer, never shorter.`
+            : 'While locked, you can only pay the people on your list, up to their weekly limits.'}
         </p>
 
-        <fieldset className="choices" disabled={busy}>
+        <fieldset className={`choices${choices.length === 4 ? ' four' : ''}`} disabled={busy}>
           <legend className="visually-hidden">Lock length</legend>
-          {CHOICES.map((d) => (
-            <label key={d} className={`choice ${days === d ? 'on' : ''}`}>
-              <input type="radio" name="days" value={d} checked={days === d} onChange={() => setDays(d)} />
-              <span className="choice-n">{d}</span>
-              <span className="choice-unit">days</span>
+          {choices.map((c) => (
+            <label key={c} className={`choice ${choice === c ? 'on' : ''}`}>
+              <input type="radio" name="length" value={c} checked={choice === c} onChange={() => setChoice(c)} />
+              <span className="choice-n">{c === 'demo' ? 3 : c}</span>
+              <span className="choice-unit">{c === 'demo' ? 'min demo' : 'days'}</span>
             </label>
           ))}
         </fieldset>
 
+        <label className="note-field">
+          <span className="note-label">
+            A note to yourself <span className="hint">(optional)</span>
+          </span>
+          <textarea
+            value={note}
+            maxLength={NOTE_MAX}
+            rows={2}
+            onChange={(e) => setNoteText(e.target.value.replace(/\n/g, ' '))}
+            placeholder="Why you're doing this. You'll see it if a payment is refused."
+            aria-describedby="note-hint"
+            disabled={busy}
+          />
+          <span id="note-hint" className="note-hint">
+            <span>
+              <Icon name="lock" size={14} /> Kept on this phone only. Never sent anywhere.
+            </span>
+            <span aria-live="polite">
+              {note.length}/{NOTE_MAX}
+            </span>
+          </span>
+        </label>
+
         <div className="warning" role="note">
           <p className="notice-title">You can't undo this.</p>
-          <p className="sub">It opens on {longDate(opens)}.</p>
+          <p className="sub">
+            It opens on <strong>{dateAndTime(opens)}</strong>.
+          </p>
         </div>
 
+        {tooShort && (
+          <Notice kind="info" title="Your lock already runs longer">
+            Pick a longer one, or keep the lock you have.
+          </Notice>
+        )}
         {load.kind === 'error' && (
           <Notice kind="error" title="We couldn't read your wallet">
             {load.message}
@@ -90,8 +127,8 @@ export default function Lock() {
             <Working label="Locking your wallet…" />
           ) : (
             <>
-              <HoldButton onConfirm={confirm} disabled={!wallet?.id}>
-                Hold to lock for {days} days
+              <HoldButton onConfirm={confirm} disabled={!wallet?.id || tooShort}>
+                Hold to lock for {choice === 'demo' ? '3 minutes' : `${choice} days`}
               </HoldButton>
               <p id="hold-help" className="hint center">
                 Press and hold until the bar fills.

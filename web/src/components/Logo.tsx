@@ -1,6 +1,6 @@
 import { useId } from 'react'
 
-// The nWallet mark: half white, half black, like the app when it locks.
+// The n.wallet mark: half white, half black, like the app when it locks.
 // From 1 December to 6 January it wears a red and white Christmas cap, as a seasonal greeting.
 
 export const isChristmas = (d = new Date()) => d.getMonth() === 11 || (d.getMonth() === 0 && d.getDate() <= 6)
@@ -46,7 +46,7 @@ function Letter({ fill, clip }: { fill: string; clip: string }) {
       x="256"
       y="372"
       textAnchor="middle"
-      fontFamily="'Inter Variable', Inter, Helvetica, Arial, sans-serif"
+      fontFamily="'Geist Variable', Helvetica, Arial, sans-serif"
       fontWeight="800"
       fontSize="360"
       letterSpacing="-12"
@@ -90,7 +90,7 @@ export function LogoLockup() {
   return (
     <>
       <LogoMark />
-      <span>nWallet</span>
+      <span>n.wallet</span>
     </>
   )
 }

@@ -6,7 +6,7 @@ import { LockTheme } from '../components/LockTheme'
 import { Notice, Working } from '../components/Notice'
 import { TopBar } from '../components/TopBar'
 import { addSafe, randomAddress, setName } from '../lib/chain'
-import { isLocked, lockOf, useWallet, type Payee } from '../lib/wallet'
+import { isLocked, lockOf, money, useWallet, type Payee } from '../lib/wallet'
 import { PersonForm } from './Setup'
 
 export default function AddPerson() {
@@ -15,14 +15,14 @@ export default function AddPerson() {
   const locked = wallet ? isLocked(wallet) : false
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
-  const [added, setAdded] = useState<{ p: Payee; hash: string } | null>(null)
+  const [added, setAdded] = useState<{ p: Payee & { limit?: number }; hash: string } | null>(null)
 
-  const add = async (p: Payee) => {
-    if (!wallet?.id) return
+  const add = async (p: Payee & { limit?: number }) => {
+    if (!wallet?.id || !p.limit) return
     setBusy(true)
     setError(null)
     try {
-      const r = await addSafe(wallet.id, p.address)
+      const r = await addSafe(wallet.id, p.address, p.limit)
       setName(p.address, p.name)
       setAdded({ p, hash: r.hash })
     } catch (e) {
@@ -45,7 +45,9 @@ export default function AddPerson() {
           </Notice>
         ) : added ? (
           <>
-            <Notice kind="success" title={`${added.p.name} is on your list`} hash={added.hash} />
+            <Notice kind="success" title={`${added.p.name} is on your list`} hash={added.hash}>
+              While locked, they can get up to {money(added.p.limit ?? 0)} a week.
+            </Notice>
             <div className="bottom">
               <Link to="/app" className="button primary">
                 Done
@@ -56,11 +58,16 @@ export default function AddPerson() {
           <Working label="Saving…" />
         ) : (
           <>
-            {error && <Notice kind="error" title="Not added">{error}</Notice>}
+            {error && (
+              <Notice kind="error" title="Not added">
+                {error}
+              </Notice>
+            )}
             <PersonForm
+              withLimit
               submitLabel="Add to list"
               onAdd={add}
-              example={() => ({ name: 'Landlord', address: randomAddress() })}
+              example={() => ({ name: 'Landlord', address: randomAddress(), limit: 300 })}
             />
           </>
         )}

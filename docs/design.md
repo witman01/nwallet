@@ -1,6 +1,6 @@
-# nWallet design
+# n.wallet design
 
-The product is called **nWallet**: a lowercase n, a capital W.
+The product is called **n.wallet**: a lowercase n, a capital W.
 Tagline: "The wallet that says no when you can't."
 The refusal screen says "Not tonight."
 
@@ -31,7 +31,7 @@ A simple black and white wallet. Calm, serious, lots of empty space.
 - Simple line icons only. No emojis, stock photos, coins or crypto art.
 
 ## Logo
-The Split mark: a rounded square, white on top and black below, with an n that changes colour where they meet, like the app when it locks. Next to it, "nWallet" in bold. From 1 December to 6 January the mark wears a red and white Christmas cap, as a seasonal greeting. Files: brand/logo.svg and brand/logo-christmas.svg.
+The Split mark: a rounded square, white on top and black below, with an n that changes colour where they meet, like the app when it locks. Next to it, "n.wallet" in bold. From 1 December to 6 January the mark wears a red and white Christmas cap, as a seasonal greeting. Files: brand/logo.svg and brand/logo-christmas.svg.
 
 ## Screens
 1. Landing: name, tagline, one button "Create your wallet", then three short steps: Choose who you always pay. Pick a friend. Lock it.

@@ -93,11 +93,18 @@ function Request({ wallet, id }: { wallet: string; id: number }) {
   useEffect(() => {
     Promise.all([loadWallet(wallet), loadRequest(wallet, id)])
       .then(([w, r]) => setView({ kind: 'ready', wallet: w, request: r }))
-      .catch((e) => setView({ kind: 'error', message: e instanceof Error ? e.message : "We couldn't find this request." }))
+      .catch((e) =>
+        setView({ kind: 'error', message: e instanceof Error ? e.message : "We couldn't find this request." }),
+      )
   }, [wallet, id])
 
   if (view.kind === 'loading') return <Working label="Loading the request…" />
-  if (view.kind === 'error') return <Notice kind="error" title="We couldn't load this request">{view.message}</Notice>
+  if (view.kind === 'error')
+    return (
+      <Notice kind="error" title="We couldn't load this request">
+        {view.message}
+      </Notice>
+    )
 
   const { wallet: w, request: r } = view
   const who = names()[w.owner] ?? `Wallet ${shortAddress(w.owner)}`
@@ -120,7 +127,9 @@ function Request({ wallet, id }: { wallet: string; id: number }) {
   return (
     <>
       <h1 className="question">{result ? (result.yes ? 'Approved.' : 'Not now.') : 'A friend is asking'}</h1>
-      {!result && <p className="sub">They're locked, and this person isn't on their list. Only you can let it through.</p>}
+      {!result && (
+        <p className="sub">They're locked, and this person isn't on their list. Only you can let it through.</p>
+      )}
 
       <dl className="attempt">
         <div>
@@ -139,7 +148,11 @@ function Request({ wallet, id }: { wallet: string; id: number }) {
 
       {result ? (
         <>
-          <Notice kind={result.yes ? 'success' : 'info'} title={result.yes ? 'The money is on its way' : 'Nothing was sent'} hash={result.hash}>
+          <Notice
+            kind={result.yes ? 'success' : 'info'}
+            title={result.yes ? 'The money is on its way' : 'Nothing was sent'}
+            hash={result.hash}
+          >
             {result.yes ? 'It went straight to the person they wanted to pay.' : 'They can ask again if it matters.'}
           </Notice>
           <div className="bottom">
@@ -162,7 +175,11 @@ function Request({ wallet, id }: { wallet: string; id: number }) {
         </Notice>
       ) : (
         <>
-          {error && <Notice kind="error" title="Not sent">{error}</Notice>}
+          {error && (
+            <Notice kind="error" title="Not sent">
+              {error}
+            </Notice>
+          )}
           <div className="bottom">
             {busy ? (
               <Working label={busy === 'yes' ? 'Approving…' : 'Saying no…'} />

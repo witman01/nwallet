@@ -32,7 +32,7 @@ export function BottomNav() {
 
   return (
     <nav className={`tabbar${away ? ' away' : ''}`} aria-label="Main">
-      <NavLink to="/" className="side-brand desk-only" aria-label="nWallet website">
+      <NavLink to="/" className="side-brand desk-only" aria-label="n.wallet website">
         <LogoLockup />
       </NavLink>
       {pill >= 0 && <span className="tab-pill" aria-hidden="true" style={{ '--i': pill } as CSSProperties} />}

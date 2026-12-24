@@ -1,4 +1,4 @@
-"""Seven nWallet logo concepts, each plain and with a Christmas cap. Black and white only.
+"""Seven n.wallet logo concepts, each plain and with a Christmas cap. Black and white only.
 Writes concepts/*.svg and concepts/preview.html. Run: python3 concepts/generate.py"""
 from pathlib import Path
 
@@ -60,7 +60,7 @@ rows = []
 for key, (name, idea, body) in CONCEPTS.items():
     (OUT / f"{key}.svg").write_text(svg(body))
     (OUT / f"{key}-christmas.svg").write_text(svg(body, cap=True))
-    word = "nWallet." if key == "3-full-stop" else "nWallet"
+    word = "n.wallet." if key == "3-full-stop" else "n.wallet"
     rows.append(f"""
     <section>
       <h2>{key.split('-')[0]}. {name}</h2><p>{idea}</p>
@@ -73,7 +73,7 @@ for key, (name, idea, body) in CONCEPTS.items():
       </div>
     </section>""")
 
-(OUT / "preview.html").write_text(f"""<!doctype html><meta charset="utf-8"><title>nWallet logo concepts</title>
+(OUT / "preview.html").write_text(f"""<!doctype html><meta charset="utf-8"><title>n.wallet logo concepts</title>
 <style>
 @font-face {{ font-family: 'Inter Variable'; src: url('../../web/node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2') format('woff2'); font-weight: 100 900; }}
 body {{ font-family: 'Inter Variable', system-ui; margin: 0; padding: 32px; background: #f5f5f5; color: #000; }}
@@ -90,7 +90,7 @@ figcaption {{ font-size: 12px; color: #6b6b6b; }}
 .lock figcaption {{ grid-column: 1 / 3; }}
 .dark {{ background: #000; color: #fff; }} .dark figcaption {{ color: #e5e5e5; }}
 </style>
-<h1>nWallet: 7 logo concepts</h1>
+<h1>n.wallet: 7 logo concepts</h1>
 {''.join(rows)}
 """)
 print("wrote", len(CONCEPTS) * 2, "svgs")

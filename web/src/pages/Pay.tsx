@@ -7,7 +7,7 @@ import { LockTheme } from '../components/LockTheme'
 import { Notice, Working } from '../components/Notice'
 import { TopBar } from '../components/TopBar'
 import { ContractError, isAddress, pay, toUnits } from '../lib/chain'
-import { lockOf, money, shortAddress, useWallet } from '../lib/wallet'
+import { isLocked, lockOf, money, shortAddress, useWallet } from '../lib/wallet'
 
 export default function Pay() {
   const navigate = useNavigate()
@@ -33,8 +33,10 @@ export default function Pay() {
       const r = await pay(wallet.id, to.trim(), toUnits(n))
       setDone({ hash: r.hash, to: to.trim(), amount: n })
     } catch (err) {
-      if (err instanceof ContractError && err.code === 2) {
-        navigate(`/refused?to=${encodeURIComponent(to.trim())}&amount=${n}`)
+      // Not on the list (2) or over the weekly limit (11): the calm refusal screen, not an error.
+      if (err instanceof ContractError && (err.code === 2 || err.code === 11)) {
+        const reason = err.code === 11 ? '&reason=limit' : ''
+        navigate(`/refused?to=${encodeURIComponent(to.trim())}&amount=${n}${reason}`)
         return
       }
       setError(err instanceof Error ? err.message : 'That didn’t work. Nothing was sent.')
@@ -44,6 +46,7 @@ export default function Pay() {
   }
 
   const nameOf = (a: string) => wallet?.safe.find((p) => p.address === a)?.name
+  const locked = wallet ? isLocked(wallet) : false
 
   return (
     <>
@@ -54,6 +57,7 @@ export default function Pay() {
           <ul>
             <li>When your wallet is open, you can pay any Stellar address.</li>
             <li>When it is locked, the network checks your list before anything moves.</li>
+            <li>Each person on your list can get up to their weekly limit while you're locked.</li>
             <li>If the person isn't on your list, nothing is sent. You can ask your friend instead.</li>
           </ul>
         </aside>
@@ -97,7 +101,14 @@ export default function Pay() {
                     onClick={() => setTo(p.address)}
                   >
                     <Icon name="person" />
-                    <span className="name">{p.name}</span>
+                    <span className="name">
+                      {p.name}
+                      <small>
+                        {locked
+                          ? `${money(Math.max(0, p.limit - p.spent))} left this week`
+                          : `Up to ${money(p.limit)} a week when locked`}
+                      </small>
+                    </span>
                     <span className="addr">{shortAddress(p.address)}</span>
                   </button>
                 ))}

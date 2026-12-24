@@ -1,4 +1,4 @@
-// Talks to the nWallet contract on Stellar testnet.
+// Talks to the n.wallet contract on Stellar testnet.
 // Keys live in this browser's storage. Testnet only: these keys never hold real money.
 
 import {
@@ -35,6 +35,9 @@ export const ERRORS: Record<number, string> = {
   8: 'Your friend has to be someone else.',
   9: "Your wallet isn't locked, so you can pay directly.",
   10: "The wallet can't pay itself.",
+  11: "That's more than this person's weekly limit.",
+  12: 'While your wallet is locked, a limit can go down but never up.',
+  13: 'A lock can be made longer, never shorter.',
 }
 
 export class ContractError extends Error {
@@ -49,10 +52,11 @@ export class NetworkError extends Error {}
 
 // ---------- keys and local names ----------
 
+// `nw2.`: wallets made with the first contract (no weekly limits) are left behind on purpose.
 const store = {
-  get: (k: string) => localStorage.getItem(`nw.${k}`),
-  set: (k: string, v: string) => localStorage.setItem(`nw.${k}`, v),
-  del: (k: string) => localStorage.removeItem(`nw.${k}`),
+  get: (k: string) => localStorage.getItem(`nw2.${k}`),
+  set: (k: string, v: string) => localStorage.setItem(`nw2.${k}`, v),
+  del: (k: string) => localStorage.removeItem(`nw2.${k}`),
 }
 
 export function ownerKey(): Keypair | null {
@@ -86,8 +90,31 @@ export function setName(address: string, name: string) {
 }
 
 export function forgetWallet() {
-  for (const k of ['owner', 'wallet', 'names', 'friendKey', 'since']) store.del(k)
+  for (const k of ['owner', 'wallet', 'names', 'friendKey', 'since', 'note', 'kept']) store.del(k)
 }
+
+// ---------- things kept on this device only, never on-chain or on a server ----------
+
+export type Note = { text: string; at: number }
+
+export function note(): Note | null {
+  try {
+    const n = JSON.parse(store.get('note') ?? 'null')
+    return n && typeof n.text === 'string' ? n : null
+  } catch {
+    return null
+  }
+}
+
+export function setNote(text: string) {
+  const t = text.trim().slice(0, 120)
+  if (t) store.set('note', JSON.stringify({ text: t, at: Date.now() }))
+  else store.del('note')
+}
+
+/** The lock (its end time) whose "You kept it" screen was already shown or put off. */
+export const keptSeen = () => Number(store.get('kept') ?? 0)
+export const setKeptSeen = (until: number) => store.set('kept', String(until))
 
 export const randomAddress = () => Keypair.random().publicKey()
 
@@ -186,8 +213,8 @@ async function read(contractId: string, method: string, ...args: xdr.ScVal[]): P
 const addr = (a: string) => new Address(a).toScVal()
 const i128 = (n: bigint) => nativeToScVal(n, { type: 'i128' })
 const u32 = (n: number) => nativeToScVal(n, { type: 'u32' })
-const call = (wallet: string, method: string, ...args: xdr.ScVal[]) =>
-  new Contract(wallet).call(method, ...args)
+const u64 = (n: number) => nativeToScVal(BigInt(n), { type: 'u64' })
+const call = (wallet: string, method: string, ...args: xdr.ScVal[]) => new Contract(wallet).call(method, ...args)
 
 // ---------- the wallet ----------
 
@@ -196,8 +223,12 @@ export type ChainWallet = {
   owner: string
   friend: string
   balance: bigint
-  lockedUntil: number | null // ms
-  safe: string[]
+  lockedUntil: number | null // ms, null when open
+  lastLock: { from: number; until: number } | null // ms, the latest lock even if it has ended
+  demo: boolean
+  limits: Record<string, bigint> // safe-list address -> weekly limit
+  spent: Record<string, bigint> // paid this week of the lock
+  weekEnds: number | null // ms
 }
 
 export type ChainRequest = {
@@ -209,22 +240,28 @@ export type ChainRequest = {
 
 const STATUS = ['pending', 'approved', 'declined', 'cancelled'] as const
 
-function keysOf(m: unknown): string[] {
-  if (m instanceof Map) return [...m.keys()].map(String)
-  if (m && typeof m === 'object') return Object.keys(m)
-  return []
+function amounts(m: unknown): Record<string, bigint> {
+  const entries = m instanceof Map ? [...m.entries()] : m && typeof m === 'object' ? Object.entries(m) : []
+  return Object.fromEntries(entries.map(([k, v]) => [String(k), BigInt(v as bigint)]))
 }
 
 export async function loadWallet(id: string): Promise<ChainWallet> {
   const s = (await read(id, 'state')) as Record<string, unknown>
   const until = Number(s.locked_until) * 1000
+  const from = Number(s.locked_from) * 1000
+  // the chain's clock, not this device's, decides whether it is locked
+  const now = Number(s.now) * 1000
   return {
     id,
     owner: String(s.owner),
     friend: String(s.friend),
     balance: BigInt(s.balance as bigint),
-    lockedUntil: until > Date.now() ? until : null,
-    safe: keysOf(s.safe),
+    lockedUntil: until > now ? until : null,
+    lastLock: until > 0 ? { from, until } : null,
+    demo: Boolean(s.demo),
+    limits: amounts(s.safe),
+    spent: amounts(s.spent),
+    weekEnds: Number(s.week_ends) > 0 ? Number(s.week_ends) * 1000 : null,
   }
 }
 
@@ -241,7 +278,7 @@ export async function loadRequest(wallet: string, id: number): Promise<ChainRequ
 /** Creates a test account and a wallet contract for it. `onStep` reports progress for the screen. */
 export async function createWallet(
   friend: string,
-  safe: { name: string; address: string }[],
+  safe: { name: string; address: string; limit: number }[],
   friendName: string,
   onStep: (step: number) => void,
 ): Promise<string> {
@@ -260,7 +297,13 @@ export async function createWallet(
       address: new Address(owner.publicKey()),
       wasmHash: Buffer.from(net.walletWasmHash, 'hex'),
       salt: Buffer.from(salt),
-      constructorArgs: [addr(owner.publicKey()), addr(friend), addr(net.testDollar)],
+      // demo: on testnet a lock can also be 3 minutes, to see one end
+      constructorArgs: [
+        addr(owner.publicKey()),
+        addr(friend),
+        addr(net.testDollar),
+        nativeToScVal(true, { type: 'bool' }),
+      ],
     }),
   )
   const id = String(value)
@@ -271,7 +314,7 @@ export async function createWallet(
   onStep(2)
   for (const p of safe) {
     setName(p.address, p.name)
-    await submit(owner, call(id, 'add_safe', addr(p.address)))
+    await submit(owner, call(id, 'add_safe', addr(p.address), i128(toUnits(p.limit))))
   }
 
   onStep(3)
@@ -289,10 +332,14 @@ export async function addMoney(wallet: string) {
   return submit(owner(), new Contract(net.testDollar).call('claim', addr(wallet), i128(500n * UNIT)))
 }
 
-export const addSafe = (wallet: string, payee: string) => submit(owner(), call(wallet, 'add_safe', addr(payee)))
-export const removeSafe = (wallet: string, payee: string) =>
-  submit(owner(), call(wallet, 'remove_safe', addr(payee)))
-export const lock = (wallet: string, days: 7 | 30 | 90) => submit(owner(), call(wallet, 'lock', u32(days)))
+export const addSafe = (wallet: string, payee: string, limit: number) =>
+  submit(owner(), call(wallet, 'add_safe', addr(payee), i128(toUnits(limit))))
+export const setLimit = (wallet: string, payee: string, limit: number) =>
+  submit(owner(), call(wallet, 'set_limit', addr(payee), i128(toUnits(limit))))
+export const removeSafe = (wallet: string, payee: string) => submit(owner(), call(wallet, 'remove_safe', addr(payee)))
+/** Locks until `until` (ms). */
+export const lock = (wallet: string, until: number) =>
+  submit(owner(), call(wallet, 'lock', u64(Math.floor(until / 1000))))
 export const pay = (wallet: string, to: string, amount: bigint) =>
   submit(owner(), call(wallet, 'pay', addr(to), i128(amount)))
 export const ask = async (wallet: string, to: string, amount: bigint) => {
@@ -312,18 +359,37 @@ export async function answer(wallet: string, id: number, yes: boolean) {
 
 export type Activity = {
   id: string
-  kind: 'locked' | 'paid' | 'added' | 'safe_added' | 'safe_removed' | 'requested' | 'answered' | 'friend_changed'
+  kind:
+    | 'locked'
+    | 'paid'
+    | 'added'
+    | 'safe_added'
+    | 'safe_removed'
+    | 'limit_set'
+    | 'requested'
+    | 'answered'
+    | 'friend_changed'
   at: number // ms
   hash: string
   to?: string
   amount?: bigint
   days?: number
   until?: number // ms
+  limit?: bigint
   requestId?: number
   status?: string
 }
 
-const KINDS = new Set(['locked', 'paid', 'safe_added', 'safe_removed', 'requested', 'answered', 'friend_changed'])
+const KINDS = new Set([
+  'locked',
+  'paid',
+  'safe_added',
+  'safe_removed',
+  'limit_set',
+  'requested',
+  'answered',
+  'friend_changed',
+])
 
 /** Everything the wallet did that the network still remembers (testnet keeps about a week), newest first. */
 export async function loadActivity(wallet: string): Promise<Activity[]> {
@@ -344,7 +410,12 @@ export async function loadActivity(wallet: string): Promise<Activity[]> {
   for (let start = from; start <= latestLedger; start += STEP) windows.push(start)
   const pages = await Promise.all(
     windows.map((start) =>
-      server.getEvents({ startLedger: start, endLedger: Math.min(start + STEP, latestLedger + 1), limit: 200, filters }),
+      server.getEvents({
+        startLedger: start,
+        endLedger: Math.min(start + STEP, latestLedger + 1),
+        limit: 200,
+        filters,
+      }),
     ),
   )
   const res = { events: pages.flatMap((p) => p.events) }
@@ -362,9 +433,13 @@ export async function loadActivity(wallet: string): Promise<Activity[]> {
       out.push({
         ...base,
         kind: name as Activity['kind'],
-        to: (d.to as string) ?? (name !== 'requested' && name !== 'answered' ? (topic1 as string) : undefined) ?? (d.friend as string),
+        to:
+          (d.to as string) ??
+          (name !== 'requested' && name !== 'answered' ? (topic1 as string) : undefined) ??
+          (d.friend as string),
         amount: d.amount !== undefined ? BigInt(d.amount as bigint) : undefined,
-        days: d.days !== undefined ? Number(d.days) : undefined,
+        days: d.from !== undefined ? Math.round((Number(d.until) - Number(d.from)) / 86_400) : undefined,
+        limit: d.limit !== undefined ? BigInt(d.limit as bigint) : undefined,
         until: d.until !== undefined ? Number(d.until) * 1000 : undefined,
         requestId: name === 'requested' || name === 'answered' ? Number(topic1) : undefined,
         status: d.status !== undefined ? STATUS[Number(d.status)] : undefined,
