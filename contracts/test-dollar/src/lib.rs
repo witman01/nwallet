@@ -1,5 +1,5 @@
 #![no_std]
-//! Test dollars for the nWallet demo on testnet. A plain SEP-41 token,
+//! Test dollars for the n.wallet demo on testnet. A plain SEP-41 token,
 //! plus `claim`: anyone can take up to 500 test dollars per call. Worthless by design.
 
 use soroban_sdk::{
