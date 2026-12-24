@@ -1697,39 +1697,98 @@ button.text-link {
   padding: 6px;
   background: var(--bg);
   border: 1px solid var(--line);
-  border-radius: 22px;
+  border-radius: 24px;
+  transition:
+    transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
+    background-color 0.3s ease,
+    border-color 0.3s ease;
+}
+
+/* tucked away while scrolling down */
+.tabbar.away {
+  transform: translateY(calc(100% + 24px + env(safe-area-inset-bottom)));
+}
+
+/* the filled pill that slides to the open tab */
+.tab-pill {
+  position: absolute;
+  top: 6px;
+  bottom: 6px;
+  left: 6px;
+  width: calc((100% - 24px) / 4);
+  border-radius: 18px;
+  background: var(--fg);
+  transform: translateX(calc(var(--i) * (100% + 4px)));
+  transition: transform 0.42s cubic-bezier(0.3, 1.25, 0.4, 1);
+  pointer-events: none;
 }
 
 .tab {
   position: relative;
+  z-index: 1;
   display: grid;
   justify-items: center;
   align-content: center;
-  gap: 2px;
-  min-height: 56px;
-  border-radius: 16px;
+  gap: 3px;
+  min-height: 58px;
+  border-radius: 18px;
   color: var(--muted);
   font-size: 12px;
   font-weight: 500;
   text-decoration: none;
-  transition:
-    background-color 0.2s ease,
-    color 0.2s ease;
+  -webkit-tap-highlight-color: transparent;
+  transition: color 0.25s ease 0.08s;
+}
+
+.tab-icon {
+  display: grid;
+  transition: transform 0.15s ease;
+}
+
+.tab:active .tab-icon {
+  transform: scale(0.86);
 }
 
 .tab.on {
-  background: var(--fg);
   color: var(--bg);
   font-weight: 650;
+}
+
+.tab.on .tab-icon {
+  animation: tab-arrive 0.5s cubic-bezier(0.3, 1.4, 0.5, 1) 0.1s both;
+}
+
+@keyframes tab-arrive {
+  0% {
+    transform: translateY(0) scale(1);
+  }
+  40% {
+    transform: translateY(-3px) scale(1.12);
+  }
+  100% {
+    transform: translateY(0) scale(1);
+  }
 }
 
 .tab:focus-visible {
   outline-offset: 2px;
 }
 
+@media (hover: hover) {
+  .tab:not(.on):hover {
+    color: var(--fg);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .tab {
+  .tabbar,
+  .tab,
+  .tab-pill,
+  .tab-icon {
     transition: none;
+  }
+  .tab.on .tab-icon {
+    animation: none;
   }
 }
 
@@ -1822,6 +1881,19 @@ button.text-link {
 @media (min-width: 960px) {
   .desk-only {
     display: revert !important;
+  }
+
+  .tabbar,
+  .tabbar.away {
+    transform: none;
+  }
+
+  .tab-pill {
+    display: none;
+  }
+
+  .tab.on {
+    background: var(--fg);
   }
 
   .tabbar {

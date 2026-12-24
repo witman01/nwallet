@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>nWallet on iPhone (preview)</title>
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <style>
+      /* A development page: the live app inside iPhone-sized frames. Not part of the build. */
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background: #f5f5f5;
+        color: #000;
+        font:
+          14px/1.4 -apple-system,
+          'Inter',
+          system-ui,
+          sans-serif;
+      }
+      header {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        padding: 16px 28px;
+        border-bottom: 1px solid #e5e5e5;
+        background: #fff;
+      }
+      header h1 {
+        margin: 0;
+        font-size: 16px;
+      }
+      header p {
+        margin: 0;
+        color: #6b6b6b;
+      }
+      header .grow {
+        flex: 1;
+      }
+      button,
+      select {
+        font: inherit;
+        height: 36px;
+        padding: 0 14px;
+        border: 1px solid #e5e5e5;
+        border-radius: 10px;
+        background: #fff;
+        color: #000;
+        cursor: pointer;
+      }
+      button:hover,
+      select:hover {
+        border-color: #000;
+      }
+      button.on {
+        background: #000;
+        color: #fff;
+        border-color: #000;
+      }
+      .stage {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 48px;
+        padding: 32px 24px 64px;
+      }
+      .device {
+        display: grid;
+        justify-items: center;
+        gap: 14px;
+      }
+      .controls {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 6px;
+        max-width: 420px;
+      }
+      .controls button {
+        height: 30px;
+        padding: 0 10px;
+        font-size: 13px;
+      }
+      /* iPhone 16: 393 × 852 points */
+      .phone {
+        position: relative;
+        width: calc(393px + 28px);
+        height: calc(852px + 28px);
+        padding: 14px;
+        border-radius: 68px;
+        background: #000;
+        transform-origin: top center;
+      }
+      .phone::after {
+        /* side buttons */
+        content: '';
+        position: absolute;
+        right: -3px;
+        top: 220px;
+        width: 3px;
+        height: 96px;
+        border-radius: 0 2px 2px 0;
+        background: #000;
+      }
+      .screen {
+        position: relative;
+        width: 393px;
+        height: 852px;
+        overflow: hidden;
+        border-radius: 55px;
+        background: #fff;
+      }
+      /* the iPhone status bar (54pt) and home indicator (21pt) are kept clear, as on a real phone */
+      .screen iframe {
+        position: absolute;
+        top: 54px;
+        left: 0;
+        width: 100%;
+        height: calc(100% - 54px - 21px);
+        border: 0;
+      }
+      .status {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 54px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 6px 34px 0 46px;
+        font:
+          600 16px -apple-system,
+          system-ui,
+          sans-serif;
+        transition:
+          background-color 0.3s ease,
+          color 0.3s ease;
+      }
+      .status svg {
+        display: block;
+      }
+      .status .icons {
+        display: flex;
+        gap: 6px;
+        align-items: center;
+      }
+      .bottom {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 21px;
+        transition: background-color 0.3s ease;
+      }
+      .island {
+        position: absolute;
+        z-index: 2;
+        top: 11px;
+        left: 50%;
+        width: 124px;
+        height: 36px;
+        margin-left: -62px;
+        border-radius: 20px;
+        background: #000;
+        pointer-events: none;
+      }
+      .home-bar {
+        position: absolute;
+        z-index: 2;
+        bottom: 8px;
+        left: 50%;
+        width: 136px;
+        height: 5px;
+        margin-left: -68px;
+        border-radius: 3px;
+        background: currentColor;
+        pointer-events: none;
+      }
+      .url {
+        font:
+          12px ui-monospace,
+          monospace;
+        color: #6b6b6b;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>nWallet on iPhone</h1>
+      <p class="grow">Live code. Changes show here as soon as they're saved. Frames are iPhone 16 size (393 × 852).</p>
+      <label>Zoom <select id="zoom">
+          <option value="1">100%</option>
+          <option value="0.85">85%</option>
+          <option value="0.7" selected>70%</option>
+          <option value="0.55">55%</option>
+        </select></label>
+      <button id="reload">Reload both</button>
+    </header>
+
+    <main class="stage">
+      <section class="device" data-start="/">
+        <div class="controls">
+          <button data-go="/">Website</button>
+          <button data-go="/app">App</button>
+        </div>
+        <div class="phone">
+          <div class="screen"><div class="status"><span>9:41</span><span class="icons"><svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg width="16" height="12" viewBox="0 0 16 12" fill="currentColor"><path d="M8 2.2c2.3 0 4.4.9 6 2.4l1.1-1.1A10 10 0 0 0 8 .6 10 10 0 0 0 .9 3.5L2 4.6a8.4 8.4 0 0 1 6-2.4Zm0 3.3c1.4 0 2.7.5 3.7 1.4l1.1-1.1A7 7 0 0 0 8 3.9a7 7 0 0 0-4.8 1.9l1.1 1.1A5.4 5.4 0 0 1 8 5.5Zm0 3.3c.5 0 1 .2 1.4.5L8 10.8 6.6 9.3c.4-.3.9-.5 1.4-.5Z"/></svg><svg width="27" height="13" viewBox="0 0 27 13" fill="none"><rect x=".5" y=".5" width="23" height="12" rx="3.5" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="20" height="9" rx="2" fill="currentColor"/><path d="M25 4.5v4c.8-.3 1.3-1.1 1.3-2s-.5-1.7-1.3-2Z" fill="currentColor" opacity=".4"/></svg></span></div><iframe title="nWallet website on iPhone"></iframe><div class="bottom"></div></div>
+          <div class="island"></div>
+          <div class="home-bar"></div>
+        </div>
+        <span class="url"></span>
+      </section>
+
+      <section class="device" data-start="/app?state=open">
+        <div class="controls">
+          <button data-go="/app">Your wallet</button>
+          <button data-go="/app?state=open">Example: open</button>
+          <button data-go="/app?state=locked">Example: locked</button>
+          <button data-go="/pay?state=locked">Pay</button>
+          <button data-go="/lock?state=open">Lock</button>
+          <button data-go="/refused?state=locked">Refused</button>
+          <button data-go="/support">Help</button>
+          <button data-go="/app?state=empty">Empty</button>
+          <button data-go="/app?state=error">Error</button>
+        </div>
+        <div class="phone">
+          <div class="screen"><div class="status"><span>9:41</span><span class="icons"><svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg width="16" height="12" viewBox="0 0 16 12" fill="currentColor"><path d="M8 2.2c2.3 0 4.4.9 6 2.4l1.1-1.1A10 10 0 0 0 8 .6 10 10 0 0 0 .9 3.5L2 4.6a8.4 8.4 0 0 1 6-2.4Zm0 3.3c1.4 0 2.7.5 3.7 1.4l1.1-1.1A7 7 0 0 0 8 3.9a7 7 0 0 0-4.8 1.9l1.1 1.1A5.4 5.4 0 0 1 8 5.5Zm0 3.3c.5 0 1 .2 1.4.5L8 10.8 6.6 9.3c.4-.3.9-.5 1.4-.5Z"/></svg><svg width="27" height="13" viewBox="0 0 27 13" fill="none"><rect x=".5" y=".5" width="23" height="12" rx="3.5" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="20" height="9" rx="2" fill="currentColor"/><path d="M25 4.5v4c.8-.3 1.3-1.1 1.3-2s-.5-1.7-1.3-2Z" fill="currentColor" opacity=".4"/></svg></span></div><iframe title="nWallet app on iPhone"></iframe><div class="bottom"></div></div>
+          <div class="island"></div>
+          <div class="home-bar"></div>
+        </div>
+        <span class="url"></span>
+      </section>
+    </main>
+
+    <script>
+      const devices = [...document.querySelectorAll('.device')]
+      const zoom = document.getElementById('zoom')
+
+      function applyZoom() {
+        const z = Number(zoom.value)
+        for (const d of devices) {
+          const phone = d.querySelector('.phone')
+          phone.style.transform = `scale(${z})`
+          phone.style.marginBottom = `${(z - 1) * 880}px`
+        }
+      }
+
+      for (const d of devices) {
+        const frame = d.querySelector('iframe')
+        const url = d.querySelector('.url')
+        const buttons = [...d.querySelectorAll('[data-go]')]
+        const go = (path) => (frame.src = path)
+        buttons.forEach((b) => b.addEventListener('click', () => go(b.dataset.go)))
+        // keep the address and the highlighted button in step with what the phone shows
+        frame.addEventListener('load', () => {
+          let here = ''
+          try {
+            here = frame.contentWindow.location.pathname + frame.contentWindow.location.search
+          } catch {}
+          url.textContent = here
+          buttons.forEach((b) => b.classList.toggle('on', b.dataset.go === here))
+          try {
+            const w = frame.contentWindow
+            const update = () => {
+              const h = w.location.pathname + w.location.search
+              url.textContent = h
+              buttons.forEach((b) => b.classList.toggle('on', b.dataset.go === h))
+            }
+            w.addEventListener('popstate', update)
+            const push = w.history.pushState.bind(w.history)
+            w.history.pushState = (...a) => (push(...a), update())
+            const replace = w.history.replaceState.bind(w.history)
+            w.history.replaceState = (...a) => (replace(...a), update())
+          } catch {}
+        })
+        go(d.dataset.start)
+      }
+
+      // colour the status bar like Safari does, from the page's theme colour
+      setInterval(() => {
+        for (const d of devices) {
+          let c = '#ffffff'
+          try {
+            const doc = d.querySelector('iframe').contentDocument
+            c = doc.querySelector('meta[name="theme-color"]')?.content || getComputedStyle(doc.body).backgroundColor
+          } catch {}
+          const dark = /^#0{3,6}$|rgb\(0, 0, 0\)/i.test(c)
+          const screen = d.querySelector('.screen')
+          for (const el of screen.querySelectorAll('.status, .bottom')) el.style.background = dark ? '#000' : '#fff'
+          screen.style.color = dark ? '#fff' : '#000'
+        }
+      }, 150)
+
+      document.getElementById('reload').addEventListener('click', () =>
+        devices.forEach((d) => d.querySelector('iframe').contentWindow.location.reload()),
+      )
+      zoom.addEventListener('change', applyZoom)
+      zoom.value = innerHeight < 900 ? '0.7' : '0.85'
+      applyZoom()
+    </script>
+  </body>
+</html>
