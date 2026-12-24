@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Runs the whole nWallet story on Stellar testnet with fresh keys and prints a link per step.
+# Runs the whole n.wallet story on Stellar testnet with fresh keys and prints a link per step.
 # Needs Stellar CLI 30. Usage: scripts/demo.sh
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -26,7 +26,7 @@ call() { # who, function, args...
 
 step "1. The owner creates a wallet"
 out=$(stellar contract deploy --wasm-hash "$WASM" --source "nw-owner-$run" --network $NET 2>&1 -- \
-  --owner "$OWNER" --friend "$FRIEND" --token "$TOKEN")
+  --owner "$OWNER" --friend "$FRIEND" --token "$TOKEN" --demo false)
 WALLET=$(echo "$out" | grep -oE '^C[A-Z0-9]{55}$' | tail -1)
 echo "wallet https://stellar.expert/explorer/testnet/contract/$WALLET"
 
@@ -35,10 +35,10 @@ out=$(stellar contract invoke --id "$TOKEN" --source "nw-owner-$run" --network $
 echo "$TX/$(echo "$out" | hash)"
 
 step "3. Puts the landlord on the always-allowed list"
-echo "$TX/$(call owner add_safe --payee "$LANDLORD" | hash)"
+echo "$TX/$(call owner add_safe --payee "$LANDLORD" --limit 1000000000 | hash)"
 
 step "4. Locks the wallet for 30 days"
-echo "$TX/$(call owner lock --days 30 | hash)"
+echo "$TX/$(call owner lock --until $(( $(date +%s) + 30 * 86400 )) | hash)"
 
 step "5. Pays the landlord 100 dollars: allowed"
 echo "$TX/$(call owner pay --to "$LANDLORD" --amount 1000000000 | hash)"
