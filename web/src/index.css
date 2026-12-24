@@ -1592,6 +1592,7 @@ button.text-link {
 /* ---------- hero headline ---------- */
 .site-hero h1.headline {
   font-size: clamp(40px, 5.4vw, 64px);
+  line-height: 1.12;
   max-width: none;
 }
 
@@ -1604,9 +1605,9 @@ button.text-link {
 .scribble svg {
   position: absolute;
   left: -2%;
-  bottom: -0.16em;
+  bottom: -0.12em;
   width: 104%;
-  height: 0.26em;
+  height: 0.2em;
   overflow: visible;
 }
 
@@ -1636,40 +1637,43 @@ button.text-link {
   }
 }
 
+/* the changing last line: its own clipped box, clear of the wavy line above */
 .moments {
   position: relative;
   display: block;
-  height: 1.08em;
+  height: 1.2em;
+  margin-top: 0.14em;
   overflow: hidden;
+  clip-path: inset(0);
   white-space: nowrap;
-  margin-top: 0.06em;
-  padding-bottom: 0.08em;
 }
 
 .moment {
   position: absolute;
   left: 0;
   top: 0;
+  line-height: 1.2em;
 }
 
+/* one phrase leaves fully before the next arrives, so they never sit on top of each other */
 .moment.in {
-  animation: slide-in 0.55s 0.2s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation: slide-in 0.5s 0.38s cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 
 .moment.out {
-  animation: slide-out 0.45s cubic-bezier(0.6, 0, 0.8, 0.2) both;
+  animation: slide-out 0.38s cubic-bezier(0.6, 0, 0.8, 0.2) both;
 }
 
 @keyframes slide-in {
   from {
-    transform: translateY(105%);
+    transform: translateY(130%);
     opacity: 0;
   }
 }
 
 @keyframes slide-out {
   to {
-    transform: translateY(-105%);
+    transform: translateY(-130%);
     opacity: 0;
   }
 }
