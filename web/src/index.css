@@ -758,7 +758,7 @@ button.text-link {
 
 /* landing */
 .hero {
-  padding: 48px 0 8px;
+  padding: 56px 0 0;
   display: grid;
   gap: 12px;
 }
@@ -767,33 +767,47 @@ button.text-link {
   font-size: clamp(36px, 10.5vw, 44px);
   font-weight: 800;
   letter-spacing: -0.045em;
-  line-height: 1.05;
+  line-height: 1.08;
 }
 
 .hero .lead {
   font-size: 18px;
+  line-height: 1.5;
   color: var(--muted);
-  margin: 4px 0 20px;
+  margin: 10px 0 28px;
+}
+
+.section-label {
+  margin: 72px 0 0;
+  font-size: 13px;
+  font-weight: 650;
+  letter-spacing: 0.02em;
+  color: var(--muted);
 }
 
 .steps {
   list-style: none;
   padding: 0;
-  margin: 48px 0 0;
+  margin: 16px 0 0;
   border-top: 1px solid var(--line);
 }
 
 .steps li {
   display: grid;
   grid-template-columns: 32px 1fr;
-  gap: 12px;
-  padding: 18px 0;
+  gap: 16px;
+  padding: 26px 0;
   border-bottom: 1px solid var(--line);
 }
 
+.steps li .sub {
+  margin-top: 6px;
+  line-height: 1.5;
+}
+
 .step-n {
-  width: 28px;
-  height: 28px;
+  width: 30px;
+  height: 30px;
   display: grid;
   place-items: center;
   border: 1px solid var(--fg);
@@ -804,11 +818,14 @@ button.text-link {
 
 .step-title {
   font-weight: 650;
+  line-height: 1.35;
+  padding-top: 3px;
 }
 
 .footnote {
-  margin-top: 32px;
+  margin-top: 40px;
   font-size: 13px;
+  line-height: 1.5;
   color: var(--muted);
 }
 

@@ -27,7 +27,10 @@ export default function Landing() {
           </Link>
         </section>
 
-        <ol className="steps">
+        <h2 className="section-label" id="how">
+          How it works
+        </h2>
+        <ol className="steps" aria-labelledby="how">
           {steps.map(([title, text], i) => (
             <li key={title}>
               <span className="step-n" aria-hidden="true">
