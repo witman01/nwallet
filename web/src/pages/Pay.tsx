@@ -49,12 +49,25 @@ export default function Pay() {
     <>
       <LockTheme locked={lockOf(load)} />
       <main className="screen has-tabbar">
+        <aside className="page-aside" aria-label="About paying">
+          <p className="notice-title">How paying works</p>
+          <ul>
+            <li>When your wallet is open, you can pay any Stellar address.</li>
+            <li>When it is locked, the network checks your list before anything moves.</li>
+            <li>If the person isn't on your list, nothing is sent. You can ask your friend instead.</li>
+          </ul>
+        </aside>
+
         <TopBar left={<Back />} />
 
         {done ? (
           <>
             <h1 className="question">Sent.</h1>
-            <Notice kind="success" title={`${money(done.amount)} to ${nameOf(done.to) ?? shortAddress(done.to)}`} hash={done.hash}>
+            <Notice
+              kind="success"
+              title={`${money(done.amount)} to ${nameOf(done.to) ?? shortAddress(done.to)}`}
+              hash={done.hash}
+            >
               It arrives in a few seconds.
             </Notice>
             <div className="bottom">
@@ -66,7 +79,11 @@ export default function Pay() {
         ) : (
           <form className="form" onSubmit={submit} noValidate>
             <h1 className="question">Pay</h1>
-            {load.kind === 'error' && <Notice kind="error" title="We couldn't read your wallet">{load.message}</Notice>}
+            {load.kind === 'error' && (
+              <Notice kind="error" title="We couldn't read your wallet">
+                {load.message}
+              </Notice>
+            )}
 
             {wallet && wallet.safe.length > 0 && (
               <fieldset className="payees">

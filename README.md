@@ -8,6 +8,8 @@ even you. Stellar keeps the date.
 
 Built for Stellar Hacks: Full Orbit, December 2026. Runs on **Stellar testnet** with test dollars.
 
+<img src="docs/screens/desktop-dashboard.png" alt="The nWallet dashboard on a computer, locked: balance, days left, the always-allowed list, and activity read from Stellar testnet." width="720" />
+
 <img src="docs/screens/website-refused.png" alt="The nWallet website: an animated phone refusing a late-night bet with the words Not tonight." width="720" />
 
 ## For judges: see it work in 2 minutes

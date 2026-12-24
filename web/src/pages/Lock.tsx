@@ -40,6 +40,16 @@ export default function Lock() {
     <>
       <LockTheme locked={load.kind === 'loading' ? null : Boolean(already)} />
       <main className="screen has-tabbar">
+        <aside className="page-aside" aria-label="About locking">
+          <p className="notice-title">What happens when you lock</p>
+          <ul>
+            <li>Only the people on your list can be paid.</li>
+            <li>Anyone else needs your friend to approve that one payment.</li>
+            <li>You can still add money. Taking it out is what the lock controls.</li>
+            <li>Nobody can end it early, not even you. Stellar keeps the date.</li>
+          </ul>
+        </aside>
+
         <TopBar left={<Back />} />
         <h1 className="question">How long?</h1>
         <p className="sub">
@@ -64,7 +74,11 @@ export default function Lock() {
           <p className="sub">It opens on {longDate(opens)}.</p>
         </div>
 
-        {load.kind === 'error' && <Notice kind="error" title="We couldn't read your wallet">{load.message}</Notice>}
+        {load.kind === 'error' && (
+          <Notice kind="error" title="We couldn't read your wallet">
+            {load.message}
+          </Notice>
+        )}
         {error && (
           <Notice kind="error" title="Not locked">
             {error}

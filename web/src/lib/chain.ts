@@ -86,7 +86,7 @@ export function setName(address: string, name: string) {
 }
 
 export function forgetWallet() {
-  for (const k of ['owner', 'wallet', 'names', 'friendKey']) store.del(k)
+  for (const k of ['owner', 'wallet', 'names', 'friendKey', 'since']) store.del(k)
 }
 
 export const randomAddress = () => Keypair.random().publicKey()
@@ -265,6 +265,7 @@ export async function createWallet(
   )
   const id = String(value)
   store.set('wallet', id)
+  store.set('since', String((await server.getLatestLedger()).sequence - 10))
   setName(friend, friendName)
 
   onStep(2)
@@ -305,4 +306,70 @@ export async function answer(wallet: string, id: number, yes: boolean) {
   if (!k) throw new NetworkError("This device doesn't hold your friend key.")
   await fund(k.publicKey())
   return submit(k, call(wallet, yes ? 'approve' : 'decline', u32(id)))
+}
+
+// ---------- activity ----------
+
+export type Activity = {
+  id: string
+  kind: 'locked' | 'paid' | 'added' | 'safe_added' | 'safe_removed' | 'requested' | 'answered' | 'friend_changed'
+  at: number // ms
+  hash: string
+  to?: string
+  amount?: bigint
+  days?: number
+  until?: number // ms
+  requestId?: number
+  status?: string
+}
+
+const KINDS = new Set(['locked', 'paid', 'safe_added', 'safe_removed', 'requested', 'answered', 'friend_changed'])
+
+/** Everything the wallet did that the network still remembers (testnet keeps about a week), newest first. */
+export async function loadActivity(wallet: string): Promise<Activity[]> {
+  const { oldestLedger, latestLedger } = await server.getHealth()
+  // The server scans about 10,000 ledgers per request, so ask for the history in windows, all at once.
+  const since = Number(store.get('since') ?? 0)
+  const from = Math.max(oldestLedger + 1, since > 0 ? since : latestLedger - 120_000)
+  const filters: rpc.Api.EventFilter[] = [
+    { type: 'contract', contractIds: [wallet] },
+    {
+      type: 'contract',
+      contractIds: [net.testDollar],
+      topics: [[nativeToScVal('mint', { type: 'symbol' }).toXDR('base64'), addr(wallet).toXDR('base64')]],
+    },
+  ]
+  const STEP = 9_000
+  const windows: number[] = []
+  for (let start = from; start <= latestLedger; start += STEP) windows.push(start)
+  const pages = await Promise.all(
+    windows.map((start) =>
+      server.getEvents({ startLedger: start, endLedger: Math.min(start + STEP, latestLedger + 1), limit: 200, filters }),
+    ),
+  )
+  const res = { events: pages.flatMap((p) => p.events) }
+
+  const out: Activity[] = []
+  for (const e of res.events) {
+    const name = String(scValToNative(e.topic[0]))
+    const data = scValToNative(e.value) as Record<string, unknown> | bigint
+    const base = { id: e.id, at: Date.parse(e.ledgerClosedAt), hash: e.txHash }
+    const d = (typeof data === 'object' ? data : {}) as Record<string, unknown>
+    if (name === 'mint') {
+      out.push({ ...base, kind: 'added', amount: BigInt(data as bigint) })
+    } else if (KINDS.has(name)) {
+      const topic1 = e.topic[1] ? scValToNative(e.topic[1]) : undefined
+      out.push({
+        ...base,
+        kind: name as Activity['kind'],
+        to: (d.to as string) ?? (name !== 'requested' && name !== 'answered' ? (topic1 as string) : undefined) ?? (d.friend as string),
+        amount: d.amount !== undefined ? BigInt(d.amount as bigint) : undefined,
+        days: d.days !== undefined ? Number(d.days) : undefined,
+        until: d.until !== undefined ? Number(d.until) * 1000 : undefined,
+        requestId: name === 'requested' || name === 'answered' ? Number(topic1) : undefined,
+        status: d.status !== undefined ? STATUS[Number(d.status)] : undefined,
+      })
+    }
+  }
+  return out.sort((a, b) => b.at - a.at)
 }
