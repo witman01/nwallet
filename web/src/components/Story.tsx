@@ -5,11 +5,11 @@ import { Icon } from './Icon'
 // set up the list, pick a friend, lock it, a late-night bet is refused, rent still goes through.
 
 const SCENES = [
-  { ms: 3200, title: 'Choose who you always pay.', text: 'Rent, school fees, family.' },
+  { ms: 3200, title: 'Choose who you always pay.', text: 'Rent, school fees, family. Each with a weekly limit.' },
   { ms: 2600, title: 'Pick a friend.', text: 'Someone who can say yes when it matters.' },
-  { ms: 3200, title: 'Lock it.', text: 'For 7, 30 or 90 days. No undo.' },
+  { ms: 3200, title: 'Lock it.', text: 'For 7, 30 or 90 days. No undo. It opens at 9 a.m.' },
   { ms: 3600, title: '1:47 a.m. A bet?', text: 'Not tonight. Nothing leaves the wallet.' },
-  { ms: 3400, title: 'Rent still goes through.', text: 'The people on your list always get paid.' },
+  { ms: 3400, title: 'Rent still goes through.', text: 'The people on your list get paid, up to their weekly limit.' },
 ] as const
 
 const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches

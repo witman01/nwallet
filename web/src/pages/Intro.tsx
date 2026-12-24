@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { Icon } from '../components/Icon'
+import { Icon, type IconName } from '../components/Icon'
 import { LockTheme } from '../components/LockTheme'
 import { LogoLockup } from '../components/Logo'
 import { Headline } from '../components/Headline'
@@ -7,13 +7,42 @@ import { Splash } from '../components/Splash'
 import { Story } from '../components/Story'
 
 const steps = [
-  ['Choose who you always pay.', 'Rent, school fees, family. They stay allowed, locked or not.'],
+  [
+    'Choose who you always pay.',
+    'Rent, school fees, family, each with a weekly limit. While locked, they can be paid up to that limit.',
+  ],
   ['Pick a friend.', 'Someone you trust. While you are locked, they can approve one payment at a time.'],
-  ['Lock it.', 'For 7, 30 or 90 days. Press and hold to confirm. Then it is out of your hands.'],
+  [
+    'Lock it.',
+    'For 7, 30 or 90 days, with a note to yourself. Press and hold to confirm. Then it is out of your hands.',
+  ],
+]
+
+const moments: [IconName, string, string][] = [
+  [
+    'person',
+    'A weekly limit for each person.',
+    'Rent can go to the landlord. Not three rents in one night. Each person gets what you set, and no more.',
+  ],
+  [
+    'alert',
+    'A note from you, when you need it.',
+    "Write one line when you lock. If a payment is refused, it's there, in your words. It never leaves your phone.",
+  ],
+  ['open', 'It opens at 9 in the morning.', 'Never at 2 a.m. You see the exact day and time before you confirm.'],
+  [
+    'check',
+    'You kept it.',
+    'When the lock ends, the black drains away. Lock again, or not now. No streaks, no sharing.',
+  ],
 ]
 
 const promises = [
   ['Nobody can undo it early.', 'Not you at 2 a.m., not us, not your friend. The network keeps the date.'],
+  [
+    'Limits go down, never up.',
+    'While locked, you can lower a limit but not raise it. Payments sent together still count in full.',
+  ],
   ['Your friend never holds your money.', 'If they approve, the money goes straight to the person you wanted to pay.'],
   ['The list cannot become a way out.', 'Adding someone during a lock needs your friend too.'],
 ]
@@ -83,6 +112,21 @@ export default function Intro() {
             </ol>
           </section>
 
+          <section className="site-section" aria-labelledby="moments-title">
+            <h2 id="moments-title">Built for the hard moments.</h2>
+            <ul className="site-moments">
+              {moments.map(([icon, title, text]) => (
+                <li key={title}>
+                  <span className="site-moment-icon" aria-hidden="true">
+                    <Icon name={icon} />
+                  </span>
+                  <p className="step-title">{title}</p>
+                  <p className="sub">{text}</p>
+                </li>
+              ))}
+            </ul>
+          </section>
+
           <section className="site-section" aria-labelledby="holds-title">
             <h2 id="holds-title">Why it holds when you don't.</h2>
             <ul className="site-promises">
@@ -96,6 +140,21 @@ export default function Intro() {
                 </li>
               ))}
             </ul>
+            <p className="site-proof">
+              <Icon name="check" size={18} />
+              <span>
+                14 attacks run on Stellar testnet: new addresses, going over a limit, payments sent together, shortening
+                the lock, swapping the friend, bad signatures and more. Every one was refused, and every dollar ended up
+                where it should.{' '}
+                <a
+                  href="https://github.com/witman01/nwallet/blob/main/docs/proof-2026-12-24.md"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  See the proof
+                </a>
+              </span>
+            </p>
           </section>
 
           <section className="site-band" aria-labelledby="band-title">

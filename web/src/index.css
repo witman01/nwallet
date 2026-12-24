@@ -2405,3 +2405,71 @@ textarea:focus-visible {
     grid-template-columns: 20px minmax(0, 1fr) auto;
   }
 }
+
+/* ---------- website: built for the hard moments ---------- */
+.site-moments {
+  list-style: none;
+  padding: 0;
+  margin: 32px 0 0;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.site-moments li {
+  padding: 28px 24px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  transition: border-color 0.2s ease;
+}
+
+.site-moments li:hover {
+  border-color: var(--fg);
+}
+
+.site-moment-icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-bottom: 20px;
+  border: 1px solid var(--fg);
+  border-radius: 50%;
+}
+
+.site-moments .step-title {
+  font-size: 19px;
+}
+
+.site-moments .sub {
+  margin-top: 8px;
+  line-height: 1.55;
+}
+
+.site-proof {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  margin-top: 28px;
+  padding: 18px 20px;
+  background: var(--surface);
+  border-radius: var(--radius);
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.site-proof svg {
+  flex: none;
+  margin-top: 3px;
+}
+
+.site-proof a {
+  font-weight: 600;
+  color: inherit;
+}
+
+@media (max-width: 720px) {
+  .site-moments {
+    grid-template-columns: 1fr;
+  }
+}
