@@ -2,6 +2,8 @@
 
 **The wallet that says no when you can't.**
 
+**Live: [nwallet-app.vercel.app](https://nwallet-app.vercel.app)** (Stellar testnet, works best on a phone)
+
 Lock your money for 7, 30 or 90 days. While it's locked, it can only go to the people you always pay: rent, school
 fees, family. Anyone else needs a friend you chose to approve that one payment. Nobody can end the lock early, not
 even you. Stellar keeps the date.
@@ -14,13 +16,13 @@ Built for Stellar Hacks: Full Orbit, December 2026. Runs on **Stellar testnet** 
 
 ## For judges: see it work in 2 minutes
 
-**In the browser** (Node 22 or newer, no keys or accounts needed):
+**In the browser**, no keys or accounts needed. Use the live site, or run it yourself (Node 22 or newer):
 
 ```bash
 cd web && npm ci && npm run dev
 ```
 
-1. Open http://localhost:5173. Watch the animation, then press **Launch app**.
+1. Open [nwallet-app.vercel.app](https://nwallet-app.vercel.app) (or http://localhost:5173). Watch the animation, then press **Launch app**.
 2. **Create your wallet** → **Fill in an example person** → **Add to list** → **Next** → **Use a test friend on this device** → **Create my wallet**. About 30 seconds on testnet.
 3. **Lock your wallet** → press and hold. The screen turns black.
 4. **Pay** any address that isn't on your list. You get **Not tonight.** Nothing is sent.
