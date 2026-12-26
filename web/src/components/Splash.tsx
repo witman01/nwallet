@@ -30,7 +30,7 @@ export function Splash() {
   }, [])
 
   useEffect(() => {
-    if (stage === 'out') themeColor('#FFFFFF')
+    if (stage === 'out') themeColor('#FAF7F2')
     if (stage === 'gone') document.documentElement.style.overflow = ''
   }, [stage])
 

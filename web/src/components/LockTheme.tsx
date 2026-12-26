@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from 'react'
 
 function apply(locked: boolean) {
   document.documentElement.dataset.theme = locked ? 'locked' : 'open'
-  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', locked ? '#000000' : '#FFFFFF')
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', locked ? '#000000' : '#FAF7F2')
 }
 
 const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches

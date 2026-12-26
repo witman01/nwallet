@@ -2,9 +2,10 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Activity } from '../components/Activity'
 import { BottomNav } from '../components/BottomNav'
+import { Avatar } from '../components/Avatar'
 import { Icon } from '../components/Icon'
 import { LockTheme } from '../components/LockTheme'
-import { TopBar } from '../components/TopBar'
+import { LogoMark } from '../components/Logo'
 import { CONTRACT_URL, keptSeen } from '../lib/chain'
 import {
   dateAndTime,
@@ -46,8 +47,7 @@ export default function Home() {
   return (
     <>
       <LockTheme locked={locked} />
-      <main className="screen has-tabbar wide">
-        <TopBar />
+      <main className="screen has-tabbar wide home">
         {load.kind === 'loading' && <Loading />}
         {load.kind === 'error' && <LoadError message={load.message} onRetry={refresh} />}
         {load.kind === 'ready' && <Ready wallet={load.wallet} example={example} now={now} />}
@@ -73,53 +73,105 @@ function useNow(load: ReturnType<typeof useWallet>['load']) {
 function Ready({ wallet, example, now }: { wallet: Wallet; example: boolean; now: number }) {
   const locked = isLocked(wallet, now)
   const left = locked ? timeLeft(wallet.lockedUntil!, now) : null
+  const [whole, cents] = money(wallet.balance).split('.')
+  const [copied, setCopied] = useState(false)
+
+  const copy = async () => {
+    if (!wallet.id) return
+    await navigator.clipboard?.writeText(wallet.id).catch(() => {})
+    setCopied(true)
+    window.setTimeout(() => setCopied(false), 1600)
+  }
+
+  const actions = [
+    { to: example && locked ? '/refused' : '/pay', label: 'Pay', icon: 'send' as const },
+    { to: '/add', label: 'Add', icon: 'plus' as const },
+    { to: '/lock', label: locked ? 'Extend' : 'Lock', icon: 'lock' as const },
+    { to: '/support', label: 'Help', icon: 'support' as const },
+  ]
 
   return (
     <div className="dash">
       <div className="dash-main">
-        <section className="status" aria-live="polite">
-          <Icon name={locked ? 'lock' : 'open'} />
+        <div className="home-top">
+          <Link to="/" className="home-me" aria-label="n.wallet website">
+            <LogoMark size={26} />
+          </Link>
+          <p className={`home-chip${locked ? ' on' : ''}`} aria-live="polite">
+            <Icon name={locked ? 'lock' : 'open'} size={18} />
+            {locked ? (
+              <span>
+                <strong>Locked</strong> · {left!.n} {left!.unit} left
+              </span>
+            ) : (
+              <span>
+                <strong>Open</strong> · pay anyone
+              </span>
+            )}
+          </p>
+          <Link to="/support" className="home-icon" aria-label="Get help">
+            <Icon name="support" size={20} />
+            <span className="home-badge">Help</span>
+          </Link>
+        </div>
+
+        <section className="hero-balance" aria-label="Balance">
+          <p className="hero-acct">
+            <span>Test dollars</span>
+            {wallet.id && (
+              <>
+                <span aria-hidden="true">·</span>
+                <span>{shortAddress(wallet.id)}</span>
+                <button type="button" className="hero-copy" onClick={copy} aria-label="Copy your wallet address">
+                  <Icon name={copied ? 'check' : 'copy'} size={16} />
+                </button>
+              </>
+            )}
+          </p>
+          <p className="hero-amount">
+            {whole}
+            <span>.{cents}</span>
+          </p>
+          <p className="sub">
+            {locked ? `Opens ${dateAndTime(wallet.lockedUntil!)}` : copied ? 'Address copied' : 'Ready to lock'}
+          </p>
+        </section>
+
+        <section className="home-sheet" aria-labelledby="quick-title">
+          <div className="sheet-head">
+            <h2 id="quick-title">Quick actions</h2>
+          </div>
+          <nav className="quick" aria-label="Quick actions">
+            {actions.map((a) => (
+              <Link key={a.label} to={a.to} className="quick-tile">
+                <Icon name={a.icon} size={26} />
+                <span>{a.label}</span>
+              </Link>
+            ))}
+          </nav>
+
           {locked ? (
-            <p>
-              <strong>Locked.</strong> Opens in {left!.n} {left!.unit}.
-            </p>
+            <LockCard wallet={wallet} now={now} />
           ) : (
-            <p>
-              <strong>Open.</strong> You can pay anyone.
-            </p>
+            <Link to={wallet.balance > 0 ? '/lock' : '/add'} className="promo">
+              <span className="promo-art" aria-hidden="true">
+                <Icon name={wallet.balance > 0 ? 'lock' : 'plus'} size={30} />
+              </span>
+              <span>
+                <b>{wallet.balance > 0 ? 'Lock your wallet' : 'Add money first'}</b>
+                <small>
+                  {wallet.balance > 0
+                    ? '7, 30 or 90 days. It opens at 9 in the morning.'
+                    : 'Then lock it, and only your list can be paid.'}
+                </small>
+              </span>
+            </Link>
           )}
         </section>
-
-        <section className="balance" aria-label="Balance">
-          <p className="label">Balance</p>
-          <p className="amount">{money(wallet.balance)}</p>
-          {locked && <p className="sub">Opens {dateAndTime(wallet.lockedUntil!)}</p>}
-        </section>
-
-        {wallet.balance > 0 ? (
-          <Link to={example && locked ? '/refused' : '/pay'} className="button primary">
-            <Icon name="send" />
-            Pay
-          </Link>
-        ) : (
-          <Link to="/add" className="button primary">
-            <Icon name="plus" />
-            Add money
-          </Link>
-        )}
-
-        {!locked && (
-          <Link to="/lock" className="button quiet">
-            <Icon name="lock" />
-            Lock your wallet
-          </Link>
-        )}
-
-        <LockCard wallet={wallet} now={now} />
       </div>
 
       <div className="dash-side">
-        <section className="list" aria-labelledby="safe-title">
+        <section className="list card-list" aria-labelledby="safe-title">
           <div className="list-head">
             <h2 id="safe-title">Always allowed</h2>
             {!locked && wallet.safe.length > 0 && (
@@ -157,13 +209,16 @@ function Ready({ wallet, example, now }: { wallet: Wallet; example: boolean; now
           )}
         </section>
 
-        <section className="list" aria-labelledby="friend-title">
+        <section className="list card-list" aria-labelledby="friend-title">
           <h2 id="friend-title">Your friend</h2>
           <ul>
             <li>
-              <Icon name="friend" />
-              <span className="name">{wallet.friend.name}</span>
-              <span className="addr">{shortAddress(wallet.friend.address)}</span>
+              <Avatar kind="friend" />
+              <span className="name">
+                {wallet.friend.name}
+                <small>{shortAddress(wallet.friend.address)}</small>
+              </span>
+              <span className="tag">Friend</span>
             </li>
           </ul>
           <p className="hint">
@@ -196,7 +251,7 @@ function LimitRow({ person: p, locked }: { person: SafePayee; locked: boolean })
   const used = p.limit > 0 ? Math.min(1, p.spent / p.limit) : 0
   return (
     <li className="limit-row">
-      <Icon name="person" />
+      <Avatar name={p.name} />
       <span className="name">
         {p.name}
         <small>

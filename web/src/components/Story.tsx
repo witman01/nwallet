@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react'
+import { Avatar } from './Avatar'
 import { Icon } from './Icon'
+import { LogoMark } from './Logo'
 
 // The product story as a looping animation, in black and white only:
 // set up the list, pick a friend, lock it, a late-night bet is refused, rent still goes through.
@@ -64,43 +66,90 @@ export function Story() {
           <div className="phone-notch" />
 
           <div className={`phone-home ${scene === 3 ? 'away' : ''}`}>
-            <p className="p-brand">n.wallet</p>
-            <p className="p-status">
-              <Icon name={landed ? 'lock' : 'open'} size={14} />
-              {landed ? 'Locked. Opens in 30 days.' : 'Open.'}
-            </p>
-            <p className="p-label">Balance</p>
-            <p className="p-amount" key={balance}>
-              {balance}
-            </p>
-
-            <div className={`p-button ${scene === 2 ? 'holding' : ''}`}>
-              <span className="p-bar" />
-              <span className="p-button-label">
-                {scene === 2 ? (landed ? 'Locked' : 'Hold to lock') : locked ? 'Pay' : 'Lock your wallet'}
+            <div className="p-top">
+              <span className="p-me">
+                <LogoMark size={16} christmas={false} />
+              </span>
+              <span className="p-chip">
+                <Icon name={landed ? 'lock' : 'open'} size={12} />
+                <b>{landed ? 'Locked' : 'Open'}</b>
+                <span>{landed ? '· 30 days left' : '· pay anyone'}</span>
+              </span>
+              <span className="p-help">
+                <Icon name="support" size={13} />
               </span>
             </div>
 
-            <p className="p-head">Always allowed</p>
-            <ul className="p-list">
-              {['Landlord', 'School fees', 'Mum'].map((n, i) => (
-                <li key={n} style={{ '--i': i } as React.CSSProperties} className={paid && i === 0 ? 'paid' : ''}>
-                  <Icon name="person" size={14} />
-                  {n}
-                  {paid && i === 0 && (
-                    <span className="p-tick">
-                      <Icon name="check" size={14} /> Paid
-                    </span>
-                  )}
-                </li>
-              ))}
-            </ul>
+            <div className="p-hero">
+              <p className="p-label">Test dollars</p>
+              <p className="p-amount" key={balance}>
+                {balance.split('.')[0]}
+                <span>.{balance.split('.')[1]}</span>
+              </p>
+              <p className="p-sub">{landed ? 'Opens on day 30 at 9:00 am' : 'Ready to lock'}</p>
+            </div>
 
-            <div className={`p-friend ${scene >= 1 ? 'show' : ''}`}>
-              <span className="p-avatar">T</span>
-              <span>
-                Tolu <small>your friend</small>
-              </span>
+            <div className="p-sheet">
+              <div className="p-tiles">
+                {(['send', 'plus', 'lock', 'support'] as const).map((icon, i) => (
+                  <span key={icon} className="p-tile">
+                    <Icon name={icon} size={14} />
+                    {['Pay', 'Add', landed ? 'Extend' : 'Lock', 'Help'][i]}
+                  </span>
+                ))}
+              </div>
+
+              <div className={`p-promo ${scene === 2 ? 'holding' : ''} ${landed ? 'done' : ''}`}>
+                <span className="p-bar" />
+                <span className="p-promo-art">
+                  <Icon name={landed ? 'lock' : 'open'} size={14} />
+                </span>
+                <span className="p-promo-text">
+                  <b>{landed ? '30 days left' : scene === 2 ? 'Hold to lock…' : 'Lock your wallet'}</b>
+                  <small>{landed ? 'Opens at 9 in the morning' : '7, 30 or 90 days'}</small>
+                </span>
+                {landed && (
+                  <span className="p-track">
+                    <span />
+                  </span>
+                )}
+              </div>
+
+              <div className="p-head">
+                Always allowed
+                <span className={`p-friend ${scene >= 1 ? 'show' : ''}`}>
+                  <Avatar kind="friend" size={20} />
+                  Tolu, your friend
+                </span>
+              </div>
+              <ul className="p-list">
+                {[
+                  ['Landlord', '$400 a week'],
+                  ['School fees', '$150 a week'],
+                  ['Mum', '$100 a week'],
+                ].map(([n, lim], i) => (
+                  <li key={n} style={{ '--i': i } as React.CSSProperties} className={paid && i === 0 ? 'paid' : ''}>
+                    <Avatar name={n} size={26} />
+                    <span className="p-name">
+                      {n}
+                      <small>{paid && i === 0 ? '$100 left this week' : lim}</small>
+                    </span>
+                    {paid && i === 0 && (
+                      <span className="p-tick">
+                        <Icon name="check" size={12} /> Paid
+                      </span>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="p-tabs">
+              {(['home', 'send', 'lock', 'plus', 'support'] as const).map((icon, i) => (
+                <span key={icon} className={i === 0 ? 'on' : ''}>
+                  <Icon name={icon} size={13} />
+                </span>
+              ))}
             </div>
           </div>
 
@@ -111,6 +160,10 @@ export function Story() {
               tonight.
             </p>
             <p className="p-why">This person isn't on your list.</p>
+            <figure className="p-note">
+              <blockquote>“Rent first. You promised Mum.”</blockquote>
+              <figcaption>You wrote this on 24 Dec</figcaption>
+            </figure>
             <span className="p-ask">Ask your friend</span>
           </div>
         </div>

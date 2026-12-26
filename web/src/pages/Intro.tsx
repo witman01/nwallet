@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { AvatarStack } from '../components/Avatar'
 import { Icon, type IconName } from '../components/Icon'
 import { LockTheme } from '../components/LockTheme'
 import { LogoLockup } from '../components/Logo'
@@ -90,6 +91,12 @@ export default function Intro() {
                   How it works
                 </a>
               </div>
+              <p className="site-people">
+                <AvatarStack kinds={['landlord', 'school', 'mum', 'friend']} />
+                <span>
+                  <b>Rent, school fees and Mum</b> still get paid. Your friend can say yes to the rest.
+                </span>
+              </p>
               <p className="site-note">
                 <span className="tag">Testnet</span> Free to try with test dollars. No sign-up.
               </p>
