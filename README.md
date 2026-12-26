@@ -12,7 +12,9 @@ not us. **Stellar keeps the date.**
 
 Built for **Stellar Hacks: Full Orbit** (December 2026)
 
-<img src="docs/screens/flow.png" alt="Five n.wallet screens: choosing who you always pay, with a one-tap example list; choosing how long to lock, with a note to yourself; the locked home screen saying $1,240 untouchable until 18 Jan, 9am; Not tonight, for a payment to someone off the list; and the history, read from Stellar." width="100%" />
+<img src="docs/screens/desktop-locked.png" alt="The locked n.wallet dashboard on a computer: a sidebar with Home, Pay, Lock, History, Coach and Help; $1,240.00 locked until 18 Jan, 9am; quick actions; the lock's progress; a Schedule a payment card; the always-allowed list with drawn avatars and weekly limits." width="100%" />
+
+<img src="docs/screens/flow.png" alt="Five n.wallet phone screens: choosing who you always pay, with a one-tap example list; choosing how long to lock, with a note to yourself; the locked home screen saying $1,240.00 locked until 18 Jan, 9am; Not tonight, for a payment to someone off the list; and the history, read from Stellar." width="100%" />
 
 </div>
 
@@ -20,21 +22,44 @@ Built for **Stellar Hacks: Full Orbit** (December 2026)
 
 ## Contents
 
-1. [The problem](#the-problem)
-2. [Who it's for](#who-its-for)
-3. [What n.wallet does](#what-nwallet-does)
-4. [Why Stellar is the backbone](#why-stellar-is-the-backbone)
-5. [Architecture](#architecture)
-6. [The smart contract](#the-smart-contract)
-7. [Security: what we attacked, and what held](#security-what-we-attacked-and-what-held)
-8. [For judges: see it work in 3 minutes](#for-judges-see-it-work-in-3-minutes)
-9. [Run it yourself](#run-it-yourself)
-10. [How this meets the judging criteria](#how-this-meets-the-judging-criteria)
-11. [Business model](#business-model)
-12. [Honest limits](#honest-limits)
-13. [What's next](#whats-next)
+1. [Who it's for](#who-its-for)
+2. [The problem](#the-problem)
+3. [Related work](#related-work)
+4. [What n.wallet does](#what-nwallet-does)
+5. [Why Stellar is the backbone](#why-stellar-is-the-backbone)
+6. [Architecture](#architecture)
+7. [The smart contract](#the-smart-contract)
+8. [Security: what we attacked, and what held](#security-what-we-attacked-and-what-held)
+9. [For judges: see it work in 3 minutes](#for-judges-see-it-work-in-3-minutes)
+10. [Run it yourself](#run-it-yourself)
+11. [How this meets the judging criteria](#how-this-meets-the-judging-criteria)
+12. [Business model](#business-model)
+13. [Honest limits](#honest-limits)
+14. [What's next](#whats-next)
 
 ---
+
+## Who it's for
+
+**People who gamble and want to protect the money that isn't theirs to lose:** rent, school fees and family money.
+n.wallet is for the moment when they already know what they want (pay the landlord, pay the school, send Mum her
+money) but don't trust themselves at 2 a.m.
+
+- **Alex, 29, gets paid on Friday.** By Sunday night the rent money is often gone. He wants the rent and his mum's
+  money to be safe from himself, without handing his salary to someone else to hold.
+- **Maria, 41, has been betting-free for three months.** She locks her wallet for 90 days. School fees and the
+  landlord still get paid on time, each up to a weekly cap, and she schedules them so they go out on the day. The
+  bookie can never be paid.
+- **Sam is Alex's friend.** If Alex really needs to pay someone new (a hospital, a repair), Sam can approve that one
+  payment. Sam never touches the money. It goes straight to the person Alex wanted to pay.
+- **Families, counsellors and recovery groups** who want a practical tool to recommend, not just advice.
+
+> **n.wallet is not treatment.** It doesn't diagnose, treat or cure a gambling problem. It's a money tool that makes
+> one bad night less costly. The Help screen points to people who can help: Gamblers Anonymous, GamCare and
+> BeGambleAware.
+
+People come back because **their money lives there**, their rent goes out on schedule, the lock is always counting
+down on the home screen, and every week the limits start again.
 
 ## The problem
 
@@ -56,18 +81,17 @@ and nothing else can leave, and the lock must be impossible to undo by the same 
 That last part is a trust problem. Whoever runs the lock can open it, so any lock run by an app company, a bank, or
 the user's own settings can be talked open. A lock is only real if nobody holds the key.
 
-## Who it's for
+## Related work
 
-- **Ade, 29, gets paid on Friday.** By Sunday night the rent money is often gone. He wants the rent and his mum's
-  money to be safe from himself, without giving his salary to someone else to hold.
-- **Ngozi, 41, has been betting-free for three months.** She locks her wallet for 90 days. School fees and the
-  landlord still get paid on time, each up to a weekly cap. The bookie's account can never be paid.
-- **Tolu is Ade's friend.** If Ade really needs to pay someone new (a hospital, a repair), Tolu can approve that one
-  payment. Tolu never touches the money. It goes straight to the person Ade wanted to pay.
-- **Families, counsellors and recovery groups** who want a practical tool to recommend, not just advice.
+Two other Stellar projects lock money down. They answer a different question.
 
-People come back because **their money lives there**, the lock is always counting down on the home screen, and every
-week the limits start again.
+| Project | What it protects you from |
+|---|---|
+| [Airlock](https://github.com/Black-Samson/airlock) | Scammers: instant payments with a safety pause against look-alike addresses and fake "bank agents". |
+| [Vaultline](https://github.com/vickman787/vaultline) | Thieves and force: a passkey daily limit, a post-quantum vault key and guardian-cancellable holds, against robbery, coercion and quantum computers. |
+| **n.wallet** | **Yourself.** The owner holds the only key, and the contract still says no to them until the lock ends. |
+
+Airlock and Vaultline protect you from thieves and scammers. n.wallet protects you from yourself.
 
 ## What n.wallet does
 
@@ -78,7 +102,9 @@ week the limits start again.
 | **"Not tonight."** | Any payment to someone off the list, or over a weekly limit, is refused by the network. Nothing is sent. |
 | **A note to yourself** | One line, written when you lock, shown on the refusal screen: *"Rent first. You promised Mum."* Kept on the phone only. |
 | **Ask your friend** | Your friend can approve **one** payment, to **one** person, for **one** amount, within 24 hours. |
-| **Untouchable balance** | The locked home screen says it plainly: **"$1,240 untouchable until 18 Jan, 9am."** |
+| **Locked balance** | The locked home screen says it plainly: **"$1,240.00 locked until 18 Jan, 9am."** People on your list can still be paid from it. |
+| **Scheduled payments** | Rent on the 1st, Mum every Friday. Schedule a payment to someone on your list, once, weekly or monthly. Because they're on the list, it still goes out while you're locked, and the contract checks the weekly limit every time. |
+| **Kai, the money coach** | A Coach tab that plans a payday (your list first, a small pot to live on, the rest locked), shows how your week is going, explains your limits, and talks you through an urge. **No AI:** plain rules over your own numbers, worked out on the phone. Kai can't move money. |
 | **Receipts anyone can check** | After each payment, send the person a receipt with a unique ID (`NW-2B83-39AB`), a barcode drawn from the transaction hash, and a "Verified on Stellar" stamp. The receipt page reads the payment live from the network, so it can't be faked or edited. Share the link or save it as an image. |
 | **History** | Every payment, lock, request and change, read straight from Stellar, grouped by day, with filters. |
 | **Ride out the urge** | A 20-minute breathing timer, things that help right now, and support organisations. |
@@ -86,11 +112,19 @@ week the limits start again.
 
 The colours show the lock: warm paper when open, black when locked. Every state is also written in words.
 
-<img src="docs/screens/more.png" alt="The open home screen with quick actions and a compact Lock your wallet button, and the support page with a night illustration, a 20-minute urge timer and illustrated cards." width="620" />
+On a computer, the app becomes a dashboard:
 
-On a computer, the app becomes a dashboard, and the website tells the story with an animated phone:
+<img src="docs/screens/desktop-open.png" alt="The open n.wallet dashboard: balance with a hide button, quick actions, Lock your wallet and Schedule a payment side by side, the always-allowed list, scheduled payments and your friend." width="49%" /> <img src="docs/screens/desktop-coach.png" alt="Kai, the money coach, on a computer: a snapshot of the wallet, question buttons, and a conversation with a payday plan that pays the list first and locks the rest." width="49%" />
 
-<img src="docs/screens/desktop-locked.png" alt="The locked n.wallet dashboard on a computer: a sidebar, the untouchable balance, quick actions, the lock's progress, the always-allowed list with drawn avatars and weekly limits, and history." width="49%" /> <img src="docs/screens/website.png" alt="The n.wallet website: The wallet that says no when you can't, with Launch app, drawn avatars, and an animated phone showing the app." width="49%" />
+<img src="docs/screens/desktop-schedule.png" alt="Schedule a payment on a computer: choose someone on your list, an amount, the first day and how often, with a How it works panel." width="49%" /> <img src="docs/screens/desktop-support.png" alt="The help page on a computer: You're not alone in this, a 20-minute urge timer beside a night illustration, things that help right now, and support organisations." width="49%" />
+
+On a phone:
+
+<img src="docs/screens/more.png" alt="Three phone screens: the open home with Lock your wallet and Schedule a payment side by side; Kai the coach with a payday plan; scheduling a payment to the landlord." width="100%" />
+
+The website tells the story with an animated phone:
+
+<img src="docs/screens/website.png" alt="The n.wallet website: The wallet that says no when you can't, with Launch app, drawn avatars, and an animated phone showing the app." width="100%" />
 
 ## Why Stellar is the backbone
 
@@ -245,10 +279,11 @@ contracts/no-wallet/src/test.rs   34 tests, including 12,000 random actions chec
 contracts/test-dollar      a SEP-41 test token anyone can claim 500 of, so the app never shows XLM
 contracts/batcher          an attacker's tool for the proof: many payments in one transaction
 web/src/lib/chain.ts       everything that talks to Stellar: deploy, simulate, sign, send, read events
-web/src/pages              the app screens (set-up, home, pay, lock, refused, friend, history, receipt, help)
+web/src/lib/schedule.ts    scheduled payments: kept on the phone, sent as normal payments when due
+web/src/pages              the app screens (set-up, home, pay, lock, refused, friend, history, receipt, schedule, coach, help)
 web/scripts/proof.mjs      runs every attack on testnet and prints the result (npm run proof)
 scripts/demo.sh            the basic story from the terminal, with the Stellar CLI
-docs/proof-2026-12-24.md   the last proof run, with a transaction link for every step
+docs/proof-2026-12-26.md   the last proof run, with a transaction link for every step
 docs/design.md             the design brief
 ```
 
@@ -308,7 +343,7 @@ cd web && npm ci && npm run proof          # add -- --save to write docs/proof-<
 ```
 
 **Last run: 17 of 17 as expected, and every dollar ended where it should**
-([docs/proof-2026-12-24.md](docs/proof-2026-12-24.md)):
+([docs/proof-2026-12-26.md](docs/proof-2026-12-26.md)):
 
 | Attack | Result |
 |---|---|
@@ -353,12 +388,15 @@ No keys, wallets or accounts needed.
 2. Tap **Use an example list** → **Use a test friend on this phone** → **Create my wallet**. About 15 seconds:
    a real contract is deployed for you on testnet.
 3. **Lock** → **3 min demo** → write a note → press and hold. The screen turns black:
-   *"$500 untouchable until…"*
+   *"$500.00 locked until…"*
 4. **Pay** any address not on your list → **Not tonight.**, with your note. Nothing is sent.
 5. **Ask your friend** → **Send request** → **Open as your test friend** → **Approve**. The money goes to the payee.
 6. **Pay** the landlord more than $300 → **Not tonight.** again, with what's left this week.
 7. Open **History**: every step, read from Stellar. Tap **Receipt** under a payment to see the verifiable receipt.
-8. Wait for the 3 minutes to end: the black drains away. **You kept it.**
+8. Optional, while still locked: **Schedule a payment** → **Mum** → $20 → today → **Once** → **Schedule $20.00**, then
+   go back to **Home**. Within a few seconds the payment goes out and the balance drops by $20, while locked.
+9. Optional: open **Coach** → **Plan my payday** → enter an amount → **Make my plan**.
+10. Wait for the 3 minutes to end: the black drains away. **You kept it.**
 
 ## Run it yourself
 
@@ -390,7 +428,7 @@ stellar contract build                       # builds the .wasm files into targe
 | Wallet code hash (every wallet is deployed from this) | `3dde77e19b746b81a39065232598047b15265b5cc92656d04a43bec1504143b0` |
 | Test dollar token | [`CDW5DOMI…P7PB`](https://stellar.expert/explorer/testnet/contract/CDW5DOMILE2CTGCY3M5UPAOPWAPVC6UWWGW6K4E6MMEUDHOMPZM7P7PB) |
 | Attack helper used by the proof (not part of n.wallet) | `db3350ca2133bfbb43d4e65740332bc7b871500f88c325732d73bbf446bbee51` |
-| Latest proof run, with a link for every transaction | [docs/proof-2026-12-24.md](docs/proof-2026-12-24.md) |
+| Latest proof run, with a link for every transaction | [docs/proof-2026-12-26.md](docs/proof-2026-12-26.md) |
 
 ## How this meets the judging criteria
 
@@ -398,7 +436,7 @@ stellar contract build                       # builds the .wasm files into targe
 |---|---|
 | **Working product (30)** | Live at [nwallet-app.vercel.app](https://nwallet-app.vercel.app); a real contract is deployed per user on testnet; 3-minute judge path above; `npm run proof` runs 17 checks on testnet with tx links. |
 | **Innovation (25)** | A wallet that refuses its own owner, with a narrow, human exception (the friend, one payment). Not a savings vault: rent and family still get paid during the lock, each with a weekly cap. No admin, no server, no off switch. |
-| **Market fit (25)** | For people trying to stop gambling and the families around them ([Who it's for](#who-its-for)). Built around the real failure moment: late at night, after a loss. Money stays usable for real bills, so people don't break the lock to pay rent. |
+| **Market fit (25)** | For people trying to stop gambling and the families around them ([Who it's for](#who-its-for)). Built around the real failure moment: late at night, after a loss. Money stays usable for real bills, so people don't break the lock to pay rent: scheduled payments send rent on the day, and Kai plans each payday around the list. |
 | **Code quality (20)** | 34 contract tests including a 12,000-step randomised model check; clippy clean; one documented file for all chain calls; type-checked TypeScript; lint and build pass; honest limits below. |
 
 ## Business model
@@ -415,6 +453,7 @@ lock again. These are plans, not revenue: nothing here is charged today.
 
 ## Honest limits
 
+- **Not audited.** The contract has 34 tests and an on-chain attack run, but no professional security audit.
 - **Testnet only, with test dollars.** Keys are kept in the browser's local storage. A real version needs passkeys and
   a real stablecoin (USDC on Stellar).
 - **It can't stop a second wallet or a bank card.** It helps people who choose to be helped, at the moment they asked.
@@ -424,6 +463,9 @@ lock again. These are plans, not revenue: nothing here is charged today.
   "I'm someone's friend" on their own phone.
 - **Set-up helper accounts** are throwaway testnet accounts funded by Friendbot. On mainnet this would be fee
   sponsorship instead.
+- **Scheduled payments live on the phone.** They go out when the app is open on or after the day, signed by the
+  owner's key like any payment. Nothing runs while the app is closed; a keeper service would do that on mainnet.
+- **Kai is not AI and not a counsellor.** Fixed rules over the wallet's own numbers. It suggests; it can't act.
 - **History covers about 7 days**, because testnet RPC keeps about a week of events.
 - **Support links are general** (Gamblers Anonymous, GamCare, BeGambleAware), not local to each country yet.
 
@@ -431,10 +473,10 @@ lock again. These are plans, not revenue: nothing here is charged today.
 
 1. **Mainnet with USDC**, and passkey sign-in (smart wallet signer) so there is no secret key to lose.
 2. **Fee sponsorship**, so a person with an empty XLM balance can still use their wallet.
-3. **Scheduled rent**: pay the landlord on the 1st automatically, inside the weekly limit, using a keeper.
-4. **Local cash in and out** through Stellar anchors (for example, naira via a SEP-24 anchor), so salary lands
-   straight in a locked wallet.
-5. **Local support** directories per country, starting with Nigeria.
+3. **Scheduled payments without the app open**, run by a keeper, still inside each weekly limit.
+4. **Local cash in and out** through Stellar anchors (SEP-24), so salary lands in local currency straight in a
+   locked wallet.
+5. **Local support** directories for each country where people use it.
 
 ## License
 

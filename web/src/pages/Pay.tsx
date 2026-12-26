@@ -2,6 +2,7 @@ import { useState, type FormEvent } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { Back } from '../components/Back'
 import { BottomNav } from '../components/BottomNav'
+import { Avatar } from '../components/Avatar'
 import { Icon } from '../components/Icon'
 import { LockTheme } from '../components/LockTheme'
 import { Notice, Working } from '../components/Notice'
@@ -107,7 +108,7 @@ export default function Pay() {
                     aria-pressed={to === p.address}
                     onClick={() => setTo(p.address)}
                   >
-                    <Icon name="person" />
+                    <Avatar name={p.name} size={36} />
                     <span className="name">
                       {p.name}
                       <small>

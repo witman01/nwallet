@@ -122,7 +122,7 @@ export function Story() {
                 Always allowed
                 <span className={`p-friend ${scene >= 1 ? 'show' : ''}`}>
                   <Avatar kind="friend" size={20} />
-                  Tolu, your friend
+                  Sam, your friend
                 </span>
               </div>
               <ul className="p-list">

@@ -44,17 +44,20 @@ export default function Support() {
   return (
     <>
       <LockTheme locked={locked} />
-      <main className={`screen support${walletId() ? ' has-tabbar' : ''}`}>
+      <main className={`screen support wide${walletId() ? ' has-tabbar' : ''}`}>
         <TopBar left={<Back />} />
 
-        <NightScene />
-        <h1 className="question">You're not alone in this.</h1>
-        <p className="sub lead-sub">
-          Wanting to bet doesn't make you weak. An urge rises, peaks and fades, often within about 20 minutes. You only
-          have to get through this one.
-        </p>
-
-        <UrgeTimer />
+        <div className="support-hero">
+          <NightScene />
+          <div className="support-intro">
+            <h1 className="question">You're not alone in this.</h1>
+            <p className="sub lead-sub">
+              Wanting to bet doesn't make you weak. An urge rises, peaks and fades, often within about 20 minutes. You
+              only have to get through this one.
+            </p>
+            <UrgeTimer />
+          </div>
+        </div>
 
         <h2 className="support-h">Things that help right now</h2>
         <ul className="support-now">

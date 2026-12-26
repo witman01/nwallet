@@ -18,7 +18,9 @@ import {
   type SafePayee,
   type Wallet,
 } from '../lib/wallet'
+import { useScheduleRunner, useSchedules } from '../lib/schedule'
 import Kept from './Kept'
+import { ScheduledList } from './Schedule'
 import Landing from './Landing'
 
 export default function Home() {
@@ -35,6 +37,9 @@ export default function Home() {
     const t = window.setTimeout(refresh, Math.max(wait, 1_000))
     return () => window.clearTimeout(t)
   }, [until, example, refresh])
+
+  // Scheduled payments that are due go out while the app is open.
+  useScheduleRunner(wallet?.id, load.kind === 'ready' && !example, refresh)
 
   if (load.kind === 'none') return <Landing />
   // The lock has ended since this person last looked: "You kept it."
@@ -75,6 +80,7 @@ function Ready({ wallet, example, now }: { wallet: Wallet; example: boolean; now
   const left = locked ? timeLeft(wallet.lockedUntil!, now) : null
   const [whole, cents] = money(wallet.balance).split('.')
   const [copied, setCopied] = useState(false)
+  const schedules = useSchedules(example)
   const [hidden, setHidden] = useState(() => localStorage.getItem('nw2.hideBalance') === '1')
   const toggleHidden = () => {
     setHidden((h) => {
@@ -102,7 +108,7 @@ function Ready({ wallet, example, now }: { wallet: Wallet; example: boolean; now
       <div className="dash-main">
         <div className="home-top">
           <Link to="/" className="home-me" aria-label="n.wallet website">
-            <LogoMark size={26} />
+            <LogoMark size={30} />
           </Link>
           <p className={`home-chip${locked ? ' on' : ''}`} aria-live="polite">
             <Icon name={locked ? 'lock' : 'open'} size={18} />
@@ -158,10 +164,10 @@ function Ready({ wallet, example, now }: { wallet: Wallet; example: boolean; now
               <Icon name={hidden ? 'eye' : 'eyeOff'} size={20} />
             </button>
           </div>
-          <p className={`sub${locked ? ' untouchable' : ''}`}>
+          <p className={`sub${locked ? ' locked-until' : ''}`}>
             {locked && <Icon name="lock" size={16} />}
             {locked
-              ? `${hidden ? 'Your money is' : money(wallet.balance)} untouchable until ${untilShort(wallet.lockedUntil!)}.`
+              ? `${hidden ? 'Your money is' : money(wallet.balance)} locked until ${untilShort(wallet.lockedUntil!)}.`
               : copied
                 ? 'Address copied'
                 : 'Ready to lock'}
@@ -181,19 +187,33 @@ function Ready({ wallet, example, now }: { wallet: Wallet; example: boolean; now
             ))}
           </nav>
 
-          {locked ? (
-            <LockCard wallet={wallet} now={now} />
-          ) : (
-            <Link to={wallet.balance > 0 ? '/lock' : '/add'} className="promo">
+          {locked && <LockCard wallet={wallet} now={now} />}
+          <div className={`promo-row${locked ? ' one' : ''}`}>
+            {!locked && (
+              <Link to={wallet.balance > 0 ? '/lock' : '/add'} className="promo">
+                <span className="promo-art" aria-hidden="true">
+                  <Icon name={wallet.balance > 0 ? 'lock' : 'plus'} size={30} />
+                </span>
+                <span>
+                  <b>{wallet.balance > 0 ? 'Lock your wallet' : 'Add money first'}</b>
+                  <small>{wallet.balance > 0 ? '7, 30 or 90 days. Opens at 9am.' : 'Then lock it.'}</small>
+                </span>
+              </Link>
+            )}
+            <Link to="/schedule" className="promo schedule-promo">
               <span className="promo-art" aria-hidden="true">
-                <Icon name={wallet.balance > 0 ? 'lock' : 'plus'} size={30} />
+                <Icon name="calendar" size={30} />
               </span>
               <span>
-                <b>{wallet.balance > 0 ? 'Lock your wallet' : 'Add money first'}</b>
-                <small>{wallet.balance > 0 ? '7, 30 or 90 days. Opens at 9 a.m.' : 'Then lock it.'}</small>
+                <b>Schedule a payment</b>
+                <small>
+                  {schedules.length > 0
+                    ? `${schedules.length} set · next ${money(schedules[0].amount)} to ${schedules[0].name.split(',')[0]}`
+                    : 'Rent and fees on time, even when locked.'}
+                </small>
               </span>
             </Link>
-          )}
+          </div>
         </section>
       </div>
 
@@ -235,6 +255,8 @@ function Ready({ wallet, example, now }: { wallet: Wallet; example: boolean; now
             </ul>
           )}
         </section>
+
+        <ScheduledList list={schedules} example={example} compact />
 
         <section className="list card-list" aria-labelledby="friend-title">
           <h2 id="friend-title">Your friend</h2>

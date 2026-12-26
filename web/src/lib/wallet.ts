@@ -27,14 +27,14 @@ export type Load =
 const DAY = 86_400_000
 
 const people: (Payee & { limit: number })[] = [
-  { name: 'Landlord, Mr Adeyemi', address: 'GBX4RKQ7VZ3M2TLOJ5AW6HN8CDEP9FSU1YGI0QXL4MBNR7TCAKW2D7FQ', limit: 400 },
-  { name: 'Chidi Grammar School', address: 'GCQ7M3XWPLV2HAZ8NK5ER4TJ6DYBSOUF9I0GQC1WMXEL3RNVPA6TK2HB', limit: 150 },
+  { name: 'Landlord, Mr Evans', address: 'GBX4RKQ7VZ3M2TLOJ5AW6HN8CDEP9FSU1YGI0QXL4MBNR7TCAKW2D7FQ', limit: 400 },
+  { name: 'Riverside School', address: 'GCQ7M3XWPLV2HAZ8NK5ER4TJ6DYBSOUF9I0GQC1WMXEL3RNVPA6TK2HB', limit: 150 },
   { name: 'Mum', address: 'GA2NV8PKXQ5MJ3RL7WTE4ZHC6YDBO9SUF1IGA0KQNXM3PLR8VTEW5JCD', limit: 100 },
 ]
 const spentThisWeek = [300, 0, 60]
 
 const friend: Payee = {
-  name: 'Tolu',
+  name: 'Sam',
   address: 'GDTL5WQ3XKM8PNV2RZ7HJ4AEC6YBO9SUF1IGD0LQWXN3KMP8RVTE5ZAB',
 }
 

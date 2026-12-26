@@ -58,10 +58,10 @@ function Letter({ fill, clip }: { fill: string; clip: string }) {
   )
 }
 
-/** A classic Santa cap in red and white, resting just above the mark with a small gap. */
+/** A classic Santa cap in red and white, sitting big on top of the mark. */
 export function ChristmasCap() {
   return (
-    <g transform="translate(150 -262) rotate(8) scale(1.15)">
+    <g transform="translate(40 -400) rotate(10) scale(2.05)">
       {/* the hat, flopping to the right */}
       <path
         d="M26 152 C30 92 70 30 150 18 C214 8 262 40 270 112 C254 88 230 82 214 98 C200 112 206 136 216 152 Z"
@@ -86,10 +86,10 @@ export function ChristmasCap() {
 }
 
 /** The mark and the name together, for headers. */
-export function LogoLockup() {
+export function LogoLockup({ size = 32 }: { size?: number }) {
   return (
     <>
-      <LogoMark />
+      <LogoMark size={size} />
       <span>n.wallet</span>
     </>
   )

@@ -65,7 +65,7 @@ const EXAMPLE: Item[] = [
     kind: 'paid',
     at: Date.now() - 4 * 60_000,
     hash: '',
-    to: 'Landlord, Mr Adeyemi',
+    to: 'Landlord, Mr Evans',
     amount: 300n * 10_000_000n,
   },
   { id: '3', kind: 'answered', at: Date.now() - 2 * 3_600_000, hash: '', status: 'declined' },

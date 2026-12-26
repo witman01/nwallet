@@ -1,7 +1,7 @@
 // Little line-drawn people in soft circles, for the people on your list.
 // Original drawings: black ink, white faces, one pastel behind each.
 
-export type AvatarKind = 'landlord' | 'school' | 'mum' | 'friend' | 'woman' | 'man'
+export type AvatarKind = 'landlord' | 'school' | 'mum' | 'friend' | 'woman' | 'man' | 'coach'
 
 const BG: Record<AvatarKind, string> = {
   landlord: '#e8e1d4',
@@ -10,6 +10,7 @@ const BG: Record<AvatarKind, string> = {
   friend: '#dedcf5',
   woman: '#f5e6b8',
   man: '#d6e6f2',
+  coach: '#cdebdc',
 }
 
 /** Picks a drawing from the person's name, so the same person always looks the same. */
@@ -104,6 +105,23 @@ const drawings: Record<AvatarKind, React.ReactNode> = {
       <Body />
       <Face />
       <path d="M16 22c2.6-.6 6.8-3 8.8-6.8 1.4 3 4 5.6 7.2 6.8-.6-5.6-3.8-8.8-8-8.8s-7.4 3.2-8 8.8z" fill="#111" />
+    </>
+  ),
+  // Kai, the coach: curly hair, a calm smile and a headset
+  coach: (
+    <>
+      <Body shirt="#3f9a62" />
+      <path d="M19.5 37.5 24 41l4.5-3.5" fill="none" {...ink} stroke="#fff" />
+      <Face />
+      <path
+        d="M14.6 23c-2.4-2-2.2-6 .4-7.4-.4-3.4 3-5.6 5.6-4.2 1.6-2.6 5.4-2.6 7 0 2.6-1.4 6 .8 5.6 4.2 2.6 1.4 2.8 5.4.4 7.4-.6-3-2.2-5.2-4.6-6.2-2.6 1.4-6.8 1.6-9.6 0-2.4 1-4 3.2-4.8 6.2z"
+        fill="#111"
+      />
+      <path d="M15.2 23.5c0-6 4-9.4 8.8-9.4s8.8 3.4 8.8 9.4" fill="none" {...ink} strokeWidth={1.8} />
+      <rect x="13.4" y="21.5" width="3.4" height="6" rx="1.6" fill="#111" />
+      <rect x="31.2" y="21.5" width="3.4" height="6" rx="1.6" fill="#111" />
+      <path d="M15.6 27.4c.4 3 2.6 4.6 5.4 4.6" fill="none" {...ink} strokeWidth={1.3} />
+      <circle cx="21.4" cy="32" r="1.2" fill="#111" />
     </>
   ),
   // a man with glasses

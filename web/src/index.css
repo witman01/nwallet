@@ -3960,8 +3960,8 @@ body {
   }
 }
 
-/* ---------- untouchable line ---------- */
-.hero-balance .sub.untouchable {
+/* ---------- locked-until line ---------- */
+.hero-balance .sub.locked-until {
   margin-top: 16px;
   display: inline-flex;
   align-items: center;
@@ -4049,7 +4049,7 @@ body {
   color: #111;
 }
 
-.hero-balance .sub.untouchable {
+.hero-balance .sub.locked-until {
   font-size: 13.5px;
   padding: 8px 14px;
   white-space: nowrap;
@@ -4302,5 +4302,494 @@ body {
 
 .incoming.rent .incoming-tag {
   background: #3f9a62;
+  color: #fff;
+}
+
+.payee:has(.avatar) {
+  grid-template-columns: 36px minmax(0, 1fr) auto;
+  min-height: 68px;
+}
+
+.payee .avatar {
+  box-shadow: 0 0 0 1.2px #111;
+}
+
+/* ================= six tabs: Coach joins the bar ================= */
+.tabbar {
+  grid-template-columns: repeat(6, 1fr);
+  max-width: 480px;
+}
+
+.tab-pill {
+  width: calc((100% - 14px - 10px) / 6);
+}
+
+@media (max-width: 400px) {
+  .tabbar {
+    left: 8px;
+    right: 8px;
+    padding: 6px;
+  }
+  .tab {
+    font-size: 11.5px;
+  }
+}
+
+/* ================= lock + schedule: two rectangles side by side ================= */
+.promo-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.promo-row.one {
+  grid-template-columns: 1fr;
+  margin-top: 12px;
+}
+
+.promo-row .promo {
+  width: auto;
+  margin: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  align-content: start;
+  gap: 12px;
+  padding: 16px;
+  border-radius: 20px;
+  min-height: 132px;
+}
+
+.promo-row.one .promo {
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  min-height: 0;
+}
+
+.promo-row .promo b {
+  display: block;
+  font-size: 15.5px;
+}
+
+.promo-row .promo small {
+  display: block;
+  margin-top: 4px;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.schedule-promo .promo-art {
+  background: #dcefe2;
+  border-color: #b9dcc5;
+  color: #1f5c38;
+}
+
+:root[data-theme='locked'] .schedule-promo .promo-art {
+  background: #1d3326;
+  border-color: #2f5a40;
+  color: #bfe6cc;
+}
+
+/* scheduled list on home and the schedule page */
+.scheduled li {
+  grid-template-columns: 44px minmax(0, 1fr) auto;
+}
+
+.scheduled small {
+  display: block;
+}
+
+.sched-error {
+  display: block;
+  margin-top: 2px;
+  font-style: normal;
+  color: #b4532a;
+}
+
+.schedule .chips.repeat {
+  margin-top: 4px;
+}
+
+.schedule input[type='date'] {
+  font: inherit;
+}
+
+.schedule .scheduled {
+  margin-top: 48px;
+}
+
+/* ================= Kai, the coach ================= */
+.coach-head {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 18px;
+  align-items: start;
+  margin-top: 8px;
+}
+
+.coach-head .avatar {
+  box-shadow: 0 0 0 1.5px #111;
+}
+
+.coach-head .question {
+  margin-top: 4px;
+}
+
+.coach-head .sub {
+  margin-top: 6px;
+}
+
+.coach-honest {
+  margin-top: 12px;
+  display: inline-flex;
+  gap: 8px;
+  align-items: flex-start;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: var(--tile);
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.coach-honest svg {
+  flex: none;
+  margin-top: 2px;
+}
+
+.coach-snap {
+  margin-top: 28px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.coach-snap > div {
+  padding: 14px;
+  border-radius: 18px;
+  background: var(--tile);
+  display: grid;
+  gap: 4px;
+}
+
+.coach-snap b {
+  font-size: 19px;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.coach-snap .label {
+  font-size: 12px;
+}
+
+.coach-thread {
+  margin-top: 28px;
+  display: grid;
+  gap: 14px;
+}
+
+.bubble {
+  display: flex;
+  gap: 10px;
+  align-items: flex-end;
+  max-width: 92%;
+  animation: up 0.35s ease both;
+}
+
+.bubble.me {
+  justify-self: end;
+}
+
+.bubble-body,
+.bubble.kai > p {
+  padding: 14px 16px;
+  border-radius: 20px 20px 20px 6px;
+  background: var(--tile);
+  display: grid;
+  gap: 10px;
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.bubble.me .bubble-body {
+  border-radius: 20px 20px 6px 20px;
+  background: var(--fg);
+  color: var(--bg);
+  font-weight: 600;
+}
+
+.bubble-face {
+  flex: none;
+  box-shadow: 0 0 0 1.2px #111;
+}
+
+.bubble-list,
+.bubble-steps {
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+
+.bubble-list {
+  list-style: none;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: var(--sheet);
+}
+
+.bubble-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.bubble-list li.total {
+  margin-top: 4px;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+  font-weight: 700;
+}
+
+.bubble-steps {
+  padding-left: 20px;
+}
+
+.bubble-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.bubble-body .button.small {
+  width: auto;
+  margin: 0;
+}
+
+.bubble-form {
+  display: grid;
+  gap: 10px;
+}
+
+.coach-topics {
+  position: sticky;
+  bottom: calc(96px + env(safe-area-inset-bottom));
+  margin-top: 24px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 12px 0;
+  background: linear-gradient(transparent, var(--bg) 22%);
+}
+
+.coach-topics button {
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 10px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--sheet);
+  color: var(--fg);
+  cursor: pointer;
+}
+
+.coach-topics button:disabled {
+  opacity: 0.5;
+}
+
+@media (hover: hover) {
+  .coach-topics button:not(:disabled):hover {
+    border-color: var(--fg);
+  }
+}
+
+@media (min-width: 960px) {
+  .coach-topics {
+    bottom: 0;
+  }
+}
+
+/* ================= support: wide on computers ================= */
+@media (min-width: 960px) {
+  .support-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    gap: 48px;
+    align-items: start;
+  }
+  .support-hero .night-scene {
+    order: 2;
+    position: sticky;
+    top: 24px;
+    margin-top: 16px;
+  }
+  .support-intro .question {
+    margin-top: 16px;
+  }
+  .support-intro .urge {
+    margin-top: 28px;
+  }
+  .support-orgs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    padding: 0;
+    background: none;
+  }
+  .support-orgs li {
+    padding: 4px 18px;
+    border-radius: 20px;
+    background: var(--tile);
+  }
+  .support-orgs li + li {
+    border-top: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bubble {
+    animation: none;
+  }
+}
+
+/* compact rectangles: lock (ink) and schedule (sage) */
+.promo-row .promo {
+  min-height: 0;
+  padding: 14px;
+  gap: 10px;
+  border-radius: 18px;
+}
+
+.promo-row .promo-art {
+  width: 36px;
+  height: 36px;
+}
+
+.promo-row .promo b {
+  font-size: 15px;
+}
+
+.promo-row .schedule-promo {
+  background: #dcefe2;
+  color: #173d27;
+  border: 1px solid #c4e2ce;
+}
+
+.promo-row .schedule-promo small {
+  color: #3d6a4f;
+}
+
+.promo-row .schedule-promo .promo-art {
+  background: #fff;
+  border: 1px solid #b9dcc5;
+  color: #1f5c38;
+}
+
+:root[data-theme='locked'] .promo-row .schedule-promo {
+  background: #16261c;
+  color: #e3f4e9;
+  border-color: #27432f;
+}
+
+:root[data-theme='locked'] .promo-row .schedule-promo small {
+  color: #a8cdb5;
+}
+
+:root[data-theme='locked'] .promo-row .schedule-promo .promo-art {
+  background: #1f3828;
+  border-color: #2f5a40;
+  color: #bfe6cc;
+}
+
+/* the Christmas cap needs headroom */
+.home-top {
+  padding-top: 14px;
+}
+
+.side-brand {
+  padding-top: 18px;
+}
+
+/* coach: one swipeable row of questions on phones, two columns on computers */
+@media (max-width: 959px) {
+  .coach-topics {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    margin: 24px -24px 0;
+    padding: 12px 24px;
+    scrollbar-width: none;
+  }
+  .coach-topics::-webkit-scrollbar {
+    display: none;
+  }
+  .coach-topics button {
+    flex: none;
+  }
+}
+
+@media (min-width: 960px) {
+  .coach-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    grid-template-areas: 'head thread' 'snap thread' 'topics thread';
+    grid-template-rows: auto auto 1fr;
+    gap: 0 56px;
+    align-items: start;
+  }
+  .coach-head {
+    grid-area: head;
+  }
+  .coach-snap {
+    grid-area: snap;
+  }
+  .coach-topics {
+    grid-area: topics;
+    position: static;
+    background: none;
+  }
+  .coach-thread {
+    grid-area: thread;
+    margin-top: 8px;
+    min-height: 520px;
+    padding: 24px;
+    border-radius: 28px;
+    background: var(--sheet);
+    border: 1px solid var(--line);
+    align-content: start;
+  }
+  .coach-thread .bubble-body,
+  .coach-thread .bubble.kai > p {
+    background: var(--tile);
+  }
+}
+
+.site-header {
+  padding-top: 26px;
+}
+
+.site-header .wordmark,
+.topbar .wordmark {
+  overflow: visible;
+}
+
+/* schedule rectangle: white card, black ink, in both themes */
+.promo-row .schedule-promo,
+:root[data-theme='locked'] .promo-row .schedule-promo {
+  background: #fff;
+  color: #000;
+  border: 1.5px solid #000;
+}
+
+.promo-row .schedule-promo small,
+:root[data-theme='locked'] .promo-row .schedule-promo small {
+  color: #555;
+}
+
+.promo-row .schedule-promo .promo-art,
+:root[data-theme='locked'] .promo-row .schedule-promo .promo-art {
+  background: #000;
+  border: 1px solid #000;
   color: #fff;
 }

@@ -8,6 +8,7 @@ const TABS: { to: string; label: string; icon: IconName; desktop?: boolean }[] =
   { to: '/pay', label: 'Pay', icon: 'send' },
   { to: '/lock', label: 'Lock', icon: 'lock' },
   { to: '/history', label: 'History', icon: 'clock' },
+  { to: '/coach', label: 'Coach', icon: 'coach' },
   { to: '/support', label: 'Help', icon: 'support' },
 ]
 

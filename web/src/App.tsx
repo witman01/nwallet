@@ -15,6 +15,8 @@ import Setup from './pages/Setup'
 import History from './pages/History'
 import Receipt from './pages/Receipt'
 import Support from './pages/Support'
+import Schedule from './pages/Schedule'
+import Coach from './pages/Coach'
 
 export default function App() {
   return (
@@ -33,6 +35,8 @@ export default function App() {
       <Route path="/limit" element={<Limit />} />
       <Route path="/history" element={<History />} />
       <Route path="/receipt" element={<Receipt />} />
+      <Route path="/schedule" element={<Schedule />} />
+      <Route path="/coach" element={<Coach />} />
       <Route path="/support" element={<Support />} />
       <Route path="*" element={<NotYet />} />
     </Routes>
