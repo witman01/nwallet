@@ -69,7 +69,7 @@ down on the home screen, and every week the limits start again.
 
 ## The problem
 
-Betting apps are open all night, and a deposit takes seconds. For someone trying to stop, the hardest moment is not
+Betting apps never close: they are open 24 hours a day, every day, and a deposit takes seconds. For someone trying to stop, the hardest moment is not
 the decision made in daylight. It's 1:47 a.m., after a loss, when "one more bet to win it back" feels reasonable.
 
 The tools that exist today all have the same weakness: **the person they're protecting can turn them off.**
