@@ -3318,3 +3318,248 @@ textarea:focus-visible {
     animation: none;
   }
 }
+
+/* ---------- hide balance ---------- */
+.hero-row {
+  margin-top: 10px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.hero-row .hero-amount {
+  margin-top: 0;
+}
+
+.hero-hide {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 12px;
+  background: var(--tile);
+  color: var(--fg);
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    transform 0.15s ease;
+}
+
+.hero-hide:active {
+  transform: scale(0.92);
+}
+
+.hero-dots {
+  display: inline-block;
+  font-size: 0.62em !important;
+  letter-spacing: 0.08em !important;
+  line-height: 1.6;
+  animation: up 0.3s ease both;
+}
+
+/* ================= breathing room: smaller type, more space ================= */
+body {
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.sub,
+.hint {
+  line-height: 1.6;
+}
+
+/* website */
+.site {
+  padding: 0 28px;
+}
+
+.site-hero {
+  gap: 72px;
+  padding: 40px 0 72px;
+}
+
+.site-hero h1 {
+  font-size: clamp(38px, 5.4vw, 66px);
+}
+
+.site-hero .lead {
+  font-size: 19px;
+  line-height: 1.65;
+  margin-top: 32px;
+}
+
+.site-ctas {
+  margin-top: 40px;
+  gap: 14px;
+}
+
+.site-people {
+  margin-top: 40px;
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.site-note {
+  margin-top: 24px;
+  font-size: 14px;
+}
+
+.site-section {
+  padding-top: 128px;
+}
+
+.site-section h2,
+.site-band h2 {
+  font-size: clamp(28px, 3.6vw, 40px);
+  line-height: 1.15;
+}
+
+.site-steps,
+.site-promises,
+.site-moments {
+  margin-top: 48px;
+}
+
+.site-steps li {
+  padding: 36px 32px 36px 0;
+  gap: 10px;
+}
+
+.site-steps li + li {
+  padding-left: 32px;
+}
+
+.site-step-n {
+  font-size: 52px;
+  margin-bottom: 16px;
+}
+
+.site-moments {
+  gap: 20px;
+}
+
+.site-moments li {
+  padding: 36px 32px;
+  border-radius: 20px;
+  background: var(--sheet);
+}
+
+.site-moments .step-title {
+  font-size: 18px;
+}
+
+.site-moments .sub {
+  margin-top: 12px;
+}
+
+.site-promises li {
+  gap: 20px;
+  padding: 28px 0;
+}
+
+.site-promises li .sub {
+  margin-top: 6px;
+}
+
+.site-proof {
+  margin-top: 40px;
+  padding: 22px 24px;
+  border-radius: 16px;
+}
+
+.site-band {
+  margin-top: 144px;
+  padding: 72px 48px;
+  gap: 16px;
+  border-radius: 28px;
+}
+
+.site-footer {
+  padding: 48px 0 56px;
+}
+
+.story-caption {
+  margin-top: 36px;
+}
+
+.story-controls {
+  margin-top: 28px;
+}
+
+@media (max-width: 860px) {
+  .site-hero {
+    gap: 64px;
+    padding-top: 24px;
+  }
+  .site-section {
+    padding-top: 96px;
+  }
+  .site-steps li,
+  .site-steps li + li {
+    padding: 28px 0;
+  }
+  .site-band {
+    margin-top: 112px;
+    padding: 56px 28px;
+  }
+}
+
+@media (max-width: 420px) {
+  .site {
+    padding: 0 22px;
+  }
+  .site-hero .lead {
+    font-size: 18px;
+  }
+  .site-moments li {
+    padding: 28px 24px;
+  }
+}
+
+/* app */
+.home .hero-balance {
+  padding: 44px 0 52px;
+}
+
+.home-sheet {
+  padding-top: 28px;
+}
+
+.quick {
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.promo,
+.home-sheet .lock-card {
+  margin-top: 28px;
+}
+
+.card-list,
+.home .activity {
+  margin-top: 44px;
+}
+
+.card-list .hint {
+  margin-top: 0;
+}
+
+.card-list ul,
+.home .activity ul {
+  margin-top: 18px;
+}
+
+.card-list li.limit-row {
+  padding: 20px 0;
+  row-gap: 12px;
+}
+
+.card-list .name small {
+  margin-top: 4px;
+}
+
+.screen .list ul + .hint {
+  margin-top: 14px;
+}

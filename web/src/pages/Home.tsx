@@ -75,6 +75,13 @@ function Ready({ wallet, example, now }: { wallet: Wallet; example: boolean; now
   const left = locked ? timeLeft(wallet.lockedUntil!, now) : null
   const [whole, cents] = money(wallet.balance).split('.')
   const [copied, setCopied] = useState(false)
+  const [hidden, setHidden] = useState(() => localStorage.getItem('nw2.hideBalance') === '1')
+  const toggleHidden = () => {
+    setHidden((h) => {
+      localStorage.setItem('nw2.hideBalance', h ? '0' : '1')
+      return !h
+    })
+  }
 
   const copy = async () => {
     if (!wallet.id) return
@@ -128,10 +135,29 @@ function Ready({ wallet, example, now }: { wallet: Wallet; example: boolean; now
               </>
             )}
           </p>
-          <p className="hero-amount">
-            {whole}
-            <span>.{cents}</span>
-          </p>
+          <div className="hero-row">
+            <p className="hero-amount" aria-label={hidden ? 'Balance hidden' : undefined}>
+              {hidden ? (
+                <span className="hero-dots" aria-hidden="true">
+                  ••••••
+                </span>
+              ) : (
+                <>
+                  {whole}
+                  <span>.{cents}</span>
+                </>
+              )}
+            </p>
+            <button
+              type="button"
+              className="hero-hide"
+              onClick={toggleHidden}
+              aria-pressed={hidden}
+              aria-label={hidden ? 'Show balance' : 'Hide balance'}
+            >
+              <Icon name={hidden ? 'eye' : 'eyeOff'} size={20} />
+            </button>
+          </div>
           <p className="sub">
             {locked ? `Opens ${dateAndTime(wallet.lockedUntil!)}` : copied ? 'Address copied' : 'Ready to lock'}
           </p>
