@@ -9,6 +9,7 @@ import {
   Keypair,
   Operation,
   SorobanDataBuilder,
+  StrKey,
   TransactionBuilder,
   authorizeEntry,
   nativeToScVal,
@@ -542,4 +543,62 @@ export async function loadActivity(wallet: string): Promise<Activity[]> {
     }
   }
   return out.sort((a, b) => b.at - a.at)
+}
+
+// ---------- receipts ----------
+
+export type Receipt = {
+  hash: string
+  /** Short, unique receipt number, taken from the transaction hash: NW-2B83-39AB */
+  uid: string
+  at: number
+  ledger: number
+  from: string
+  to: string
+  amount: bigint
+  /** Paid through the friend's approval rather than straight from the list. */
+  approved: boolean
+}
+
+export const receiptId = (hash: string) => `NW-${hash.slice(0, 4)}-${hash.slice(4, 8)}`.toUpperCase()
+
+/** Reads one payment back from Stellar, so a receipt can't be made up: the token's own transfer event,
+ * sent from an n.wallet contract that also published "paid" in the same transaction. */
+export async function loadReceipt(hash: string): Promise<Receipt> {
+  if (!/^[0-9a-f]{64}$/i.test(hash)) throw new NetworkError("This receipt link isn't complete.")
+  let t
+  try {
+    t = await server.getTransaction(hash.toLowerCase())
+  } catch {
+    throw new NetworkError("We couldn't reach the network. Try again in a moment.")
+  }
+  if (t.status !== rpc.Api.GetTransactionStatus.SUCCESS) {
+    throw new NetworkError(
+      t.status === rpc.Api.GetTransactionStatus.NOT_FOUND
+        ? "We couldn't find this payment. Testnet keeps about a week of history."
+        : 'This transaction did not go through, so there is no receipt.',
+    )
+  }
+  const events = t.events.contractEventsXdr.flat().map((e) => {
+    const body = e.body.v0
+    return {
+      contract: StrKey.encodeContract(Buffer.from(e.contractId!.toXDR())),
+      topics: body.topics.map((x) => scValToNative(x)),
+      data: scValToNative(body.data),
+    }
+  })
+  const transfer = events.find((e) => e.contract === net.testDollar && e.topics[0] === 'transfer')
+  const from = transfer ? String(transfer.topics[1]) : ''
+  const paid = events.find((e) => e.contract === from && e.topics[0] === 'paid')
+  if (!transfer || !paid) throw new NetworkError("This transaction isn't an n.wallet payment.")
+  return {
+    hash: hash.toLowerCase(),
+    uid: receiptId(hash),
+    at: t.createdAt * 1000,
+    ledger: t.ledger,
+    from,
+    to: String(transfer.topics[2]),
+    amount: BigInt(transfer.data as bigint),
+    approved: events.some((e) => e.contract === from && e.topics[0] === 'answered'),
+  }
 }

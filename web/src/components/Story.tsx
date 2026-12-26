@@ -56,7 +56,10 @@ export function Story() {
             <Icon name="send" size={16} />
           </span>
           <span>
-            <b>{scene === 4 ? 'Rent · $300' : 'Bet slip · $50'}</b>
+            <b>
+              {scene === 4 ? 'Rent · $300' : 'Bet slip · $50'}
+              <span className="incoming-tag">{scene === 4 ? 'Allowed' : 'Refused'}</span>
+            </b>
             <small>{scene === 4 ? 'to Landlord' : 'to an unknown account'}</small>
           </span>
         </div>

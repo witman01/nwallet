@@ -79,6 +79,7 @@ week the limits start again.
 | **A note to yourself** | One line, written when you lock, shown on the refusal screen: *"Rent first. You promised Mum."* Kept on the phone only. |
 | **Ask your friend** | Your friend can approve **one** payment, to **one** person, for **one** amount, within 24 hours. |
 | **Untouchable balance** | The locked home screen says it plainly: **"$1,240 untouchable until 18 Jan, 9am."** |
+| **Receipts anyone can check** | After each payment, send the person a receipt with a unique ID (`NW-2B83-39AB`), a barcode drawn from the transaction hash, and a "Verified on Stellar" stamp. The receipt page reads the payment live from the network, so it can't be faked or edited. Share the link or save it as an image. |
 | **History** | Every payment, lock, request and change, read straight from Stellar, grouped by day, with filters. |
 | **Ride out the urge** | A 20-minute breathing timer, things that help right now, and support organisations. |
 | **"You kept it."** | When the lock ends, the black screen drains to white. Lock again, or not now. No streaks, no sharing. |
@@ -244,7 +245,7 @@ contracts/no-wallet/src/test.rs   34 tests, including 12,000 random actions chec
 contracts/test-dollar      a SEP-41 test token anyone can claim 500 of, so the app never shows XLM
 contracts/batcher          an attacker's tool for the proof: many payments in one transaction
 web/src/lib/chain.ts       everything that talks to Stellar: deploy, simulate, sign, send, read events
-web/src/pages              the app screens (set-up, home, pay, lock, refused, friend, history, help)
+web/src/pages              the app screens (set-up, home, pay, lock, refused, friend, history, receipt, help)
 web/scripts/proof.mjs      runs every attack on testnet and prints the result (npm run proof)
 scripts/demo.sh            the basic story from the terminal, with the Stellar CLI
 docs/proof-2026-12-24.md   the last proof run, with a transaction link for every step
@@ -356,7 +357,7 @@ No keys, wallets or accounts needed.
 4. **Pay** any address not on your list → **Not tonight.**, with your note. Nothing is sent.
 5. **Ask your friend** → **Send request** → **Open as your test friend** → **Approve**. The money goes to the payee.
 6. **Pay** the landlord more than $300 → **Not tonight.** again, with what's left this week.
-7. Open **History**: every step, read from Stellar, each with a link to the transaction.
+7. Open **History**: every step, read from Stellar. Tap **Receipt** under a payment to see the verifiable receipt.
 8. Wait for the 3 minutes to end: the black drains away. **You kept it.**
 
 ## Run it yourself

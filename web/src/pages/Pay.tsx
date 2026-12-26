@@ -75,6 +75,13 @@ export default function Pay() {
               It arrives in a few seconds.
             </Notice>
             <div className="bottom">
+              <Link
+                to={`/receipt?tx=${done.hash}${nameOf(done.to) ? `&to=${encodeURIComponent(nameOf(done.to)!)}` : ''}`}
+                className="button secondary"
+              >
+                <Icon name="send" />
+                Send a receipt
+              </Link>
               <Link to="/app" className="button primary">
                 Done
               </Link>

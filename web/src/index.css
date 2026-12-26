@@ -4064,3 +4064,243 @@ body {
 .urge-time {
   font-size: 24px;
 }
+
+/* ================= receipts ================= */
+.receipt-screen {
+  padding-bottom: 56px;
+}
+
+.receipt {
+  position: relative;
+  margin-top: 8px;
+  padding: 28px 24px 36px;
+  background: #fffdfa;
+  color: #111;
+  border-radius: 24px 24px 6px 6px;
+  box-shadow:
+    0 1px 0 rgb(0 0 0 / 0.04),
+    0 24px 48px -24px rgb(60 40 20 / 0.35);
+  animation: receipt-in 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  --muted: #645d55;
+  --line: #e9e2d8;
+}
+
+/* torn paper edge */
+.receipt::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -11px;
+  height: 12px;
+  background:
+    linear-gradient(-45deg, transparent 8px, #fffdfa 0) 0 0 / 16px 12px repeat-x,
+    linear-gradient(45deg, transparent 8px, #fffdfa 0) 0 0 / 16px 12px repeat-x;
+}
+
+@keyframes receipt-in {
+  from {
+    opacity: 0;
+    transform: translateY(-24px) scaleY(0.96);
+  }
+}
+
+.receipt-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.receipt-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 800;
+  font-size: 18px;
+  letter-spacing: -0.03em;
+}
+
+.receipt-stamp {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: #d9ecdf;
+  font-size: 12.5px;
+  font-weight: 650;
+  transform: rotate(-3deg);
+  animation: pop 0.5s 0.5s cubic-bezier(0.3, 1.6, 0.5, 1) both;
+}
+
+.receipt-kicker {
+  margin-top: 28px;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.receipt-amount {
+  margin-top: 4px;
+  font-size: clamp(44px, 13vw, 56px);
+  font-weight: 800;
+  letter-spacing: -0.05em;
+  line-height: 1.05;
+}
+
+.receipt-to {
+  margin-top: 10px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 16px;
+}
+
+.receipt-to .avatar {
+  box-shadow: 0 0 0 1.2px #111;
+}
+
+.receipt-rows {
+  margin: 28px 0 0;
+  border-top: 1.5px dashed var(--line);
+}
+
+.receipt-rows div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 15px;
+}
+
+.receipt-rows dt {
+  color: var(--muted);
+}
+
+.receipt-rows dd {
+  margin: 0;
+  font-weight: 600;
+  text-align: right;
+}
+
+.mono {
+  font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+  font-size: 0.92em;
+  letter-spacing: 0.02em;
+}
+
+.receipt-barcode {
+  display: block;
+  width: 100%;
+  height: 52px;
+  margin-top: 28px;
+}
+
+.receipt-hash {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.5;
+  word-break: break-all;
+}
+
+.receipt-foot {
+  margin-top: 16px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.receipt-actions {
+  margin-top: 36px;
+  display: grid;
+  gap: 12px;
+}
+
+.receipt-actions .button.quiet {
+  margin-top: 0;
+}
+
+.loading-receipt {
+  display: grid;
+  gap: 14px;
+}
+
+.act-receipt {
+  justify-self: start;
+  margin-top: 4px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--fg);
+  text-underline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .receipt,
+  .receipt-stamp {
+    animation: none;
+  }
+}
+
+/* story pop-ups: terracotta for the bet that gets refused, sage for the rent that goes through */
+.incoming.bet {
+  background: #fbe4d6;
+  color: #3a1a0a;
+  box-shadow:
+    0 14px 34px -10px rgb(196 86 38 / 0.45),
+    0 0 0 1.5px #e07a3f;
+}
+
+.incoming.bet .incoming-icon {
+  background: #e07a3f;
+  border-color: #e07a3f;
+  color: #fff;
+}
+
+.incoming.bet small {
+  color: #9a4a22;
+}
+
+.incoming.rent {
+  background: #dcefe2;
+  color: #0f2e1a;
+  box-shadow:
+    0 14px 34px -10px rgb(47 122 75 / 0.45),
+    0 0 0 1.5px #3f9a62;
+}
+
+.incoming.rent .incoming-icon {
+  background: #3f9a62;
+  border-color: #3f9a62;
+  color: #fff;
+}
+
+.incoming.rent small {
+  color: #2f6b45;
+}
+
+.incoming-tag {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  vertical-align: 1px;
+}
+
+.incoming.bet .incoming-tag {
+  background: #e07a3f;
+  color: #fff;
+}
+
+.incoming.rent .incoming-tag {
+  background: #3f9a62;
+  color: #fff;
+}

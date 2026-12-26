@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { loadActivity, names, toDollars, TX_URL, type Activity as Item } from '../lib/chain'
+import { loadActivity, names, receiptId, toDollars, TX_URL, type Activity as Item } from '../lib/chain'
 import { dateAndTime, money, shortAddress } from '../lib/wallet'
 import { Icon, type IconName } from './Icon'
 
@@ -209,6 +209,11 @@ export function Activity({
                   <span className="act-text">
                     <span className="name">{d.title}</span>
                     {d.sub && <span className="addr">{d.sub}</span>}
+                    {e.kind === 'paid' && e.hash && (
+                      <Link to={`/receipt?tx=${e.hash}`} className="act-receipt">
+                        Receipt {receiptId(e.hash)}
+                      </Link>
+                    )}
                   </span>
                   <span className="act-when">
                     {e.hash ? (

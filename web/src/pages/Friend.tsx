@@ -156,6 +156,11 @@ function Request({ wallet, id }: { wallet: string; id: number }) {
             {result.yes ? 'It went straight to the person they wanted to pay.' : 'They can ask again if it matters.'}
           </Notice>
           <div className="bottom">
+            {result.yes && (
+              <Link to={`/receipt?tx=${result.hash}`} className="button primary">
+                See the receipt
+              </Link>
+            )}
             <Link to="/app" className="button secondary">
               Done
             </Link>
