@@ -12,6 +12,7 @@ import NotYet from './pages/NotYet'
 import Pay from './pages/Pay'
 import Refused from './pages/Refused'
 import Setup from './pages/Setup'
+import History from './pages/History'
 import Support from './pages/Support'
 
 export default function App() {
@@ -29,6 +30,7 @@ export default function App() {
       <Route path="/add" element={<AddMoney />} />
       <Route path="/people/add" element={<AddPerson />} />
       <Route path="/limit" element={<Limit />} />
+      <Route path="/history" element={<History />} />
       <Route path="/support" element={<Support />} />
       <Route path="*" element={<NotYet />} />
     </Routes>

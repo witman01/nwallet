@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { Link } from 'react-router-dom'
 import { loadActivity, names, toDollars, TX_URL, type Activity as Item } from '../lib/chain'
 import { dateAndTime, money, shortAddress } from '../lib/wallet'
 import { Icon, type IconName } from './Icon'
@@ -80,9 +81,47 @@ const EXAMPLE: Item[] = [
   { id: '0', kind: 'added', at: Date.now() - 7.1 * DAY, hash: '', amount: 1540n * 10_000_000n },
 ]
 
-/** What the wallet did, read from the network's event log. */
-export function Activity({ wallet, onLock }: { wallet?: string; onLock?: (e: Item | null) => void }) {
+type Filter = 'all' | 'money' | 'lock' | 'friend' | 'list'
+
+const FILTERS: [Filter, string][] = [
+  ['all', 'All'],
+  ['money', 'Money'],
+  ['lock', 'Locks'],
+  ['friend', 'Friend'],
+  ['list', 'List'],
+]
+
+const group = (e: Item): Filter =>
+  e.kind === 'paid' || e.kind === 'added'
+    ? 'money'
+    : e.kind === 'locked'
+      ? 'lock'
+      : e.kind === 'requested' || e.kind === 'answered' || e.kind === 'friend_changed'
+        ? 'friend'
+        : 'list'
+
+const dayLabel = (t: number, now = Date.now()) => {
+  const d = new Date(t).toDateString()
+  if (d === new Date(now).toDateString()) return 'Today'
+  if (d === new Date(now - DAY).toDateString()) return 'Yesterday'
+  return new Date(t).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' })
+}
+
+/** What the wallet did, read from the network's event log.
+ * `full` shows every item, grouped by day with filters; otherwise a short preview with a link to the rest. */
+export function Activity({
+  wallet,
+  onLock,
+  full = false,
+  preview = 4,
+}: {
+  wallet?: string
+  onLock?: (e: Item | null) => void
+  full?: boolean
+  preview?: number
+}) {
   const [state, setState] = useState<State>({ kind: 'loading' })
+  const [filter, setFilter] = useState<Filter>('all')
 
   useEffect(() => {
     if (!wallet) {
@@ -103,9 +142,41 @@ export function Activity({ wallet, onLock }: { wallet?: string; onLock?: (e: Ite
     }
   }, [wallet, onLock])
 
+  const items = state.kind === 'ready' ? state.items.filter((e) => filter === 'all' || group(e) === filter) : []
+  const shown = full ? items : items.slice(0, preview)
+  const days: [string, Item[]][] = []
+  for (const e of shown) {
+    const label = full ? dayLabel(e.at) : ''
+    const last = days[days.length - 1]
+    if (last && last[0] === label) last[1].push(e)
+    else days.push([label, [e]])
+  }
+
   return (
-    <section className="list activity" aria-labelledby="activity-title">
-      <h2 id="activity-title">Activity</h2>
+    <section className={`list activity${full ? ' full' : ''}`} aria-labelledby="activity-title">
+      <div className="list-head">
+        <h2 id="activity-title">{full ? 'Everything your wallet did' : 'History'}</h2>
+        {!full && state.kind === 'ready' && state.items.length > 0 && (
+          <Link to={wallet ? '/history' : '/history?state=locked'} className="text-link">
+            View all
+          </Link>
+        )}
+      </div>
+      {full && (
+        <div className="chips" role="group" aria-label="Show">
+          {FILTERS.map(([f, label]) => (
+            <button
+              key={f}
+              type="button"
+              className={filter === f ? 'on' : ''}
+              aria-pressed={filter === f}
+              onClick={() => setFilter(f)}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+      )}
       {state.kind === 'loading' && (
         <div className="loading" role="status" aria-label="Loading activity">
           <div className="skeleton line" />
@@ -119,43 +190,48 @@ export function Activity({ wallet, onLock }: { wallet?: string; onLock?: (e: Ite
           We couldn't load your activity. Your money is safe.
         </p>
       )}
-      {state.kind === 'ready' && state.items.length === 0 && (
-        <p className="hint">Nothing yet. Payments, locks and requests show up here.</p>
+      {state.kind === 'ready' && shown.length === 0 && (
+        <p className="hint">
+          {filter === 'all' ? 'Nothing yet. Payments, locks and requests show up here.' : 'Nothing of this kind yet.'}
+        </p>
       )}
-      {state.kind === 'ready' && state.items.length > 0 && (
-        <ul>
-          {state.items.slice(0, 12).map((e) => {
-            const d = describe(e)
-            return (
-              <li key={e.id} className="act">
-                <span className="act-icon">
-                  <Icon name={d.icon} size={16} />
-                </span>
-                <span className="act-text">
-                  <span className="name">{d.title}</span>
-                  {d.sub && <span className="addr">{d.sub}</span>}
-                </span>
-                <span className="act-when">
-                  {e.hash ? (
-                    <a
-                      href={TX_URL + e.hash}
-                      target="_blank"
-                      rel="noreferrer"
-                      aria-label={`${d.title}, ${ago(e.at)}, view on the network`}
-                    >
-                      {ago(e.at)}
-                    </a>
-                  ) : (
-                    ago(e.at)
-                  )}
-                </span>
-              </li>
-            )
-          })}
-        </ul>
-      )}
-      {state.kind === 'ready' && wallet && (
-        <p className="hint">Tap a time to see it on the network. Testnet keeps about a week.</p>
+      {days.map(([label, list]) => (
+        <div key={label || 'all'} className="act-day">
+          {label && <h3 className="act-day-label">{label}</h3>}
+          <ul>
+            {list.map((e) => {
+              const d = describe(e)
+              return (
+                <li key={e.id} className="act">
+                  <span className={`act-icon k-${group(e)}`}>
+                    <Icon name={d.icon} size={18} />
+                  </span>
+                  <span className="act-text">
+                    <span className="name">{d.title}</span>
+                    {d.sub && <span className="addr">{d.sub}</span>}
+                  </span>
+                  <span className="act-when">
+                    {e.hash ? (
+                      <a
+                        href={TX_URL + e.hash}
+                        target="_blank"
+                        rel="noreferrer"
+                        aria-label={`${d.title}, ${ago(e.at)}, view on the network`}
+                      >
+                        {ago(e.at)}
+                      </a>
+                    ) : (
+                      ago(e.at)
+                    )}
+                  </span>
+                </li>
+              )
+            })}
+          </ul>
+        </div>
+      ))}
+      {full && state.kind === 'ready' && wallet && (
+        <p className="hint">Tap a time to see it on the network. Testnet keeps about a week of history.</p>
       )}
     </section>
   )

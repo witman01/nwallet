@@ -158,8 +158,13 @@ function Ready({ wallet, example, now }: { wallet: Wallet; example: boolean; now
               <Icon name={hidden ? 'eye' : 'eyeOff'} size={20} />
             </button>
           </div>
-          <p className="sub">
-            {locked ? `Opens ${dateAndTime(wallet.lockedUntil!)}` : copied ? 'Address copied' : 'Ready to lock'}
+          <p className={`sub${locked ? ' untouchable' : ''}`}>
+            {locked && <Icon name="lock" size={16} />}
+            {locked
+              ? `${hidden ? 'Your money is' : money(wallet.balance)} untouchable until ${untilShort(wallet.lockedUntil!)}.`
+              : copied
+                ? 'Address copied'
+                : 'Ready to lock'}
           </p>
         </section>
 
@@ -185,11 +190,7 @@ function Ready({ wallet, example, now }: { wallet: Wallet; example: boolean; now
               </span>
               <span>
                 <b>{wallet.balance > 0 ? 'Lock your wallet' : 'Add money first'}</b>
-                <small>
-                  {wallet.balance > 0
-                    ? '7, 30 or 90 days. It opens at 9 in the morning.'
-                    : 'Then lock it, and only your list can be paid.'}
-                </small>
+                <small>{wallet.balance > 0 ? '7, 30 or 90 days. Opens at 9 a.m.' : 'Then lock it.'}</small>
               </span>
             </Link>
           )}
@@ -270,6 +271,16 @@ function Ready({ wallet, example, now }: { wallet: Wallet; example: boolean; now
       </div>
     </div>
   )
+}
+
+/** "25 January, 9am": the short form of when a lock opens. */
+function untilShort(t: number) {
+  const d = new Date(t)
+  const day = d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })
+  const h = d.getHours()
+  const m = d.getMinutes()
+  const time = `${h % 12 || 12}${m ? ':' + String(m).padStart(2, '0') : ''}${h < 12 ? 'am' : 'pm'}`
+  return `${day}, ${time}`
 }
 
 /** One person on the list: their weekly limit, and while locked, how much of it is used. */

@@ -3563,3 +3563,504 @@ body {
 .screen .list ul + .hint {
   margin-top: 14px;
 }
+
+/* ---------- one-tap starts in set-up ---------- */
+.quick-start {
+  margin-top: 28px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px;
+  border: 0;
+  border-radius: 20px;
+  background: var(--fg);
+  color: var(--bg);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+.quick-start:active {
+  transform: scale(0.98);
+}
+
+.quick-start > span:not(.avatar-stack) {
+  flex: 1;
+  min-width: 0;
+}
+
+.quick-start b {
+  display: block;
+  font-weight: 650;
+}
+
+.quick-start small {
+  display: block;
+  margin-top: 2px;
+  font-size: 14px;
+  opacity: 0.75;
+  line-height: 1.45;
+}
+
+.quick-start .avatar-stack .avatar {
+  box-shadow:
+    0 0 0 1.5px #111,
+    0 0 0 3px var(--fg);
+}
+
+.quick-start .avatar-stack .avatar + .avatar {
+  margin-left: -12px;
+}
+
+.quick-start > svg {
+  flex: none;
+}
+
+.quick-start > .avatar {
+  box-shadow: 0 0 0 1.5px var(--bg);
+}
+
+.or {
+  margin: 24px 0 -4px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.or::before,
+.or::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+
+.plain-list li .avatar {
+  box-shadow: 0 0 0 1.2px #111;
+}
+
+.plain-list li:has(.avatar) {
+  grid-template-columns: 36px minmax(0, 1fr) auto auto;
+  min-height: 68px;
+}
+
+/* ================= support ================= */
+.support .night-scene {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: 8px;
+  border-radius: 28px;
+  animation: up 0.6s ease both;
+}
+
+.support .question {
+  margin-top: 32px;
+}
+
+.support .lead-sub {
+  margin-top: 12px;
+}
+
+.support-h {
+  margin: 48px 0 16px;
+  font-size: 19px;
+  font-weight: 650;
+}
+
+.urge {
+  margin-top: 36px;
+  padding: 28px 24px;
+  display: grid;
+  justify-items: center;
+  gap: 20px;
+  text-align: center;
+  border-radius: 24px;
+  background: var(--tile);
+}
+
+.urge h2 {
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.urge .sub {
+  margin: 6px auto 20px;
+  max-width: 32ch;
+}
+
+.urge .button.quiet {
+  margin-top: 0;
+}
+
+.urge-ring {
+  position: relative;
+  width: 148px;
+  height: 148px;
+  display: grid;
+  place-items: center;
+}
+
+.urge-ring svg {
+  position: absolute;
+  inset: 0;
+  transform: rotate(-90deg);
+}
+
+.urge-track,
+.urge-fill {
+  fill: none;
+  stroke-width: 6;
+}
+
+.urge-track {
+  stroke: var(--tile-2);
+}
+
+.urge-fill {
+  stroke: var(--fg);
+  stroke-linecap: round;
+  transition: stroke-dashoffset 1s linear;
+}
+
+.urge-breath {
+  position: absolute;
+  width: 92px;
+  height: 92px;
+  border-radius: 50%;
+  background: #dedcf5;
+  transform: scale(0.7);
+}
+
+.urge.on .urge-breath {
+  animation: breathe 10s ease-in-out infinite;
+}
+
+@keyframes breathe {
+  0%,
+  100% {
+    transform: scale(0.62);
+  }
+  45%,
+  55% {
+    transform: scale(1);
+  }
+}
+
+.urge-time {
+  position: relative;
+  font-size: 26px;
+  font-weight: 750;
+  letter-spacing: -0.03em;
+  color: #111;
+  font-variant-numeric: tabular-nums;
+}
+
+.support-now {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.support-now li {
+  padding: 20px 18px 22px;
+  border-radius: 20px;
+  background: var(--tile);
+}
+
+.support-now .spot {
+  display: block;
+  border-radius: 18px;
+  margin-bottom: 16px;
+}
+
+.support-now .step-title {
+  font-size: 16px;
+}
+
+.support-now .sub {
+  margin-top: 4px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.support-orgs {
+  list-style: none;
+  margin: 0;
+  padding: 4px 18px;
+  border-radius: 20px;
+  background: var(--tile);
+}
+
+.support-orgs li + li {
+  border-top: 1px solid var(--line);
+}
+
+.support-orgs a {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 0;
+  text-decoration: none;
+}
+
+.support-orgs a > span {
+  flex: 1;
+  display: grid;
+  gap: 2px;
+}
+
+.support-orgs .sub {
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.support-danger {
+  margin: 32px 0 8px;
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 18px 20px;
+  border-radius: 18px;
+  border: 1.5px solid var(--fg);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.support-danger svg {
+  flex: none;
+  margin-top: 1px;
+}
+
+@media (min-width: 600px) {
+  .urge {
+    grid-template-columns: auto 1fr;
+    text-align: left;
+    justify-items: start;
+    gap: 28px;
+    padding: 28px;
+  }
+  .urge .sub {
+    margin-left: 0;
+  }
+}
+
+@media (min-width: 960px) {
+  .support-now {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+@media (max-width: 360px) {
+  .support-now {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .urge.on .urge-breath,
+  .support .night-scene {
+    animation: none;
+  }
+}
+
+/* smaller balance, more room above quick actions */
+.hero-amount {
+  font-size: clamp(44px, 12.5vw, 58px);
+  letter-spacing: -0.045em;
+}
+
+.home .hero-balance {
+  padding-bottom: 56px;
+}
+
+.home-sheet {
+  padding-top: 40px;
+}
+
+.home-sheet .sheet-head h2 {
+  line-height: 1.3;
+}
+
+.quick {
+  margin-top: 20px;
+}
+
+.hero-hide {
+  width: 40px;
+  height: 40px;
+}
+
+@media (min-width: 960px) {
+  .hero-amount {
+    font-size: 68px;
+  }
+  .home-sheet {
+    padding-top: 16px;
+  }
+}
+
+/* quick actions sit higher; the lock banner is a compact pill */
+.home .hero-balance {
+  padding: 28px 0 32px;
+}
+
+.home-sheet {
+  padding-top: 32px;
+}
+
+.quick {
+  margin-top: 16px;
+}
+
+.promo {
+  width: fit-content;
+  max-width: 100%;
+  min-height: 0;
+  margin: 20px auto 0;
+  padding: 8px 18px 8px 8px;
+  gap: 12px;
+  border-radius: 999px;
+}
+
+.promo-art {
+  width: 40px;
+  height: 40px;
+  border-width: 1px;
+}
+
+.promo-art svg {
+  width: 18px;
+  height: 18px;
+}
+
+.promo b {
+  font-size: 15px;
+  line-height: 1.25;
+}
+
+.promo small {
+  margin-top: 0;
+  font-size: 13px;
+  line-height: 1.3;
+}
+
+@media (min-width: 960px) {
+  .promo {
+    margin-left: 0;
+  }
+}
+
+/* ---------- untouchable line ---------- */
+.hero-balance .sub.untouchable {
+  margin-top: 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: var(--tile);
+  color: var(--fg);
+  font-size: 14px;
+  font-weight: 550;
+}
+
+/* ---------- history ---------- */
+.history .question {
+  margin-top: 8px;
+}
+
+.history .activity {
+  margin-top: 24px;
+}
+
+.history .activity h2 {
+  display: none;
+}
+
+.chips {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  margin: 4px -24px 0;
+  padding: 4px 24px 8px;
+  scrollbar-width: none;
+}
+
+.chips button {
+  flex: none;
+  min-height: 40px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--tile);
+  color: var(--fg);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.chips button.on {
+  background: var(--fg);
+  color: var(--bg);
+}
+
+.act-day + .act-day {
+  margin-top: 8px;
+}
+
+.act-day-label {
+  margin: 24px 0 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.home .act-icon.k-money {
+  background: #d9ecdf;
+  color: #111;
+}
+
+.home .act-icon.k-lock {
+  background: var(--fg);
+  color: var(--bg);
+}
+
+.home .act-icon.k-friend {
+  background: #dedcf5;
+  color: #111;
+}
+
+.home .act-icon.k-list {
+  background: #f3dccd;
+  color: #111;
+}
+
+.hero-balance .sub.untouchable {
+  font-size: 13.5px;
+  padding: 8px 14px;
+  white-space: nowrap;
+  max-width: 100%;
+}
+
+.urge-breath {
+  width: 116px;
+  height: 116px;
+}
+
+.urge-time {
+  font-size: 24px;
+}

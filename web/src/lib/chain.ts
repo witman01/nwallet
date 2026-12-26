@@ -8,7 +8,9 @@ import {
   Contract,
   Keypair,
   Operation,
+  SorobanDataBuilder,
   TransactionBuilder,
+  authorizeEntry,
   nativeToScVal,
   rpc,
   scValToNative,
@@ -134,15 +136,35 @@ export const toDollars = (units: bigint) => Number(units) / Number(UNIT)
 
 // ---------- transactions ----------
 
-async function fund(address: string) {
+const funding = new Map<string, Promise<void>>()
+
+/** Gets test lumens for an account once; asking again while it's on its way waits for the same answer. */
+function fund(address: string): Promise<void> {
+  let p = funding.get(address)
+  if (!p) {
+    p = fundOnce(address)
+    funding.set(address, p)
+    p.catch(() => funding.delete(address))
+  }
+  return p
+}
+
+async function exists(address: string) {
   try {
     await server.getAccount(address)
-    return
+    return true
   } catch {
-    // not on the network yet
+    return false
   }
+}
+
+async function fundOnce(address: string) {
+  if (await exists(address)) return
   const r = await fetch(`${net.friendbot}?addr=${address}`)
-  if (!r.ok) throw new NetworkError("We couldn't set up your test account. Try again in a minute.")
+  // friendbot answers 400 when the account is already funded
+  if (!r.ok && !(await exists(address))) {
+    throw new NetworkError("We couldn't set up your test account. Try again in a minute.")
+  }
 }
 
 function contractError(message: string): ContractError | null {
@@ -150,23 +172,46 @@ function contractError(message: string): ContractError | null {
   return m ? new ContractError(Number(m[1])) : null
 }
 
-async function submit(signer: Keypair, op: xdr.Operation): Promise<{ hash: string; value: unknown }> {
+async function submit(
+  signer: Keypair,
+  op: xdr.Operation,
+  /** Extra room for checking signatures the simulation didn't count. */
+  headroom = false,
+): Promise<{ hash: string; value: unknown }> {
   let account
   try {
     account = await server.getAccount(signer.publicKey())
   } catch {
     throw new NetworkError("We couldn't reach the network. Your money is safe. Try again.")
   }
-  const tx = new TransactionBuilder(account, { fee: BASE_FEE, networkPassphrase: net.passphrase })
+  // with headroom, the fee also covers the larger resource fee set below
+  const fee = headroom ? '400000' : BASE_FEE
+  const tx = new TransactionBuilder(account, { fee, networkPassphrase: net.passphrase })
     .addOperation(op)
     .setTimeout(60)
     .build()
 
   const sim = await server.simulateTransaction(tx)
   if (rpc.Api.isSimulationError(sim)) {
+    console.warn('simulation failed', sim.error)
     throw contractError(sim.error) ?? new NetworkError('The network turned this down. Nothing was sent.')
   }
-  const ready = rpc.assembleTransaction(tx, sim).build()
+  const assembled = rpc.assembleTransaction(tx, sim)
+  if (headroom) {
+    const data = sim.transactionData.build()
+    const r = data.resources
+    assembled.setSorobanData(
+      new SorobanDataBuilder(data)
+        .setResources(
+          Math.ceil(Number(r.instructions) * 1.3) + 2_000_000,
+          Number(r.diskReadBytes) + 4_000,
+          Number(r.writeBytes) + 4_000,
+        )
+        .setResourceFee(BigInt(sim.minResourceFee) + 200_000n)
+        .build(),
+    )
+  }
+  const ready = assembled.build()
   ready.sign(signer)
 
   // The network can be busy for a moment: retry a few times before giving up.
@@ -179,13 +224,14 @@ async function submit(signer: Keypair, op: xdr.Operation): Promise<{ hash: strin
     throw new NetworkError('The network is busy. Nothing was sent. Try again.')
   }
 
-  for (let i = 0; i < 45; i++) {
-    await new Promise((r) => setTimeout(r, 1000))
+  for (let i = 0; i < 90; i++) {
+    await new Promise((r) => setTimeout(r, i < 2 ? 1500 : 500))
     const got = await server.getTransaction(sent.hash)
     if (got.status === rpc.Api.GetTransactionStatus.SUCCESS) {
       return { hash: sent.hash, value: got.returnValue ? scValToNative(got.returnValue) : undefined }
     }
     if (got.status === rpc.Api.GetTransactionStatus.FAILED) {
+      console.warn('transaction failed', sent.hash)
       throw new NetworkError('The network turned this down. Nothing was sent.')
     }
   }
@@ -205,6 +251,7 @@ async function read(contractId: string, method: string, ...args: xdr.ScVal[]): P
     throw new NetworkError("We couldn't reach the network. Your money is safe.")
   }
   if (rpc.Api.isSimulationError(sim)) {
+    console.warn('simulation failed', sim.error)
     throw contractError(sim.error) ?? new NetworkError("We couldn't read your wallet.")
   }
   return sim.result ? scValToNative(sim.result.retval) : undefined
@@ -276,14 +323,62 @@ export async function loadRequest(wallet: string, id: number): Promise<ChainRequ
 }
 
 /** Creates a test account and a wallet contract for it. `onStep` reports progress for the screen. */
+
+// ---------- faster set-up ----------
+// Each account can only send one transaction per ledger. To save the list and add test dollars at the
+// same time, throwaway helper accounts send them, and the owner only signs its permission for each call.
+
+let helpers: Promise<Keypair>[] = []
+
+/** Starts making the test accounts as soon as set-up opens, so they're ready when it's time to create. */
+export function warmUp() {
+  if (!ownerKey()) store.set('owner', Keypair.random().secret())
+  void fund(ownerKey()!.publicKey()).catch(() => {})
+  while (helpers.length < 4) helpers.push(newHelper())
+}
+
+function newHelper(): Promise<Keypair> {
+  const k = Keypair.random()
+  const p = fund(k.publicKey()).then(() => k)
+  p.catch(() => {})
+  return p
+}
+
+function takeHelper(): Promise<Keypair> {
+  const h = helpers.shift() ?? newHelper()
+  // a failed pre-funding gets one fresh try
+  return h.catch(() => newHelper())
+}
+
+/** Sends `op` from a helper account; `auth`, if given, signs the contract's permission request. */
+async function submitVia(op: xdr.Operation, auth?: Keypair) {
+  const helper = await takeHelper()
+  if (!auth) return submit(helper, op)
+  const account = await server.getAccount(helper.publicKey())
+  const draft = new TransactionBuilder(account, { fee: BASE_FEE, networkPassphrase: net.passphrase })
+    .addOperation(op)
+    .setTimeout(60)
+    .build()
+  const sim = await server.simulateTransaction(draft)
+  if (rpc.Api.isSimulationError(sim)) {
+    console.warn('simulation failed', sim.error)
+    throw contractError(sim.error) ?? new NetworkError('The network turned this down. Nothing was sent.')
+  }
+  const until = (await server.getLatestLedger()).sequence + 60
+  // authorizeEntry leaves anything that isn't a request for the owner's signature as it is
+  const signed = await Promise.all((sim.result?.auth ?? []).map((e) => authorizeEntry(e, auth, until, net.passphrase)))
+  const { func } = Operation.fromXDRObject(op) as Operation.InvokeHostFunction
+  return submit(helper, Operation.invokeHostFunction({ func, auth: signed }), true)
+}
+
 export async function createWallet(
   friend: string,
   safe: { name: string; address: string; limit: number }[],
   friendName: string,
   onStep: (step: number) => void,
 ): Promise<string> {
-  const owner = ownerKey() ?? Keypair.random()
-  store.set('owner', owner.secret())
+  if (!ownerKey()) warmUp()
+  const owner = ownerKey()!
 
   onStep(0)
   await fund(owner.publicKey())
@@ -311,14 +406,14 @@ export async function createWallet(
   store.set('since', String((await server.getLatestLedger()).sequence - 10))
   setName(friend, friendName)
 
+  // The list and the test dollars go out together, each from its own helper account.
   onStep(2)
-  for (const p of safe) {
-    setName(p.address, p.name)
-    await submit(owner, call(id, 'add_safe', addr(p.address), i128(toUnits(p.limit))))
-  }
-
+  for (const p of safe) setName(p.address, p.name)
+  await Promise.all([
+    ...safe.map((p) => submitVia(call(id, 'add_safe', addr(p.address), i128(toUnits(p.limit))), owner)),
+    submitVia(new Contract(net.testDollar).call('claim', addr(id), i128(500n * UNIT))),
+  ])
   onStep(3)
-  await addMoney(id)
   return id
 }
 

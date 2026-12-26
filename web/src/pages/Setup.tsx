@@ -1,18 +1,29 @@
-import { useState, type FormEvent } from 'react'
+import { useEffect, useState, type FormEvent } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { Back } from '../components/Back'
+import { Avatar } from '../components/Avatar'
 import { Icon } from '../components/Icon'
 import { LockTheme } from '../components/LockTheme'
 import { Notice, Working } from '../components/Notice'
 import { TopBar } from '../components/TopBar'
-import { createWallet, isAddress, newFriendKey, randomAddress, walletId } from '../lib/chain'
+import { createWallet, isAddress, newFriendKey, randomAddress, walletId, warmUp } from '../lib/chain'
 import { money, shortAddress, type Payee } from '../lib/wallet'
 
 export type ListedPayee = Payee & { limit: number }
 
 type Step = 'list' | 'friend' | 'create'
 
-const PROGRESS = ['Making your test account', 'Creating your wallet', 'Saving your list', 'Adding 500 test dollars']
+const PROGRESS = [
+  'Making your test account',
+  'Creating your wallet on Stellar',
+  'Saving your list and adding 500 test dollars',
+]
+
+const EXAMPLE_LIST = [
+  { name: 'Landlord', limit: 300 },
+  { name: 'School fees', limit: 150 },
+  { name: 'Mum', limit: 100 },
+]
 
 export default function Setup() {
   const navigate = useNavigate()
@@ -21,6 +32,16 @@ export default function Setup() {
   const [friend, setFriend] = useState<Payee | null>(null)
   const [progress, setProgress] = useState(0)
   const [error, setError] = useState<string | null>(null)
+
+  // Start making the test accounts now, while the person is still typing.
+  useEffect(() => {
+    if (!walletId()) warmUp()
+  }, [])
+
+  const useExample = () => {
+    setSafe(EXAMPLE_LIST.map((p) => ({ ...p, address: randomAddress() })))
+    setStep('friend')
+  }
 
   const create = async (f: Payee) => {
     setStep('create')
@@ -54,6 +75,21 @@ export default function Setup() {
             These people stay allowed while your wallet is locked, each up to a weekly limit you choose now. You can add
             more later.
           </p>
+          {safe.length === 0 && (
+            <button type="button" className="quick-start" onClick={useExample}>
+              <span className="avatar-stack" aria-hidden="true">
+                <Avatar kind="landlord" size={36} />
+                <Avatar kind="school" size={36} />
+                <Avatar kind="mum" size={36} />
+              </span>
+              <span>
+                <b>Use an example list</b>
+                <small>Landlord, school fees and Mum, with weekly limits. One tap.</small>
+              </span>
+              <Icon name="send" size={18} />
+            </button>
+          )}
+          {safe.length === 0 && <p className="or">or add your own</p>}
           <PersonForm
             withLimit
             submitLabel="Add to list"
@@ -70,7 +106,7 @@ export default function Setup() {
             <ul className="plain-list" aria-label="Your list">
               {safe.map((p) => (
                 <li key={p.address}>
-                  <Icon name="person" />
+                  <Avatar name={p.name} size={36} />
                   <span className="name">
                     {p.name}
                     <small>Up to {money(p.limit)} a week</small>
@@ -105,7 +141,7 @@ export default function Setup() {
           {friend ? (
             <ul className="plain-list">
               <li>
-                <Icon name="friend" />
+                <Avatar kind="friend" size={36} />
                 <span className="name">{friend.name}</span>
                 <span className="addr">{shortAddress(friend.address)}</span>
                 <button
@@ -120,15 +156,20 @@ export default function Setup() {
             </ul>
           ) : (
             <>
-              <PersonForm submitLabel="Choose this friend" onAdd={setFriend} />
               <button
                 type="button"
-                className="button quiet"
+                className="quick-start"
                 onClick={() => setFriend({ name: 'Test friend', address: newFriendKey().publicKey() })}
               >
-                <Icon name="friend" />
-                Use a test friend on this device
+                <Avatar kind="friend" size={40} />
+                <span>
+                  <b>Use a test friend on this phone</b>
+                  <small>Approve your own requests to try it out. One tap.</small>
+                </span>
+                <Icon name="send" size={18} />
               </button>
+              <p className="or">or add a real friend</p>
+              <PersonForm submitLabel="Choose this friend" onAdd={setFriend} />
               <p className="hint center">
                 Your friend gets their address from “I'm someone's friend” on the first screen.
               </p>
@@ -164,7 +205,7 @@ export default function Setup() {
               </li>
             ))}
           </ol>
-          {!error && <Working label="This takes about half a minute." />}
+          {!error && <Working label="About 15 seconds." />}
           {error && (
             <>
               <Notice kind="error" title="That didn't work">
