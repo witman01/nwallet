@@ -14,7 +14,11 @@ Built for **Stellar Hacks: Full Orbit** (December 2026)
 
 <img src="docs/screens/desktop-locked.png" alt="The locked n.wallet dashboard on a computer: a sidebar with Home, Pay, Lock, History, Coach and Help; $1,240.00 locked until 18 Jan, 9am; quick actions; the lock's progress; a Schedule a payment card; the always-allowed list with drawn avatars and weekly limits." width="100%" />
 
-<img src="docs/screens/flow.png" alt="Five n.wallet phone screens: choosing who you always pay, with a one-tap example list; choosing how long to lock, with a note to yourself; the locked home screen saying $1,240.00 locked until 18 Jan, 9am; Not tonight, for a payment to someone off the list; and the history, read from Stellar." width="100%" />
+<img src="docs/screens/desktop-setup.png" alt="Step 1 on a computer: Who do you always pay? With a one-tap example list." width="49%" /> <img src="docs/screens/desktop-lock.png" alt="Step 2 on a computer: How long? 7, 30 or 90 days, a note to yourself, and the exact opening date." width="49%" />
+
+<img src="docs/screens/desktop-refused.png" alt="Step 3 on a computer: Not tonight. A payment to someone off the list is refused and nothing is sent." width="49%" /> <img src="docs/screens/desktop-history.png" alt="Step 4 on a computer: History, read from the Stellar network, so nobody can edit it." width="49%" />
+
+<sub>Choose who you always pay → lock it, with a note → "Not tonight." for anyone else → every move, on Stellar.</sub>
 
 </div>
 
@@ -45,14 +49,16 @@ Built for **Stellar Hacks: Full Orbit** (December 2026)
 n.wallet is for the moment when they already know what they want (pay the landlord, pay the school, send Mum her
 money) but don't trust themselves at 2 a.m.
 
-- **Alex, 29, gets paid on Friday.** By Sunday night the rent money is often gone. He wants the rent and his mum's
+- **Alex, 29, in London, gets paid on Friday.** By Sunday night the rent money is often gone. He wants the rent and his mum's
   money to be safe from himself, without handing his salary to someone else to hold.
-- **Maria, 41, has been betting-free for three months.** She locks her wallet for 90 days. School fees and the
+- **Maria, 41, in São Paulo, has been betting-free for three months.** She locks her wallet for 90 days. School fees and the
   landlord still get paid on time, each up to a weekly cap, and she schedules them so they go out on the day. The
   bookie can never be paid.
-- **Sam is Alex's friend.** If Alex really needs to pay someone new (a hospital, a repair), Sam can approve that one
+- **Sam, in Toronto, is Alex's friend.** If Alex really needs to pay someone new (a hospital, a repair), Sam can approve that one
   payment. Sam never touches the money. It goes straight to the person Alex wanted to pay.
-- **Families, counsellors and recovery groups** who want a practical tool to recommend, not just advice.
+- **Priya, 34, in Singapore, sends money home to her parents every month.** She schedules it, then locks the
+  rest, so a late-night betting app can never touch it.
+- **Families, counsellors and recovery groups** anywhere in the world who want a practical tool to recommend, not just advice.
 
 > **n.wallet is not treatment.** It doesn't diagnose, treat or cure a gambling problem. It's a money tool that makes
 > one bad night less costly. The Help screen points to people who can help: Gamblers Anonymous, GamCare and
@@ -118,9 +124,6 @@ On a computer, the app becomes a dashboard:
 
 <img src="docs/screens/desktop-schedule.png" alt="Schedule a payment on a computer: choose someone on your list, an amount, the first day and how often, with a How it works panel." width="49%" /> <img src="docs/screens/desktop-support.png" alt="The help page on a computer: You're not alone in this, a 20-minute urge timer beside a night illustration, things that help right now, and support organisations." width="49%" />
 
-On a phone:
-
-<img src="docs/screens/more.png" alt="Three phone screens: the open home with Lock your wallet and Schedule a payment side by side; Kai the coach with a payday plan; scheduling a payment to the landlord." width="100%" />
 
 The website tells the story with an animated phone:
 
